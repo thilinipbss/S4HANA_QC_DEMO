@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --fiori-canvas: #12171c;
+    --fiori-shell: #1a2129;
+    --fiori-surface: #1b232d;
+    --fiori-surface-alt: #151c24;
+    --fiori-surface-hover: #222c38;
+    --fiori-border: #2a3441;
+    --fiori-border-strong: #394759;
+    --fiori-accent: #4db1ff;
+    --fiori-primary: #0070f2;
+    --fiori-primary-hover: #1b80f5;
+    --fiori-text: #eaecee;
+    --fiori-text-muted: #98a6b5;
+    --fiori-success: #5dc122;
+    --fiori-warning: #f5b041;
+    --fiori-error: #ff5c77;
+  }
+
+  body {
+    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--fiori-canvas);
+    color: var(--fiori-text);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek dark scrollbar matching SAP Horizon Dark */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #12171c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f3b49;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #435366;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print Styles for COA & GRN PDF Modals */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-document,
+  .printable-document * {
+    visibility: visible;
+  }
+  .printable-document {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

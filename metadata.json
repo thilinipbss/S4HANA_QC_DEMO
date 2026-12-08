@@ -1,0 +1,6 @@
+{
+  "name": "SAP S/4HANA Quality Management — QC Module Wireframe",
+  "description": "Interactive enterprise SAP Fiori Launchpad wireframe prototype for SAP S/4HANA Cloud Quality Management covering the end-to-end LDPE Inspection Plan (4/1) workflow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
