@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
   INITIAL_CATALOG_SETS,
   INITIAL_INSPECTION_LOTS,
@@ -30,7 +30,7 @@ import {
   UserRole,
 } from '../types/qm';
 
-const STORAGE_KEY = 'sap_s4hana_qm_wireframe_v6';
+const STORAGE_KEY = 'pbss_qm_wireframe_v7';
 
 interface NavigationTarget {
   route: AppRouteId;
@@ -72,8 +72,11 @@ interface QMContextValue {
   updateMasterChar: (updated: MasterInspectionCharacteristic) => void;
   catalogSets: CatalogSelectedSet[];
   addCatalogCode: (setId: string, code: CatalogCodeItem) => void;
+  addSelectedSet: (set: CatalogSelectedSet) => void;
+  replaceCatalogSets: (next: CatalogSelectedSet[], toastTitle?: string) => void;
   samplingProcedures: SamplingProcedure[];
   addSamplingProcedure: (proc: SamplingProcedure) => void;
+  updateSamplingProcedure: (updated: SamplingProcedure) => void;
   plans: InspectionPlan[];
   updatePlan: (updated: InspectionPlan) => void;
   materialQM: MaterialQMData;
@@ -229,19 +232,19 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     }
   }, [masterChars, catalogSets, samplingProcedures, plans, materialQM, lots, materialDocs]);
 
-  const pushToast = (toast: Omit<ToastMessage, 'id'>) => {
+  const pushToast = useCallback((toast: Omit<ToastMessage, 'id'>) => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     setToasts((prev) => [...prev.slice(-3), { ...toast, id }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 6500);
-  };
+  }, []);
 
-  const dismissToast = (id: string) => {
+  const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
-  };
+  }, []);
 
-  const navigateTo = (target: NavigationTarget) => {
+  const navigateTo = useCallback((target: NavigationTarget) => {
     setActiveRoute(target.route);
     if (target.selectedPlanId !== undefined) {
       setSelectedPlanId(target.selectedPlanId || null);
@@ -272,7 +275,14 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     if (target.filterPreset !== undefined) {
       setRecordFilterPreset(target.filterPreset);
     }
-  };
+  }, []);
+
+  const openCOAModal = useCallback((lotNo: string) => setCoaLotNumber(lotNo), []);
+  const closeCOAModal = useCallback(() => setCoaLotNumber(null), []);
+  const openSampleDrawingModal = useCallback((lotNo: string) => setSampleDrawingLotNumber(lotNo), []);
+  const closeSampleDrawingModal = useCallback(() => setSampleDrawingLotNumber(null), []);
+  const openGRNModal = useCallback((docNo: string) => setGrnDocNumber(docNo), []);
+  const closeGRNModal = useCallback(() => setGrnDocNumber(null), []);
 
   const addMasterChar = (mic: MasterInspectionCharacteristic) => {
     setMasterChars((prev) => [mic, ...prev]);
@@ -305,12 +315,44 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     });
   };
 
+  const addSelectedSet = (set: CatalogSelectedSet) => {
+    setCatalogSets((prev) => [set, ...prev]);
+    pushToast({
+      type: 'success',
+      title: `Selected Set ${set.selectedSet} created (Plant ${set.plant})`,
+      detail: `${set.catalogTitle} · ${set.description}`,
+    });
+  };
+
+  const replaceCatalogSets = useCallback(
+    (next: CatalogSelectedSet[], toastTitle?: string) => {
+      setCatalogSets(next);
+      if (toastTitle) {
+        pushToast({
+          type: 'success',
+          title: toastTitle,
+          detail: 'Changes saved to Perfect Business QM catalog tables.',
+        });
+      }
+    },
+    [pushToast]
+  );
+
   const addSamplingProcedure = (proc: SamplingProcedure) => {
     setSamplingProcedures((prev) => [proc, ...prev]);
     pushToast({
       type: 'success',
       title: `Sampling Procedure ${proc.code} created`,
       detail: `${proc.description} · ${proc.samplingType} (${proc.sampleSize} ${proc.uom}).`,
+    });
+  };
+
+  const updateSamplingProcedure = (updated: SamplingProcedure) => {
+    setSamplingProcedures((prev) => prev.map((sp) => (sp.id === updated.id ? updated : sp)));
+    pushToast({
+      type: 'success',
+      title: `Sampling Procedure ${updated.code} saved (QDV2)`,
+      detail: `${updated.description} · ${updated.sampleSize} ${updated.uom} (${updated.samplingType}).`,
     });
   };
 
@@ -1164,8 +1206,11 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         updateMasterChar,
         catalogSets,
         addCatalogCode,
+        addSelectedSet,
+        replaceCatalogSets,
         samplingProcedures,
         addSamplingProcedure,
+        updateSamplingProcedure,
         plans,
         updatePlan,
         materialQM,
@@ -1182,14 +1227,14 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         makeQuickUsageDecision,
         createManualInspectionLot,
         coaLotNumber,
-        openCOAModal: (lotNo) => setCoaLotNumber(lotNo),
-        closeCOAModal: () => setCoaLotNumber(null),
+        openCOAModal,
+        closeCOAModal,
         sampleDrawingLotNumber,
-        openSampleDrawingModal: (lotNo) => setSampleDrawingLotNumber(lotNo),
-        closeSampleDrawingModal: () => setSampleDrawingLotNumber(null),
+        openSampleDrawingModal,
+        closeSampleDrawingModal,
         grnDocNumber,
-        openGRNModal: (docNo) => setGrnDocNumber(docNo),
-        closeGRNModal: () => setGrnDocNumber(null),
+        openGRNModal,
+        closeGRNModal,
         toasts,
         pushToast,
         dismissToast,

@@ -9,7 +9,8 @@ import { GRNModal } from './components/modals/GRNModal';
 import { SampleDrawingModal } from './components/modals/SampleDrawingModal';
 import { ShellLayout } from './components/ShellLayout';
 import { QMProvider, useQM } from './context/QMContext';
-import { CatalogsSamplingScreen } from './screens/CatalogsSamplingScreen';
+import { EditCodeGroupsScreen } from './screens/EditCodeGroupsScreen';
+import { EditSelectedSetsScreen } from './screens/EditSelectedSetsScreen';
 import { EngineerOverviewScreen } from './screens/EngineerOverviewScreen';
 import { InspectionLotsScreen } from './screens/InspectionLotsScreen';
 import { InspectionPlansScreen } from './screens/InspectionPlansScreen';
@@ -19,6 +20,7 @@ import { MaterialDocumentsScreen } from './screens/MaterialDocumentsScreen';
 import { MaterialMasterScreen } from './screens/MaterialMasterScreen';
 import { MigoScreen } from './screens/MigoScreen';
 import { RecordResultsScreen } from './screens/RecordResultsScreen';
+import { SamplingProceduresScreen } from './screens/SamplingProceduresScreen';
 import { TechOverviewScreen } from './screens/TechOverviewScreen';
 import { UsageDecisionsScreen } from './screens/UsageDecisionsScreen';
 
@@ -30,8 +32,12 @@ const WorkspaceRouter: React.FC = () => {
       return <LaunchpadScreen />;
     case 'master-chars':
       return <MasterCharsScreen />;
-    case 'catalogs-sampling':
-      return <CatalogsSamplingScreen />;
+    case 'edit-code-groups':
+      return <EditCodeGroupsScreen />;
+    case 'edit-selected-sets':
+      return <EditSelectedSetsScreen />;
+    case 'sampling-procedures':
+      return <SamplingProceduresScreen />;
     case 'inspection-plans':
       return <InspectionPlansScreen />;
     case 'material-master':

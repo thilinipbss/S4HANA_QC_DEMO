@@ -792,9 +792,10 @@ const OperationObjectPage: React.FC<{
   const [newCharUom, setNewCharUom] = useState('PC');
 
   useEffect(() => {
-    setCheckedCharIds((prev) =>
-      prev.filter((id) => selectedOp.characteristics.some((ch) => ch.id === id))
-    );
+    setCheckedCharIds((prev) => {
+      const next = prev.filter((id) => selectedOp.characteristics.some((ch) => ch.id === id));
+      return next.length === prev.length ? prev : next;
+    });
   }, [selectedOp.characteristics]);
 
   const planSlug = `${currentPlan.group}-${currentPlan.groupCounter}`;
@@ -1953,9 +1954,10 @@ const PlanDetailObjectPage: React.FC<{
   const [checkedOps, setCheckedOps] = useState<string[]>([]);
 
   useEffect(() => {
-    setCheckedOps((prev) =>
-      prev.filter((opNo) => currentPlan.operations.some((o) => o.operationNo === opNo))
-    );
+    setCheckedOps((prev) => {
+      const next = prev.filter((opNo) => currentPlan.operations.some((o) => o.operationNo === opNo));
+      return next.length === prev.length ? prev : next;
+    });
   }, [currentPlan.operations]);
 
   const updateOperationField = (

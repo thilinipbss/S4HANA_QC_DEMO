@@ -142,7 +142,7 @@ export const MigoScreen: React.FC = () => {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: 'MIGO — Goods Movement' },
+      { label: 'Post Goods Movement (MIGO)' },
       { label: `${action} · ${reference} (${movementType})` },
     ]);
   }, [action, reference, movementType, setBreadcrumbs]);

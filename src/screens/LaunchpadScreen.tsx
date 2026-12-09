@@ -8,7 +8,9 @@ import {
   Database,
   FileCheck2,
   FileSpreadsheet,
+  FlaskConical,
   GitBranch,
+  Layers,
   PackagePlus,
   Search,
   SlidersHorizontal,
@@ -18,20 +20,19 @@ import { useQM } from '../context/QMContext';
 import { INITIAL_INSPECTION_LOTS } from '../data/initialData';
 import { AppRouteId } from '../types/qm';
 
-type LaunchpadTab =
-  | 'All'
-  | 'Apps'
+type LaunchpadCategory =
   | 'QC Execution & Approval'
-  | 'Master Data'
-  | 'Logistics & COA';
+  | 'QM Master Data & Planning'
+  | 'Goods Movement, Inspection Lots & Documents';
+
+type LaunchpadTab = 'All' | 'Apps' | LaunchpadCategory;
 
 interface FioriTileDef {
   id: string;
   route: AppRouteId;
   title: string;
   subtitle: string;
-  category: 'QC Execution & Approval' | 'Master Data' | 'Logistics & COA';
-  featured: boolean;
+  category: LaunchpadCategory;
   tcode: string;
   tooltip: string;
   keywords: string;
@@ -40,12 +41,15 @@ interface FioriTileDef {
   kpiUnit?: string;
 }
 
-const FILTER_TABS: LaunchpadTab[] = [
-  'All',
-  'Apps',
-  'QC Execution & Approval',
-  'Master Data',
-  'Logistics & COA',
+const FILTER_TABS: { id: LaunchpadTab; label: string }[] = [
+  { id: 'All', label: 'All' },
+  { id: 'Apps', label: 'Apps' },
+  { id: 'QC Execution & Approval', label: 'QC Execution & Approval' },
+  { id: 'QM Master Data & Planning', label: 'QM Master Data & Planning' },
+  {
+    id: 'Goods Movement, Inspection Lots & Documents',
+    label: 'Goods Movement & Lots',
+  },
 ];
 
 function escapeRegex(value: string) {
@@ -131,7 +135,7 @@ const FioriSquareTile: React.FC<{
         </div>
       </button>
 
-      {/* Subtle SAP Dark Tooltip on Hover */}
+      {/* Dark Quartz Tooltip on Hover */}
       <div
         role="tooltip"
         className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 -bottom-2 translate-y-full z-30 w-56 px-3 py-2 rounded-lg bg-[#161c22] border border-[#2e3742] shadow-2xl text-left"
@@ -170,31 +174,29 @@ export const LaunchpadScreen: React.FC = () => {
 
   const allTiles: FioriTileDef[] = useMemo(
     () => [
-      // Featured Top Row (Exact 4 tiles side-by-side first)
+      // 1. Featured Top Row — 4 Real Apps
       {
         id: 'tile-tech-overview',
         route: 'tech-overview',
         title: 'Quality Technician Overview',
         subtitle: 'Quality Technician',
         category: 'QC Execution & Approval',
-        featured: true,
         tcode: 'F2360',
         tooltip: 'Monitor open inspection lots, due dates, and pending laboratory tests.',
-        keywords: 'technician overview queue overdue lab F2360',
+        keywords: 'quality technician overview queue overdue lab f2360',
         icon: Activity,
         kpiValue: techKpiCount,
         kpiUnit: 'Open Lots',
       },
       {
-        id: 'tile-param-entering',
+        id: 'tile-record-results',
         route: 'record-results',
-        title: 'Parameter Entering App',
-        subtitle: 'Record Inspection Results · F1685',
+        title: 'Record Inspection Results',
+        subtitle: 'Parameter Entering App · F1685',
         category: 'QC Execution & Approval',
-        featured: true,
         tcode: 'F1685',
         tooltip: 'Enter quantitative readings (pH) and qualitative catalog codes (Colour) per lot.',
-        keywords: 'parameter entering record inspection results qe51n f1685 technician lab',
+        keywords: 'record inspection results parameter entering app qe51n f1685 technician lab',
         icon: ClipboardCheck,
       },
       {
@@ -203,84 +205,101 @@ export const LaunchpadScreen: React.FC = () => {
         title: 'Quality Engineer Overview',
         subtitle: 'Quality Engineer',
         category: 'QC Execution & Approval',
-        featured: true,
         tcode: 'F2361',
         tooltip: 'Track lots awaiting usage decision, defect analytics, and quality score trends.',
-        keywords: 'engineer overview analytics defects kpi F2361',
+        keywords: 'quality engineer overview analytics defects kpi f2361',
         icon: BarChart3,
         kpiValue: engKpiCount,
         kpiUnit: 'Pending UD',
       },
       {
-        id: 'tile-approving-app',
+        id: 'tile-usage-decisions',
         route: 'usage-decisions',
-        title: 'Approving App',
-        subtitle: 'Manage Usage Decisions · QA11/QA32',
+        title: 'Manage Usage Decisions',
+        subtitle: 'Approving App · QA11 / QA32',
         category: 'QC Execution & Approval',
-        featured: true,
         tcode: 'QA11 / QA32',
         tooltip: 'Approve or reject batches, assign UD codes (A1/A2/A3/R1), and post stock movements.',
-        keywords: 'approving app manage usage decisions qa11 qa32 f2345 release stock posting engineer',
+        keywords: 'manage usage decisions approving app qa11 qa32 f2345 release stock posting engineer',
         icon: FileSpreadsheet,
       },
 
-      // Remaining 7 QC Module Apps
+      // 2. QM Master Data & Planning — 6 Real Apps
       {
         id: 'tile-inspection-plans',
         route: 'inspection-plans',
         title: 'Manage Inspection Plans',
-        subtitle: 'Master Data · 4/1 LDPE',
-        category: 'Master Data',
-        featured: false,
+        subtitle: '4/1 LDPE Inspection Plan',
+        category: 'QM Master Data & Planning',
         tcode: 'QP03 / F3788',
         tooltip: 'Maintain LDPE Inspection Plan 4/1, Operation 0010, and inspection characteristics.',
         keywords: 'manage inspection plans 4/1 ldpe qp01 qp02 qp03 f3788 operations',
         icon: ClipboardList,
       },
       {
-        id: 'tile-mic',
+        id: 'tile-master-chars',
         route: 'master-chars',
-        title: 'Master Inspection Chars (MIC)',
-        subtitle: 'Master Data · QS21/QS23',
-        category: 'Master Data',
-        featured: false,
-        tcode: 'QS21 / QS23',
-        tooltip: 'Define reusable quantitative limits and qualitative catalog characteristics.',
-        keywords: 'master inspection characteristics mic qs21 qs23 ph_value colour odour weight volume moisture',
+        title: 'Display Master Inspection Characteristics',
+        subtitle: 'QS23 · Master Inspection Characteristic',
+        category: 'QM Master Data & Planning',
+        tcode: 'QS23 / UI5',
+        tooltip: 'Display & maintain reusable quantitative tolerances and qualitative catalog characteristics.',
+        keywords: 'display manage master inspection characteristics mic qs21 qs23 ph_value colour odour weight volume moisture',
         icon: SlidersHorizontal,
       },
       {
-        id: 'tile-catalogs-sampling',
-        route: 'catalogs-sampling',
-        title: 'Catalogs & Sampling',
-        subtitle: 'Master Data · QS41/QDV1',
-        category: 'Master Data',
-        featured: false,
-        tcode: 'QS41 / QDV1',
-        tooltip: 'Maintain Catalog 1/3 Selected Sets (RM01, UD05) and QDV1 Sampling Procedures.',
-        keywords: 'catalogs sampling procedures qs41 qs51 qdv1 rm01 ud05 z_test_1',
+        id: 'tile-edit-code-groups',
+        route: 'edit-code-groups',
+        title: 'Edit Code Groups',
+        subtitle: 'QS41 · WebGUI',
+        category: 'QM Master Data & Planning',
+        tcode: 'QS41',
+        tooltip: 'Manage Catalog 1 Characteristic Attribute and Catalog 3 Usage Decision code groups and codes.',
+        keywords: 'edit code groups qs41 catalog 1 catalog 3 0010 rm01 ud05 codes',
         icon: BookOpen,
       },
       {
-        id: 'tile-material-master',
+        id: 'tile-edit-selected-sets',
+        route: 'edit-selected-sets',
+        title: 'Edit Selected Sets',
+        subtitle: 'QS51 · WebGUI',
+        category: 'QM Master Data & Planning',
+        tcode: 'QS51',
+        tooltip: 'Configure Plant 1100 Selected Sets (RM01), code valuations, and defect classes.',
+        keywords: 'edit selected sets qs51 plant 1100 rm01 0010 good unsa na',
+        icon: Layers,
+      },
+      {
+        id: 'tile-sampling-procedures',
+        route: 'sampling-procedures',
+        title: 'Change Sampling Procedure',
+        subtitle: 'QDV2 / QDV1 · WebGUI',
+        category: 'QM Master Data & Planning',
+        tcode: 'QDV2 / QDV1',
+        tooltip: 'Maintain Sampling Procedures Z_TEST_1 (Fixed sample 2 PC), 100_PERC, and Z_FG_15.',
+        keywords: 'change manage sampling procedure procedures qdv1 qdv2 qdv3 z_test_1 100_perc z_fg_15 fixed sample',
+        icon: FlaskConical,
+      },
+      {
+        id: 'tile-change-material',
         route: 'material-master',
-        title: 'Material Master — QM View',
-        subtitle: 'Master Data · MM02',
-        category: 'Master Data',
-        featured: false,
-        tcode: 'MM02 / MM03',
+        title: 'Change Material',
+        subtitle: 'MM02 · Quality Management',
+        category: 'QM Master Data & Planning',
+        tcode: 'MM02',
         tooltip: 'Configure Plant 1100 QM Inspection Setup (Types 01 & 05) for RM000021 LDPE.',
-        keywords: 'material master qm view mm02 mm03 rm000021 ldpe inspection setup',
+        keywords: 'change material master qm view mm02 mm03 rm000021 ldpe inspection setup',
         icon: Database,
       },
+
+      // 3. Goods Movement, Inspection Lots & Documents — 3 Real Apps
       {
         id: 'tile-migo',
         route: 'migo',
-        title: 'Post Goods Movement (MIGO)',
-        subtitle: 'Goods Receipt · 501/101',
-        category: 'Logistics & COA',
-        featured: false,
-        tcode: 'MIGO 501/101',
+        title: 'Post Goods Movement',
+        subtitle: 'MIGO · 501 / 101',
+        category: 'Goods Movement, Inspection Lots & Documents',
+        tcode: 'MIGO',
         tooltip: 'Post Goods Receipt with multi-batch split to trigger automatic QM Inspection Lots.',
         keywords: 'post goods movement migo 501 101 receipt batch split grn',
         icon: PackagePlus,
@@ -288,25 +307,23 @@ export const LaunchpadScreen: React.FC = () => {
       {
         id: 'tile-mat-docs',
         route: 'material-documents',
-        title: 'Material Documents & Flow',
-        subtitle: 'GRN & Stock Postings',
-        category: 'Logistics & COA',
-        featured: false,
+        title: 'Material Documents Overview',
+        subtitle: 'F1077 · GRN & Stock Postings',
+        category: 'Goods Movement, Inspection Lots & Documents',
         tcode: 'F1077',
-        tooltip: 'Trace end-to-end GRN, inspection lots, and 321/331/350/309 stock postings.',
-        keywords: 'material documents process flow grn stock postings accounting f1077',
+        tooltip: 'Trace end-to-end Process Flow, GRN slips, and 321/331/350/309 stock postings.',
+        keywords: 'material documents overview process flow grn stock postings accounting f1077',
         icon: GitBranch,
       },
       {
-        id: 'tile-lots-coa',
+        id: 'tile-inspection-lots',
         route: 'inspection-lots',
-        title: 'Manage Inspection Lots & COA',
-        subtitle: 'ISO COA · Origin 01/04/05',
-        category: 'Logistics & COA',
-        featured: false,
+        title: 'Manage Inspection Lots',
+        subtitle: 'F2343 · Print Inspection Report / COA inside Lot',
+        category: 'Goods Movement, Inspection Lots & Documents',
         tcode: 'F2343',
-        tooltip: 'Inspect all origin 01/04/05 lots, drill into Operations, and print ISO Certificates of Analysis.',
-        keywords: 'manage inspection lots coa certificate of analysis f2343 origin 01 04 05 pdf',
+        tooltip: 'Manage origin 01/04/05 lots, drill into Operations, and print ISO Certificates of Analysis.',
+        keywords: 'manage inspection lots coa certificate of analysis f2343 origin 01 04 05 report pdf',
         icon: FileCheck2,
       },
     ],
@@ -336,14 +353,27 @@ export const LaunchpadScreen: React.FC = () => {
     });
   }, [allTiles, activeTab, launchpadSearch]);
 
-  const featuredTiles = useMemo(
-    () => filteredTiles.filter((t) => t.featured),
-    [filteredTiles]
-  );
-  const secondaryTiles = useMemo(
-    () => filteredTiles.filter((t) => !t.featured),
-    [filteredTiles]
-  );
+  const sections: {
+    category: LaunchpadCategory;
+    heading: string;
+    caption: string;
+  }[] = [
+    {
+      category: 'QC Execution & Approval',
+      heading: 'QC Execution & Approval',
+      caption: 'Quality Technician & Quality Engineer Workspaces',
+    },
+    {
+      category: 'QM Master Data & Planning',
+      heading: 'QM Master Data & Planning',
+      caption: 'Inspection Plans, MICs, Code Groups, Selected Sets, Sampling & Material Master',
+    },
+    {
+      category: 'Goods Movement, Inspection Lots & Documents',
+      heading: 'Goods Movement, Inspection Lots & Documents',
+      caption: 'MIGO Goods Receipts, Material Document Process Flow & Inspection Lot COA',
+    },
+  ];
 
   const handleOpenTile = (route: AppRouteId) => {
     navigateTo({ route });
@@ -359,12 +389,11 @@ export const LaunchpadScreen: React.FC = () => {
               Perfect Business — Quality Management
             </h1>
             <p className="text-xs text-[#94A7BA] mt-1">
-              Plant <span className="font-mono-num text-[#DCE2E8]">{plant}</span> · Select any
-              application tile to launch the end-to-end Perfect Business QM workflow
+              Plant <span className="font-mono-num text-[#DCE2E8]">{plant}</span> · 13 individual
+              Quality Management applications
             </p>
           </div>
 
-          {/* Inline quick search mirror when user wants to type directly inside Launchpad */}
           <div className="flex items-center gap-2">
             {launchpadSearch.trim() && (
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#0e4f5c]/40 border border-[#1d8fa3]/50 text-xs text-[#6ce5f0]">
@@ -387,32 +416,32 @@ export const LaunchpadScreen: React.FC = () => {
           </div>
         </div>
 
-        {/* Horizontal SAP Fiori Launchpad Category Tabs */}
+        {/* Horizontal Launchpad Category Tabs */}
         <div
           role="tablist"
           aria-label="Launchpad App Categories"
           className="flex items-center gap-6 overflow-x-auto no-scrollbar -mb-px"
         >
           {FILTER_TABS.map((tab) => {
-            const isActive = activeTab === tab;
+            const isActive = activeTab === tab.id;
             const tabCount =
-              tab === 'All' || tab === 'Apps'
+              tab.id === 'All' || tab.id === 'Apps'
                 ? allTiles.length
-                : allTiles.filter((t) => t.category === tab).length;
+                : allTiles.filter((t) => t.category === tab.id).length;
             return (
               <button
-                key={tab}
+                key={tab.id}
                 role="tab"
                 aria-selected={isActive}
                 type="button"
-                onClick={() => setActiveTab(tab)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`py-2.5 text-sm font-medium border-b-2 transition-colors whitespace-nowrap flex items-center gap-1.5 ${
                   isActive
                     ? 'border-[#4db1ff] text-[#4db1ff]'
                     : 'border-transparent text-[#94A7BA] hover:text-white'
                 }`}
               >
-                <span>{tab}</span>
+                <span>{tab.label}</span>
                 <span className="font-mono-num text-[11px] opacity-75">({tabCount})</span>
               </button>
             );
@@ -428,8 +457,8 @@ export const LaunchpadScreen: React.FC = () => {
             No Perfect Business apps match &ldquo;{launchpadSearch.trim()}&rdquo;
           </div>
           <p className="text-xs text-[#94A7BA]">
-            Try searching for &ldquo;Quality&rdquo;, &ldquo;Parameter&rdquo;,
-            &ldquo;Approving&rdquo;, &ldquo;MIC&rdquo;, &ldquo;MIGO&rdquo;, or &ldquo;COA&rdquo;.
+            Try searching for &ldquo;Quality&rdquo;, &ldquo;Record&rdquo;, &ldquo;Code Groups&rdquo;,
+            &ldquo;Selected Sets&rdquo;, &ldquo;Sampling&rdquo;, &ldquo;MIGO&rdquo;, or &ldquo;Lots&rdquo;.
           </p>
           <button
             type="button"
@@ -439,62 +468,38 @@ export const LaunchpadScreen: React.FC = () => {
             }}
             className="mt-2 px-4 py-1.5 rounded-md bg-[#0070F2] hover:bg-[#1B80F5] text-white text-xs font-medium"
           >
-            Show All Apps
+            Show All 13 Apps
           </button>
         </div>
       ) : (
         <div className="space-y-8">
-          {/* FEATURED TOP ROW — EXACT 4 TILES SIDE-BY-SIDE FIRST */}
-          {featuredTiles.length > 0 && (
-            <section aria-label="QC Execution and Approval">
-              <div className="flex items-center justify-between mb-3.5">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-[#94A7BA]">
-                  QC Execution & Approval
-                </h2>
-                <span className="text-[11px] text-[#7B90A6]">
-                  Quality Technician & Quality Engineer Workspaces
-                </span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-[792px]">
-                {featuredTiles.map((tile) => (
-                  <FioriSquareTile
-                    key={tile.id}
-                    tile={tile}
-                    searchQuery={launchpadSearch}
-                    onOpen={handleOpenTile}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
+          {sections.map((section) => {
+            const sectionTiles = filteredTiles.filter((t) => t.category === section.category);
+            if (sectionTiles.length === 0) return null;
 
-          {/* REMAINING QC MODULE APPS AS MATCHING SAP FIORI SQUARE TILES */}
-          {secondaryTiles.length > 0 && (
-            <section aria-label="QM Parameter Master Data, Goods Movement and Outputs">
-              <div className="flex items-center justify-between mb-3.5">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-[#94A7BA]">
-                  {activeTab === 'Master Data'
-                    ? 'QM Parameter & Master Data'
-                    : activeTab === 'Logistics & COA'
-                    ? 'Goods Movement, Documents & COA'
-                    : 'QM Master Data, Goods Movement & Outputs'}
-                </h2>
-                <span className="text-[11px] text-[#7B90A6]">
-                  {secondaryTiles.length} applications
-                </span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-[792px]">
-                {secondaryTiles.map((tile) => (
-                  <FioriSquareTile
-                    key={tile.id}
-                    tile={tile}
-                    searchQuery={launchpadSearch}
-                    onOpen={handleOpenTile}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
+            return (
+              <section key={section.category} aria-label={section.heading}>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                  <h2 className="text-xs font-semibold uppercase tracking-wider text-[#94A7BA]">
+                    {section.heading}
+                  </h2>
+                  <span className="text-[11px] text-[#7B90A6]">
+                    {section.caption} ({sectionTiles.length})
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-[792px]">
+                  {sectionTiles.map((tile) => (
+                    <FioriSquareTile
+                      key={tile.id}
+                      tile={tile}
+                      searchQuery={launchpadSearch}
+                      onOpen={handleOpenTile}
+                    />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       )}
     </div>

@@ -3,7 +3,9 @@ export type UserRole = 'ALL' | 'TECHNICIAN' | 'ENGINEER';
 export type AppRouteId =
   | 'launchpad'
   | 'master-chars'
-  | 'catalogs-sampling'
+  | 'edit-code-groups'
+  | 'edit-selected-sets'
+  | 'sampling-procedures'
   | 'inspection-plans'
   | 'material-master'
   | 'migo'
@@ -361,11 +363,13 @@ export interface MasterInspectionCharacteristic {
   createdOn: string;
   changedBy: string;
   changedOn: string;
+  copyModelRef?: string;
 }
 
 // 10. Catalogs, Selected Sets & Sampling Procedures (QS41 / QS51 / QDV1)
 export interface CatalogCodeItem {
   id: string;
+  codeGroup?: string;
   code: string;
   shortText: string;
   valuationCode: 'A' | 'R';
@@ -373,16 +377,32 @@ export interface CatalogCodeItem {
   qualityScore?: number;
   defectClass?: string;
   stockPostingProposal?: string;
+  longText?: string;
+  deactivated?: boolean;
+  usedInSelectedSet?: boolean;
+  createdBy?: string;
+  createdOn?: string;
+  changedBy?: string;
+  changedOn?: string;
 }
 
 export interface CatalogSelectedSet {
   id: string;
   catalogType: '1' | '3';
   catalogTitle: string;
+  codeGroup?: string;
+  codeGroupText?: string;
   selectedSet: string;
   plant: string;
   description: string;
-  status: 'Released' | 'Created';
+  status: 'Released' | 'Created' | 'Locked';
+  longText?: string;
+  classification?: string;
+  used?: boolean;
+  createdBy?: string;
+  createdOn?: string;
+  changedBy?: string;
+  changedOn?: string;
   codes: CatalogCodeItem[];
 }
 
@@ -397,8 +417,15 @@ export interface SamplingProcedure {
   acceptanceNumber: number;
   rejectionNumber: number;
   inspectionPoints: string;
+  controlChartType?: string;
+  determinationRule?: string;
+  usageBlocked?: boolean;
+  usedInInspectionPlan?: boolean;
+  noStageChange?: boolean;
   status: 'Released' | 'Created';
   createdBy: string;
   createdOn: string;
+  changedBy?: string;
+  changedOn?: string;
 }
 

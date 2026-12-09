@@ -14,8 +14,10 @@ import {
   Database,
   FileCheck2,
   FileSpreadsheet,
+  FlaskConical,
   GitBranch,
   HelpCircle,
+  Layers,
   LayoutGrid,
   Menu,
   PackagePlus,
@@ -32,10 +34,10 @@ import { AppRouteId, UserRole } from '../types/qm';
 const PBSS_LOGO_URL = 'https://www.perfectbss.com/wp-content/uploads/2022/12/PBSS-logo-2.png';
 
 export type NavGroupId =
-  | '1. QM Parameter & Master Data'
-  | '2. Goods Receipt Trigger'
-  | '3. Parameter Entering App (Quality Technician)'
-  | '4. Approving App (Quality Engineer) & Outputs';
+  | '1. QM Master Data & Planning'
+  | '2. Goods Movement Trigger'
+  | '3. Quality Technician (Parameter Entering)'
+  | '4. Quality Engineer (Approving & Lots)';
 
 export interface NavAppItem {
   id: AppRouteId;
@@ -50,112 +52,143 @@ export interface NavAppItem {
 }
 
 export const NAV_APPS: NavAppItem[] = [
-  {
-    id: 'master-chars',
-    stepNo: '01',
-    label: 'Master Inspection Characteristics (MIC)',
-    shortLabel: 'Master Inspection Chars (MIC)',
-    subtitle: 'QS21 / QS23',
-    tcode: 'QS21 / QS23',
-    group: '1. QM Parameter & Master Data',
-    icon: SlidersHorizontal,
-  },
-  {
-    id: 'catalogs-sampling',
-    stepNo: '02',
-    label: 'Catalogs & Sampling Procedures',
-    shortLabel: 'Catalogs & Sampling Procedures',
-    subtitle: 'QS41 / QS51 / QDV1',
-    tcode: 'QS41 / QS51 / QDV1',
-    group: '1. QM Parameter & Master Data',
-    icon: BookOpen,
-  },
+  // 1. QM Master Data & Planning (6 real apps)
   {
     id: 'inspection-plans',
-    stepNo: '03',
+    stepNo: '01',
     label: 'Manage Inspection Plans',
     shortLabel: 'Manage Inspection Plans',
     subtitle: '4/1 LDPE Inspection Plan',
     tcode: 'QP03 / F3788',
-    group: '1. QM Parameter & Master Data',
+    group: '1. QM Master Data & Planning',
     icon: ClipboardList,
   },
   {
-    id: 'material-master',
+    id: 'master-chars',
+    stepNo: '02',
+    label: 'Display Master Inspection Characteristics',
+    shortLabel: 'Display Master Inspection Characteristics',
+    subtitle: 'QS23 · Master Inspection Characteristic',
+    tcode: 'QS23 / UI5',
+    group: '1. QM Master Data & Planning',
+    icon: SlidersHorizontal,
+  },
+  {
+    id: 'edit-code-groups',
+    stepNo: '03',
+    label: 'Edit Code Groups',
+    shortLabel: 'Edit Code Groups',
+    subtitle: 'QS41 · WebGUI',
+    tcode: 'QS41',
+    group: '1. QM Master Data & Planning',
+    icon: BookOpen,
+  },
+  {
+    id: 'edit-selected-sets',
     stepNo: '04',
-    label: 'Material Master — QM View (MM02)',
-    shortLabel: 'Material Master — QM View',
-    subtitle: 'MM02 · RM000021',
-    tcode: 'MM02 / MM03',
-    group: '1. QM Parameter & Master Data',
+    label: 'Edit Selected Sets',
+    shortLabel: 'Edit Selected Sets',
+    subtitle: 'QS51 · WebGUI',
+    tcode: 'QS51',
+    group: '1. QM Master Data & Planning',
+    icon: Layers,
+  },
+  {
+    id: 'sampling-procedures',
+    stepNo: '05',
+    label: 'Change Sampling Procedure',
+    shortLabel: 'Change Sampling Procedure',
+    subtitle: 'QDV2 / QDV1 · WebGUI',
+    tcode: 'QDV2 / QDV1',
+    group: '1. QM Master Data & Planning',
+    icon: FlaskConical,
+  },
+  {
+    id: 'material-master',
+    stepNo: '06',
+    label: 'Change Material',
+    shortLabel: 'Change Material',
+    subtitle: 'MM02 · Quality Management',
+    tcode: 'MM02',
+    group: '1. QM Master Data & Planning',
     icon: Database,
   },
+
+  // 2. Goods Movement Trigger (1 real app)
   {
     id: 'migo',
-    stepNo: '05',
-    label: 'Post Goods Movement (MIGO)',
-    shortLabel: 'Post Goods Movement (MIGO)',
-    subtitle: '501 / 101',
-    tcode: 'MIGO 501/101',
-    group: '2. Goods Receipt Trigger',
+    stepNo: '07',
+    label: 'Post Goods Movement',
+    shortLabel: 'Post Goods Movement',
+    subtitle: 'MIGO · 501 / 101',
+    tcode: 'MIGO',
+    group: '2. Goods Movement Trigger',
     icon: PackagePlus,
   },
+
+  // 3. Quality Technician (2 real apps)
   {
     id: 'tech-overview',
-    stepNo: '06',
+    stepNo: '08',
     label: 'Quality Technician Overview',
     shortLabel: 'Quality Technician Overview',
+    subtitle: 'Quality Technician · F2360',
     tcode: 'F2360',
-    group: '3. Parameter Entering App (Quality Technician)',
+    group: '3. Quality Technician (Parameter Entering)',
     icon: Activity,
   },
   {
     id: 'record-results',
-    stepNo: '07',
+    stepNo: '09',
     label: 'Record Inspection Results',
     shortLabel: 'Record Inspection Results',
     subtitle: 'Parameter Entering App · F1685',
     highlightSubtitle: true,
-    tcode: 'QE51N / F1685',
-    group: '3. Parameter Entering App (Quality Technician)',
+    tcode: 'F1685',
+    group: '3. Quality Technician (Parameter Entering)',
     icon: ClipboardCheck,
   },
+
+  // 4. Quality Engineer & Outputs (4 real apps)
   {
     id: 'engineer-overview',
-    stepNo: '08',
+    stepNo: '10',
     label: 'Quality Engineer Overview',
     shortLabel: 'Quality Engineer Overview',
+    subtitle: 'Quality Engineer · F2361',
     tcode: 'F2361',
-    group: '4. Approving App (Quality Engineer) & Outputs',
+    group: '4. Quality Engineer (Approving & Lots)',
     icon: BarChart3,
   },
   {
     id: 'usage-decisions',
-    stepNo: '09',
+    stepNo: '11',
     label: 'Manage Usage Decisions',
     shortLabel: 'Manage Usage Decisions',
-    subtitle: 'Approving App · QA11/QA32',
+    subtitle: 'Approving App · QA11 / QA32',
     highlightSubtitle: true,
     tcode: 'QA11 / QA32',
-    group: '4. Approving App (Quality Engineer) & Outputs',
+    group: '4. Quality Engineer (Approving & Lots)',
     icon: FileSpreadsheet,
   },
   {
     id: 'material-documents',
-    stepNo: '10',
-    label: 'Material Documents & Process Flow',
-    shortLabel: 'Material Documents & Flow',
-    tcode: 'MIGO / F1077',
-    group: '4. Approving App (Quality Engineer) & Outputs',
+    stepNo: '12',
+    label: 'Material Documents Overview',
+    shortLabel: 'Material Documents Overview',
+    subtitle: 'F1077 · GRN & Stock Postings',
+    tcode: 'F1077',
+    group: '4. Quality Engineer (Approving & Lots)',
     icon: GitBranch,
   },
   {
     id: 'inspection-lots',
-    stepNo: '11',
-    label: 'Manage Inspection Lots & COA',
-    shortLabel: 'Manage Inspection Lots & COA',
-    tcode: 'QA32 / F2343',
-    group: '4. Approving App (Quality Engineer) & Outputs',
+    stepNo: '13',
+    label: 'Manage Inspection Lots',
+    shortLabel: 'Manage Inspection Lots',
+    subtitle: 'F2343 · Inspection Report / COA',
+    tcode: 'F2343',
+    group: '4. Quality Engineer (Approving & Lots)',
     icon: FileCheck2,
   },
 ];
@@ -275,6 +308,8 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
   const currentApp =
     activeRoute === 'launchpad'
       ? { label: 'Home', tcode: 'PBSS Launchpad' }
+      : activeRoute === 'master-chars'
+      ? { label: 'Master Inspection Characteristic', tcode: 'QS23 / UI5' }
       : NAV_APPS.find((a) => a.id === activeRoute) ?? NAV_APPS[0];
   const currentRoleMeta = ROLE_OPTIONS.find((r) => r.value === role) ?? ROLE_OPTIONS[0];
 
@@ -459,19 +494,38 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
       });
     }
 
+    if ('qs41'.includes(q) || 'code group'.includes(q)) {
+      matches.push({
+        category: 'Edit Code Groups (QS41)',
+        title: 'Catalog 1 & Catalog 3 Code Groups (RM01 / UD05)',
+        subtitle: 'QS41 · Manage master codes',
+        onSelect: () => navigateTo({ route: 'edit-code-groups' }),
+      });
+    }
+
+    if ('qs51'.includes(q) || 'rm01'.includes(q) || 'ud05'.includes(q) || 'selected set'.includes(q)) {
+      matches.push({
+        category: 'Edit Selected Sets (QS51)',
+        title: 'Plant 1100 Selected Sets (RM01 / UD05)',
+        subtitle: 'QS51 · Valuations & Stock Posting Proposals',
+        onSelect: () => navigateTo({ route: 'edit-selected-sets' }),
+      });
+    }
+
     if (
-      'qs41'.includes(q) ||
-      'qs51'.includes(q) ||
       'qdv1'.includes(q) ||
-      'rm01'.includes(q) ||
-      'ud05'.includes(q) ||
-      'z_test_1'.includes(q)
+      'qdv2'.includes(q) ||
+      'qdv3'.includes(q) ||
+      'z_test_1'.includes(q) ||
+      '100_perc'.includes(q) ||
+      'z_fg_15'.includes(q) ||
+      'sampling'.includes(q)
     ) {
       matches.push({
-        category: 'Catalogs & Sampling Procedures',
-        title: 'Catalogs (RM01 / UD05) & Sampling (Z_TEST_1)',
-        subtitle: 'QS41 / QS51 / QDV1 · Plant 1100',
-        onSelect: () => navigateTo({ route: 'catalogs-sampling' }),
+        category: 'Change Sampling Procedure (QDV2/QDV1)',
+        title: 'Sampling Procedures (Z_TEST_1, 100_PERC, Z_FG_15)',
+        subtitle: 'QDV2 / QDV1 · Plant 1100',
+        onSelect: () => navigateTo({ route: 'sampling-procedures' }),
       });
     }
 
@@ -479,10 +533,10 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [launchpadSearch, searchScope, masterChars, plans, lots, materialDocs, navigateTo]);
 
   const groups: NavGroupId[] = [
-    '1. QM Parameter & Master Data',
-    '2. Goods Receipt Trigger',
-    '3. Parameter Entering App (Quality Technician)',
-    '4. Approving App (Quality Engineer) & Outputs',
+    '1. QM Master Data & Planning',
+    '2. Goods Movement Trigger',
+    '3. Quality Technician (Parameter Entering)',
+    '4. Quality Engineer (Approving & Lots)',
   ];
 
   return (
@@ -890,8 +944,9 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
                 </div>
                 <ol className="space-y-2 text-xs text-[#C8D1DB] list-decimal list-inside">
                   <li>
-                    <strong className="text-white">Parameter Setup:</strong> Configure MICs
-                    (QS21), Catalogs/Sampling (QS41/QDV1), Plan 4/1, and Material Master (MM02).
+                    <strong className="text-white">Master Data &amp; Planning:</strong> Configure
+                    MICs (QS23), Edit Code Groups (QS41), Edit Selected Sets (QS51), Change
+                    Sampling Procedure (QDV2), Plan 4/1, and Change Material (MM02).
                   </li>
                   <li>
                     <strong className="text-white">Goods Receipt (MIGO):</strong> Post 501/101
@@ -1032,7 +1087,7 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
                               }`}
                             />
                             <span className="min-w-0 flex flex-col">
-                              <span className="text-[13px] leading-snug truncate">
+                              <span className="text-[13px] leading-snug">
                                 {app.shortLabel}
                               </span>
                               {app.subtitle && (

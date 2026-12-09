@@ -1722,7 +1722,7 @@ export const InspectionLotsScreen: React.FC = () => {
   useEffect(() => {
     const crumbs: { label: string; onClick?: () => void }[] = [
       {
-        label: 'Manage Inspection Lots & COA (F2343)',
+        label: 'Manage Inspection Lots (F2343)',
         onClick: () => {
           setOperationViewOpen(false);
           setSelectedLotId(null);
@@ -1817,7 +1817,7 @@ export const InspectionLotsScreen: React.FC = () => {
             Perfect Business QM App F2343 · #InspectionLot-manage
           </div>
           <h1 className="text-xl font-semibold text-white mt-0.5">
-            Manage Inspection Lots & COA (Certificate of Analysis)
+            Manage Inspection Lots
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
