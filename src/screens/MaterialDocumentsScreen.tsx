@@ -63,7 +63,7 @@ const MaterialDocObjectPage: React.FC<{
       {/* Sticky Object Page Header + Document Switcher + Anchor Tabs */}
       <div
         ref={stickyHeaderRef}
-        className="sticky -top-6 z-20 -mx-6 px-6 pt-4 pb-0 bg-[#1B232D]/95 backdrop-blur border-b border-[#2A3441] shadow-md"
+        className="sticky -top-6 z-20 -mx-6 px-6 pt-4 pb-0 bg-[#1c2228]/95 backdrop-blur border-b border-[#2e3742] shadow-md"
       >
         {/* Compact Document Switcher Strip */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-[#25303D]">
@@ -79,7 +79,7 @@ const MaterialDocObjectPage: React.FC<{
                   className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[#0070F2] text-white'
-                      : 'bg-[#151C24] border border-[#2A3441] text-[#DCE2E8] hover:bg-[#222C38]'
+                      : 'bg-[#161c22] border border-[#2e3742] text-[#DCE2E8] hover:bg-[#222C38]'
                   }`}
                 >
                   <span className="font-mono-num font-semibold">{doc.docNumber}</span>
@@ -144,7 +144,7 @@ const MaterialDocObjectPage: React.FC<{
       {/* SECTION 1: GENERAL INFORMATION */}
       <section
         ref={registerSection('doc-general')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-4">General Information</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
@@ -180,9 +180,9 @@ const MaterialDocObjectPage: React.FC<{
       {/* SECTION 2: ITEMS */}
       <section
         ref={registerSection('doc-items')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden"
       >
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex items-center justify-between">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex items-center justify-between">
           <div>
             <h2 className="text-sm font-semibold text-white">
               Items ({currentDoc.items.length})
@@ -197,7 +197,7 @@ const MaterialDocObjectPage: React.FC<{
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                 <th className="px-5 py-3 font-medium">Item</th>
                 <th className="px-4 py-3 font-medium">Mvt Type</th>
                 <th className="px-4 py-3 font-medium">Material</th>
@@ -253,7 +253,7 @@ const MaterialDocObjectPage: React.FC<{
       {/* SECTION 3: INTERACTIVE PROCESS FLOW */}
       <section
         ref={registerSection('doc-flow')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6 space-y-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6 space-y-6"
       >
         <div>
           <h2 className="text-sm font-semibold text-white flex items-center gap-2">
@@ -274,7 +274,7 @@ const MaterialDocObjectPage: React.FC<{
             className={`md:col-span-1 text-left p-4 rounded-lg border transition-colors ${
               selectedFlowNode === 'doc'
                 ? 'bg-[#0070F2]/18 border-[#4DB1FF]'
-                : 'bg-[#151C24] border-[#2A3441] hover:border-[#43566B]'
+                : 'bg-[#161c22] border-[#2e3742] hover:border-[#43566B]'
             }`}
           >
             <div className="flex items-center justify-between text-[#4DB1FF] mb-2">
@@ -298,7 +298,7 @@ const MaterialDocObjectPage: React.FC<{
             className={`md:col-span-1 text-left p-4 rounded-lg border transition-colors ${
               selectedFlowNode === 'issuing'
                 ? 'bg-[#0070F2]/18 border-[#4DB1FF]'
-                : 'bg-[#151C24] border-[#2A3441] hover:border-[#43566B]'
+                : 'bg-[#161c22] border-[#2e3742] hover:border-[#43566B]'
             }`}
           >
             <div className="flex items-center justify-between text-[#F5B041] mb-2">
@@ -321,7 +321,7 @@ const MaterialDocObjectPage: React.FC<{
             className={`md:col-span-1 text-left p-4 rounded-lg border transition-colors ${
               selectedFlowNode === 'receiving'
                 ? 'bg-[#0070F2]/18 border-[#4DB1FF]'
-                : 'bg-[#151C24] border-[#2A3441] hover:border-[#43566B]'
+                : 'bg-[#161c22] border-[#2e3742] hover:border-[#43566B]'
             }`}
           >
             <div className="flex items-center justify-between text-[#5DC122] mb-2">
@@ -344,7 +344,7 @@ const MaterialDocObjectPage: React.FC<{
             className={`md:col-span-1 text-left p-4 rounded-lg border transition-colors ${
               selectedFlowNode === 'accounting'
                 ? 'bg-[#0070F2]/18 border-[#4DB1FF]'
-                : 'bg-[#151C24] border-[#2A3441] hover:border-[#43566B]'
+                : 'bg-[#161c22] border-[#2e3742] hover:border-[#43566B]'
             }`}
           >
             <div className="flex items-center justify-between text-[#4DB1FF] mb-2">
@@ -360,7 +360,7 @@ const MaterialDocObjectPage: React.FC<{
         </div>
 
         {/* Interactive Selected Node Inspector */}
-        <div className="bg-[#151C24] border border-[#2A3441] rounded-md p-5">
+        <div className="bg-[#161c22] border border-[#2e3742] rounded-md p-5">
           {selectedFlowNode === 'doc' && (
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -435,7 +435,7 @@ const MaterialDocObjectPage: React.FC<{
                 {currentDoc.items.map((it) => (
                   <div
                     key={it.itemNo}
-                    className="border border-[#2A3441] rounded p-3 bg-[#1B232D]"
+                    className="border border-[#2e3742] rounded p-3 bg-[#1c2228]"
                   >
                     <div className="font-mono-num text-white font-semibold">
                       G/L {it.glAccount} (Mvt {it.movementType})
@@ -458,7 +458,7 @@ const MaterialDocObjectPage: React.FC<{
       {/* SECTION 4: ATTACHMENTS */}
       <section
         ref={registerSection('doc-attachments')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-3">
           Attachments ({currentDoc.attachments.length})
@@ -546,7 +546,7 @@ export const MaterialDocumentsScreen: React.FC = () => {
 
   if (!currentDoc) {
     return (
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-8 text-center text-sm text-[#98A6B5]">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-8 text-center text-sm text-[#98A6B5]">
         No Material Documents available.
       </div>
     );
@@ -567,7 +567,7 @@ export const MaterialDocumentsScreen: React.FC = () => {
 
     return (
       <div className="space-y-5">
-        <div className="sticky -top-6 z-20 -mx-6 px-6 py-4 bg-[#1B232D]/95 backdrop-blur border-b border-[#2A3441] shadow-md">
+        <div className="sticky -top-6 z-20 -mx-6 px-6 py-4 bg-[#1c2228]/95 backdrop-blur border-b border-[#2e3742] shadow-md">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 text-xs text-[#98A6B5]">
@@ -626,7 +626,7 @@ export const MaterialDocumentsScreen: React.FC = () => {
         </div>
 
         {/* Item Inventory & Batch Data */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6">
           <h2 className="text-sm font-semibold text-white mb-4">Inventory & Stock Assignment</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
             <div>
@@ -667,11 +667,11 @@ export const MaterialDocumentsScreen: React.FC = () => {
         </div>
 
         {/* Expandable Section 1: Output Management (2) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
           <button
             type="button"
             onClick={() => setOutputExpanded((v) => !v)}
-            className="w-full px-5 py-3.5 border-b border-[#2A3441] flex items-center justify-between text-left hover:bg-[#222C38] transition-colors"
+            className="w-full px-5 py-3.5 border-b border-[#2e3742] flex items-center justify-between text-left hover:bg-[#222C38] transition-colors"
           >
             <div className="flex items-center gap-2">
               {outputExpanded ? (
@@ -690,7 +690,7 @@ export const MaterialDocumentsScreen: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5] text-left">
+                  <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                     <th className="px-5 py-3 font-medium">Output Type</th>
                     <th className="px-4 py-3 font-medium">Channel</th>
                     <th className="px-4 py-3 font-medium">Form Template</th>
@@ -778,11 +778,11 @@ export const MaterialDocumentsScreen: React.FC = () => {
         </div>
 
         {/* Expandable Section 2: Accounting (1) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
           <button
             type="button"
             onClick={() => setAccountingExpanded((v) => !v)}
-            className="w-full px-5 py-3.5 border-b border-[#2A3441] flex items-center justify-between text-left hover:bg-[#222C38] transition-colors"
+            className="w-full px-5 py-3.5 border-b border-[#2e3742] flex items-center justify-between text-left hover:bg-[#222C38] transition-colors"
           >
             <div className="flex items-center gap-2">
               {accountingExpanded ? (
@@ -799,7 +799,7 @@ export const MaterialDocumentsScreen: React.FC = () => {
 
           {accountingExpanded && (
             <div className="p-5 space-y-4">
-              <div className="bg-[#151C24] border border-[#2A3441] rounded-md p-4">
+              <div className="bg-[#161c22] border border-[#2e3742] rounded-md p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#25303D]">
                   <div>
                     <div className="text-[11px] text-[#98A6B5]">Accounting Transaction Event</div>

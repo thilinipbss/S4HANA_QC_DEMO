@@ -91,14 +91,14 @@ const F4ValueHelpModal: React.FC<{
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-[#1B232D] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
+        className="w-full max-w-xl bg-[#1c2228] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 py-3.5 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+        <div className="px-5 py-3.5 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
           <div>
             <h3 className="text-sm font-semibold text-white">{modal.title}</h3>
             <p className="text-xs text-[#98A6B5] mt-0.5">
-              SAP S/4HANA Value Help (F4) — Select a value to apply
+              Perfect Business Value Help (F4) — Select a value to apply
             </p>
           </div>
           <button
@@ -111,7 +111,7 @@ const F4ValueHelpModal: React.FC<{
           </button>
         </div>
 
-        <div className="p-4 border-b border-[#2A3441]">
+        <div className="p-4 border-b border-[#2e3742]">
           <div className="relative">
             <Search className="w-3.5 h-3.5 text-[#8FA3B8] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -119,7 +119,7 @@ const F4ValueHelpModal: React.FC<{
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search code or description..."
-              className="w-full h-9 pl-9 pr-3 rounded bg-[#12171C] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 pl-9 pr-3 rounded bg-[#12171c] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
               autoFocus
             />
           </div>
@@ -129,7 +129,7 @@ const F4ValueHelpModal: React.FC<{
           {modal.kind === 'plant' && (
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                   <th className="px-5 py-2.5 font-medium">Plant</th>
                   <th className="px-4 py-2.5 font-medium">Name</th>
                 </tr>
@@ -162,7 +162,7 @@ const F4ValueHelpModal: React.FC<{
           {modal.kind === 'uom' && (
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                   <th className="px-5 py-2.5 font-medium">Unit</th>
                   <th className="px-4 py-2.5 font-medium">Commercial Description</th>
                   <th className="px-4 py-2.5 font-medium">ISO Code</th>
@@ -197,7 +197,7 @@ const F4ValueHelpModal: React.FC<{
           {modal.kind === 'workCenter' && (
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                   <th className="px-5 py-2.5 font-medium">Work Center</th>
                   <th className="px-4 py-2.5 font-medium">Plant</th>
                   <th className="px-4 py-2.5 font-medium">Description</th>
@@ -231,7 +231,7 @@ const F4ValueHelpModal: React.FC<{
           )}
         </div>
 
-        <div className="px-5 py-3 bg-[#151C24] border-t border-[#2A3441] flex justify-end">
+        <div className="px-5 py-3 bg-[#161c22] border-t border-[#2e3742] flex justify-end">
           <button
             type="button"
             onClick={onClose}
@@ -253,7 +253,7 @@ const StickyEditFooter: React.FC<{
   onSave: () => void;
   onCancel: () => void;
 }> = ({ planId, onSave, onCancel }) => (
-  <div className="sticky bottom-0 z-30 -mx-6 px-6 py-3 bg-[#151C24]/95 backdrop-blur border-t border-[#324050] shadow-[0_-6px_20px_rgba(0,0,0,0.45)] flex flex-wrap items-center justify-between gap-3">
+  <div className="sticky bottom-0 z-30 -mx-6 px-6 py-3 bg-[#161c22]/95 backdrop-blur border-t border-[#324050] shadow-[0_-6px_20px_rgba(0,0,0,0.45)] flex flex-wrap items-center justify-between gap-3">
     <div className="flex items-center gap-2.5 text-xs text-[#98A6B5]">
       <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#0070F2]/20 border border-[#0070F2]/50 text-[#4DB1FF] font-medium">
         Draft Active
@@ -340,7 +340,7 @@ const CharacteristicObjectPage: React.FC<{
       {/* Sticky Object Page Header + Anchor Tab Bar */}
       <div
         ref={stickyHeaderRef}
-        className="sticky -top-6 z-20 -mx-6 px-6 pt-5 pb-0 bg-[#1B232D]/95 backdrop-blur border-b border-[#2A3441] shadow-md"
+        className="sticky -top-6 z-20 -mx-6 px-6 pt-5 pb-0 bg-[#1c2228]/95 backdrop-blur border-b border-[#2e3742] shadow-md"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
@@ -440,7 +440,7 @@ const CharacteristicObjectPage: React.FC<{
       {/* Section 1: General */}
       <section
         ref={registerSection('char-general')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-4">General</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -461,7 +461,7 @@ const CharacteristicObjectPage: React.FC<{
                 type="text"
                 value={selectedChar.description}
                 onChange={(e) => onUpdateChar((c) => ({ ...c, description: e.target.value }))}
-                className="w-full px-3 py-1.5 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full px-3 py-1.5 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
               />
             ) : (
               <div className="text-sm text-white">{selectedChar.description}</div>
@@ -500,7 +500,7 @@ const CharacteristicObjectPage: React.FC<{
       {/* Section 2: Quantitative Data or Catalog */}
       <section
         ref={registerSection('char-spec')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-4">
           {selectedChar.type === 'Quantitative' ? 'Quantitative Data' : 'Catalog & Selected Set'}
@@ -517,7 +517,7 @@ const CharacteristicObjectPage: React.FC<{
                   onChange={(e) =>
                     onUpdateChar((c) => ({ ...c, lowerLimit: parseFloat(e.target.value) || 0 }))
                   }
-                  className="w-full px-3 py-1.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full px-3 py-1.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="font-mono-num text-base font-semibold text-white">
@@ -535,7 +535,7 @@ const CharacteristicObjectPage: React.FC<{
                   onChange={(e) =>
                     onUpdateChar((c) => ({ ...c, targetValue: parseFloat(e.target.value) || 0 }))
                   }
-                  className="w-full px-3 py-1.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full px-3 py-1.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="font-mono-num text-base font-semibold text-[#4DB1FF]">
@@ -553,7 +553,7 @@ const CharacteristicObjectPage: React.FC<{
                   onChange={(e) =>
                     onUpdateChar((c) => ({ ...c, upperLimit: parseFloat(e.target.value) || 0 }))
                   }
-                  className="w-full px-3 py-1.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full px-3 py-1.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="font-mono-num text-base font-semibold text-white">
@@ -591,13 +591,13 @@ const CharacteristicObjectPage: React.FC<{
               </div>
             </div>
 
-            <div className="border-t border-[#2A3441] pt-4 overflow-x-auto">
+            <div className="border-t border-[#2e3742] pt-4 overflow-x-auto">
               <div className="text-xs font-medium text-[#98A6B5] mb-3">
                 Allowed Selected Set Codes ({selectedChar.selectedSet || 'RM01'})
               </div>
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                  <tr className="border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                     <th className="py-2 pr-4 font-medium">Code</th>
                     <th className="py-2 pr-4 font-medium">Short Text</th>
                     <th className="py-2 font-medium">Code Valuation</th>
@@ -635,7 +635,7 @@ const CharacteristicObjectPage: React.FC<{
       {/* Section 3: Sample */}
       <section
         ref={registerSection('char-sample')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-4">Sample</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -661,7 +661,7 @@ const CharacteristicObjectPage: React.FC<{
       {/* Section 4: Dependent Specs */}
       <section
         ref={registerSection('char-dependent')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6 space-y-3"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6 space-y-3"
       >
         <h2 className="text-sm font-semibold text-white">Dependent Specifications</h2>
         <div className="text-xs text-[#98A6B5]">
@@ -671,7 +671,7 @@ const CharacteristicObjectPage: React.FC<{
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+              <tr className="border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                 <th className="py-2 pr-4 font-medium">Material</th>
                 <th className="py-2 pr-4 font-medium">Plant</th>
                 <th className="py-2 pr-4 font-medium">Supplier</th>
@@ -699,7 +699,7 @@ const CharacteristicObjectPage: React.FC<{
       {/* Section 5: Administrative Data */}
       <section
         ref={registerSection('char-admin')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-4">Administrative Data</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -993,7 +993,7 @@ const OperationObjectPage: React.FC<{
       {/* Sticky Operation Header + Breadcrumb + Anchor Tab Bar */}
       <div
         ref={stickyHeaderRef}
-        className="sticky -top-6 z-20 -mx-6 px-6 pt-5 pb-0 bg-[#1B232D]/95 backdrop-blur border-b border-[#2A3441] shadow-md"
+        className="sticky -top-6 z-20 -mx-6 px-6 pt-5 pb-0 bg-[#1c2228]/95 backdrop-blur border-b border-[#2e3742] shadow-md"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
@@ -1089,7 +1089,7 @@ const OperationObjectPage: React.FC<{
       {/* SECTION 1: GENERAL (Overview, Standard Values, Conversion of Units of Measure) */}
       <section
         ref={registerSection('op-general')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6 space-y-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6 space-y-6"
       >
         <h2 className="text-base font-semibold text-white">General</h2>
 
@@ -1116,7 +1116,7 @@ const OperationObjectPage: React.FC<{
                   onChange={(e) =>
                     onUpdateOp((op) => ({ ...op, controlKey: e.target.value }))
                   }
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 >
                   {CONTROL_KEY_OPTIONS.map((opt) => (
                     <option key={opt.code} value={opt.code}>
@@ -1141,7 +1141,7 @@ const OperationObjectPage: React.FC<{
                     onChange={(e) =>
                       onUpdateOp((op) => ({ ...op, plant: e.target.value }))
                     }
-                    className="w-full h-9 pl-3 pr-9 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 pl-3 pr-9 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -1174,7 +1174,7 @@ const OperationObjectPage: React.FC<{
                   onChange={(e) =>
                     onUpdateOp((op) => ({ ...op, description: e.target.value }))
                   }
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="h-9 flex items-center text-sm text-white">
@@ -1194,7 +1194,7 @@ const OperationObjectPage: React.FC<{
                       onUpdateOp((op) => ({ ...op, workCenter: e.target.value }))
                     }
                     placeholder="Select or enter Work Center..."
-                    className="w-full h-9 pl-3 pr-9 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 pl-3 pr-9 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -1242,7 +1242,7 @@ const OperationObjectPage: React.FC<{
                         baseQty: Math.max(1, parseFloat(e.target.value) || 1),
                       }))
                     }
-                    className="w-28 h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-right text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-28 h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-right text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                   <div className="relative flex items-center w-28">
                     <input
@@ -1251,7 +1251,7 @@ const OperationObjectPage: React.FC<{
                       onChange={(e) =>
                         onUpdateOp((op) => ({ ...op, uom: e.target.value.toUpperCase() }))
                       }
-                      className="w-full h-9 pl-3 pr-8 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-9 pl-3 pr-8 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                     />
                     <button
                       type="button"
@@ -1299,7 +1299,7 @@ const OperationObjectPage: React.FC<{
                       headerToOpRatio: `Header ${val} : Operation ${op.opRatio ?? 1}`,
                     }));
                   }}
-                  className="w-32 h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-right text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-32 h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-right text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="h-9 flex items-center font-mono-num text-sm text-white">
@@ -1323,7 +1323,7 @@ const OperationObjectPage: React.FC<{
                       headerToOpRatio: `Header ${op.headerRatio ?? 1} : Operation ${val}`,
                     }));
                   }}
-                  className="w-32 h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-right text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-32 h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-right text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="h-9 flex items-center font-mono-num text-sm text-white">
@@ -1345,9 +1345,9 @@ const OperationObjectPage: React.FC<{
       {/* SECTION 2: CHARACTERISTICS (Items (2)) */}
       <section
         ref={registerSection('op-characteristics')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden"
       >
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-white">Characteristics</h2>
             <div className="text-xs text-[#98A6B5] mt-0.5">
@@ -1403,14 +1403,14 @@ const OperationObjectPage: React.FC<{
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                 <th className="pl-5 pr-2 py-3 w-10">
                   <input
                     type="checkbox"
                     checked={allChecked}
                     onChange={toggleAllChars}
                     aria-label="Select all characteristics"
-                    className="rounded border-[#46566A] bg-[#12171C] accent-[#0070F2] cursor-pointer"
+                    className="rounded border-[#46566A] bg-[#12171c] accent-[#0070F2] cursor-pointer"
                   />
                 </th>
                 <th className="px-4 py-3 font-medium">Inspection Characteristic</th>
@@ -1453,7 +1453,7 @@ const OperationObjectPage: React.FC<{
                           checked={isChecked}
                           onChange={() => toggleCharCheck(ch.id)}
                           aria-label={`Select characteristic ${ch.itemNo}`}
-                          className="rounded border-[#46566A] bg-[#12171C] accent-[#0070F2] cursor-pointer"
+                          className="rounded border-[#46566A] bg-[#12171c] accent-[#0070F2] cursor-pointer"
                         />
                       </td>
                       <td className="px-4 py-3.5">
@@ -1476,7 +1476,7 @@ const OperationObjectPage: React.FC<{
                                   ),
                                 }))
                               }
-                              className="h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                              className="h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                             />
                           ) : (
                             <span className="font-medium text-white">{ch.description}</span>
@@ -1532,7 +1532,7 @@ const OperationObjectPage: React.FC<{
                             }));
                           }}
                           aria-label={`Quantitative indicator for ${ch.description}`}
-                          className="w-4 h-4 rounded border-[#46566A] bg-[#12171C] accent-[#0070F2] disabled:opacity-80 cursor-pointer disabled:cursor-default"
+                          className="w-4 h-4 rounded border-[#46566A] bg-[#12171c] accent-[#0070F2] disabled:opacity-80 cursor-pointer disabled:cursor-default"
                         />
                       </td>
                       <td className="px-4 py-3.5 text-right">
@@ -1561,7 +1561,7 @@ const OperationObjectPage: React.FC<{
       {/* SECTION 3: ADMINISTRATIVE DATA */}
       <section
         ref={registerSection('op-admin')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-base font-semibold text-white mb-4">Administrative Data</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
@@ -1612,9 +1612,9 @@ const OperationObjectPage: React.FC<{
           <form
             onSubmit={handleCreateCustomChar}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-[#1B232D] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
+            className="w-full max-w-lg bg-[#1c2228] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
           >
-            <div className="px-5 py-3.5 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
               <h3 className="text-sm font-semibold text-white">
                 Create Inspection Characteristic (Operation {selectedOp.operationNo})
               </h3>
@@ -1637,7 +1637,7 @@ const OperationObjectPage: React.FC<{
                     value={newCharMic}
                     onChange={(e) => setNewCharMic(e.target.value)}
                     placeholder="e.g. MELT_FLOW"
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1649,7 +1649,7 @@ const OperationObjectPage: React.FC<{
                     onChange={(e) =>
                       setNewCharType(e.target.value as 'Quantitative' | 'Qualitative')
                     }
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   >
                     <option value="Quantitative">Quantitative</option>
                     <option value="Qualitative">Qualitative</option>
@@ -1666,7 +1666,7 @@ const OperationObjectPage: React.FC<{
                   value={newCharDesc}
                   onChange={(e) => setNewCharDesc(e.target.value)}
                   placeholder="e.g. Melt Flow Index (190°C / 2.16kg)"
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               </div>
               {newCharType === 'Quantitative' && (
@@ -1678,7 +1678,7 @@ const OperationObjectPage: React.FC<{
                       step="0.01"
                       value={newCharLower}
                       onChange={(e) => setNewCharLower(e.target.value)}
-                      className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                      className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                     />
                   </div>
                   <div>
@@ -1688,7 +1688,7 @@ const OperationObjectPage: React.FC<{
                       step="0.01"
                       value={newCharTarget}
                       onChange={(e) => setNewCharTarget(e.target.value)}
-                      className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                      className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                     />
                   </div>
                   <div>
@@ -1698,7 +1698,7 @@ const OperationObjectPage: React.FC<{
                       step="0.01"
                       value={newCharUpper}
                       onChange={(e) => setNewCharUpper(e.target.value)}
-                      className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                      className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                     />
                   </div>
                   <div>
@@ -1707,13 +1707,13 @@ const OperationObjectPage: React.FC<{
                       type="text"
                       value={newCharUom}
                       onChange={(e) => setNewCharUom(e.target.value)}
-                      className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                      className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                     />
                   </div>
                 </div>
               )}
             </div>
-            <div className="px-5 py-3 bg-[#151C24] border-t border-[#2A3441] flex justify-end gap-2">
+            <div className="px-5 py-3 bg-[#161c22] border-t border-[#2e3742] flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowCreateCharModal(false)}
@@ -1740,9 +1740,9 @@ const OperationObjectPage: React.FC<{
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-[#1B232D] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
+            className="w-full max-w-2xl bg-[#1c2228] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
           >
-            <div className="px-5 py-3.5 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   Add Master Inspection Characteristic (Plant {opPlant})
@@ -1762,7 +1762,7 @@ const OperationObjectPage: React.FC<{
             <div className="max-h-80 overflow-y-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                  <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                     <th className="px-5 py-2.5 font-medium">MIC Code</th>
                     <th className="px-4 py-2.5 font-medium">Description</th>
                     <th className="px-4 py-2.5 font-medium">Type</th>
@@ -1797,7 +1797,7 @@ const OperationObjectPage: React.FC<{
                 </tbody>
               </table>
             </div>
-            <div className="px-5 py-3 bg-[#151C24] border-t border-[#2A3441] flex justify-end">
+            <div className="px-5 py-3 bg-[#161c22] border-t border-[#2e3742] flex justify-end">
               <button
                 type="button"
                 onClick={() => setShowAddMicModal(false)}
@@ -1818,9 +1818,9 @@ const OperationObjectPage: React.FC<{
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-[#1B232D] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
+            className="w-full max-w-2xl bg-[#1c2228] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
           >
-            <div className="px-5 py-3.5 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Copy from Existing Plans</h3>
                 <p className="text-xs text-[#98A6B5] mt-0.5">
@@ -1839,7 +1839,7 @@ const OperationObjectPage: React.FC<{
             <div className="max-h-80 overflow-y-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                  <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                     <th className="px-5 py-2.5 font-medium">Group / Counter</th>
                     <th className="px-4 py-2.5 font-medium">Description</th>
                     <th className="px-4 py-2.5 font-medium">Plant</th>
@@ -1878,7 +1878,7 @@ const OperationObjectPage: React.FC<{
                 </tbody>
               </table>
             </div>
-            <div className="px-5 py-3 bg-[#151C24] border-t border-[#2A3441] flex justify-end">
+            <div className="px-5 py-3 bg-[#161c22] border-t border-[#2e3742] flex justify-end">
               <button
                 type="button"
                 onClick={() => setShowCopyPlansModal(false)}
@@ -2026,7 +2026,7 @@ const PlanDetailObjectPage: React.FC<{
       {/* Sticky Object Page Header + Anchor Tabs */}
       <div
         ref={stickyHeaderRef}
-        className="sticky -top-6 z-20 -mx-6 px-6 pt-5 pb-0 bg-[#1B232D]/95 backdrop-blur border-b border-[#2A3441] shadow-md"
+        className="sticky -top-6 z-20 -mx-6 px-6 pt-5 pb-0 bg-[#1c2228]/95 backdrop-blur border-b border-[#2e3742] shadow-md"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
@@ -2103,7 +2103,7 @@ const PlanDetailObjectPage: React.FC<{
 
       {/* SECTION 1: GENERAL */}
       <section ref={registerSection('plan-general')} className="space-y-5">
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6">
           <h2 className="text-sm font-semibold text-white mb-4">General — Header Data</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div>
@@ -2119,7 +2119,7 @@ const PlanDetailObjectPage: React.FC<{
                   type="text"
                   value={draftPlan.description}
                   onChange={(e) => setDraftPlan({ ...draftPlan, description: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full px-3 py-1.5 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="text-sm text-white">{currentPlan.description}</div>
@@ -2137,7 +2137,7 @@ const PlanDetailObjectPage: React.FC<{
                 <select
                   value={draftPlan.usage}
                   onChange={(e) => setDraftPlan({ ...draftPlan, usage: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full px-3 py-1.5 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 >
                   <option value="5 (Goods Receipt)">5 (Goods Receipt)</option>
                   <option value="6 (Production)">6 (Production)</option>
@@ -2153,7 +2153,7 @@ const PlanDetailObjectPage: React.FC<{
                 <select
                   value={draftPlan.status}
                   onChange={(e) => setDraftPlan({ ...draftPlan, status: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full px-3 py-1.5 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 >
                   <option value="4 (Released (General))">4 (Released (General))</option>
                   <option value="1 (Created)">1 (Created)</option>
@@ -2181,7 +2181,7 @@ const PlanDetailObjectPage: React.FC<{
             </div>
           </div>
 
-          <div className="mt-6 pt-5 border-t border-[#2A3441]">
+          <div className="mt-6 pt-5 border-t border-[#2e3742]">
             <h3 className="text-xs font-semibold text-[#C8D1DB] mb-3.5">Quality Management</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div>
@@ -2208,9 +2208,9 @@ const PlanDetailObjectPage: React.FC<{
       {/* SECTION 2: MATERIAL ASSIGNMENT */}
       <section
         ref={registerSection('plan-material')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden"
       >
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-2">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold text-white">
             Material Assignment ({currentPlan.materialAssignments.length})
           </h2>
@@ -2227,7 +2227,7 @@ const PlanDetailObjectPage: React.FC<{
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                 <th className="px-5 py-3 font-medium">Material</th>
                 <th className="px-4 py-3 font-medium">Description</th>
                 <th className="px-4 py-3 font-medium">Plant</th>
@@ -2255,9 +2255,9 @@ const PlanDetailObjectPage: React.FC<{
       {/* SECTION 3: OPERATIONS (EXACT SAP S/4HANA #InspectionBillOfOperations-manage TABLE) */}
       <section
         ref={registerSection('plan-operations')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden"
       >
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-semibold text-white">Operations</h2>
             <p className="text-xs text-[#98A6B5] mt-0.5">
@@ -2293,7 +2293,7 @@ const PlanDetailObjectPage: React.FC<{
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                 <th className="pl-5 pr-2 py-3 w-10">
                   <input
                     type="checkbox"
@@ -2306,7 +2306,7 @@ const PlanDetailObjectPage: React.FC<{
                       )
                     }
                     aria-label="Select all operations"
-                    className="rounded border-[#46566A] bg-[#12171C] accent-[#0070F2] cursor-pointer"
+                    className="rounded border-[#46566A] bg-[#12171c] accent-[#0070F2] cursor-pointer"
                   />
                 </th>
                 <th className="px-4 py-3 font-medium whitespace-nowrap">Operations</th>
@@ -2346,7 +2346,7 @@ const PlanDetailObjectPage: React.FC<{
                           )
                         }
                         aria-label={`Select operation ${op.operationNo}`}
-                        className="rounded border-[#46566A] bg-[#12171C] accent-[#0070F2] cursor-pointer"
+                        className="rounded border-[#46566A] bg-[#12171c] accent-[#0070F2] cursor-pointer"
                       />
                     </td>
 
@@ -2376,7 +2376,7 @@ const PlanDetailObjectPage: React.FC<{
                               controlKey: e.target.value,
                             }))
                           }
-                          className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+                          className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
                         >
                           {CONTROL_KEY_OPTIONS.map((opt) => (
                             <option key={opt.code} value={opt.code}>
@@ -2405,7 +2405,7 @@ const PlanDetailObjectPage: React.FC<{
                               description: e.target.value,
                             }))
                           }
-                          className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                          className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                         />
                       ) : (
                         <span className="font-medium text-white">{op.description}</span>
@@ -2427,7 +2427,7 @@ const PlanDetailObjectPage: React.FC<{
                                 plant: e.target.value,
                               }))
                             }
-                            className="w-full h-8 pl-2.5 pr-7 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                            className="w-full h-8 pl-2.5 pr-7 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                           />
                           <button
                             type="button"
@@ -2469,7 +2469,7 @@ const PlanDetailObjectPage: React.FC<{
                                 baseQty: Math.max(1, parseFloat(e.target.value) || 1),
                               }))
                             }
-                            className="w-16 h-8 px-2 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-right text-white focus:border-[#4DB1FF] focus:outline-none"
+                            className="w-16 h-8 px-2 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-right text-white focus:border-[#4DB1FF] focus:outline-none"
                           />
                           <div className="relative flex items-center w-20">
                             <input
@@ -2481,7 +2481,7 @@ const PlanDetailObjectPage: React.FC<{
                                   uom: e.target.value.toUpperCase(),
                                 }))
                               }
-                              className="w-full h-8 pl-2 pr-7 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                              className="w-full h-8 pl-2 pr-7 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                             />
                             <button
                               type="button"
@@ -2535,7 +2535,7 @@ const PlanDetailObjectPage: React.FC<{
       {/* SECTION 4: ATTACHMENTS */}
       <section
         ref={registerSection('plan-attachments')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-3">
           Attachments — Controlled SOP & Specification Documents ({currentPlan.attachments.length})
@@ -2566,7 +2566,7 @@ const PlanDetailObjectPage: React.FC<{
       {/* SECTION 5: ADMINISTRATIVE DATA */}
       <section
         ref={registerSection('plan-admin')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-4">Administrative Data</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
@@ -2902,7 +2902,7 @@ export const InspectionPlansScreen: React.FC = () => {
       </div>
 
       {/* SAP Fiori Filter Bar */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-4">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
           <div>
             <label className="block text-xs text-[#98A6B5] mb-1">Plant</label>
@@ -2911,7 +2911,7 @@ export const InspectionPlansScreen: React.FC = () => {
               value={filterPlant}
               onChange={(e) => setFilterPlant(e.target.value)}
               placeholder="1100"
-              className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
           <div>
@@ -2921,7 +2921,7 @@ export const InspectionPlansScreen: React.FC = () => {
               value={filterGroup}
               onChange={(e) => setFilterGroup(e.target.value)}
               placeholder="e.g. 4"
-              className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
           <div>
@@ -2931,7 +2931,7 @@ export const InspectionPlansScreen: React.FC = () => {
               value={filterCounter}
               onChange={(e) => setFilterCounter(e.target.value)}
               placeholder="e.g. 1"
-              className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
           <div>
@@ -2939,7 +2939,7 @@ export const InspectionPlansScreen: React.FC = () => {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
             >
               <option value="ALL">All Statuses</option>
               <option value="4 (Released">4 (Released (General))</option>
@@ -2952,7 +2952,7 @@ export const InspectionPlansScreen: React.FC = () => {
               type="date"
               value={filterValidFrom}
               onChange={(e) => setFilterValidFrom(e.target.value)}
-              className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
           <div>
@@ -2964,7 +2964,7 @@ export const InspectionPlansScreen: React.FC = () => {
                 value={filterMaterial}
                 onChange={(e) => setFilterMaterial(e.target.value)}
                 placeholder="RM000021 / LDPE"
-                className="w-full h-9 pl-8 pr-2.5 rounded bg-[#12171C] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-9 pl-8 pr-2.5 rounded bg-[#12171c] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
               />
             </div>
           </div>
@@ -2990,8 +2990,8 @@ export const InspectionPlansScreen: React.FC = () => {
       </div>
 
       {/* Inspection Plans Table */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex items-center justify-between">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex items-center justify-between">
           <h2 className="text-sm font-semibold text-white">
             Inspection Plans ({filteredPlans.length})
           </h2>
@@ -3003,7 +3003,7 @@ export const InspectionPlansScreen: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                 <th className="px-5 py-3 font-medium">Group / Counter</th>
                 <th className="px-4 py-3 font-medium">Inspection Plan Description</th>
                 <th className="px-4 py-3 font-medium">Material</th>

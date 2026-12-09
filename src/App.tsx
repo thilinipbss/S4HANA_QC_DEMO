@@ -13,6 +13,7 @@ import { CatalogsSamplingScreen } from './screens/CatalogsSamplingScreen';
 import { EngineerOverviewScreen } from './screens/EngineerOverviewScreen';
 import { InspectionLotsScreen } from './screens/InspectionLotsScreen';
 import { InspectionPlansScreen } from './screens/InspectionPlansScreen';
+import { LaunchpadScreen } from './screens/LaunchpadScreen';
 import { MasterCharsScreen } from './screens/MasterCharsScreen';
 import { MaterialDocumentsScreen } from './screens/MaterialDocumentsScreen';
 import { MaterialMasterScreen } from './screens/MaterialMasterScreen';
@@ -25,6 +26,8 @@ const WorkspaceRouter: React.FC = () => {
   const { activeRoute } = useQM();
 
   switch (activeRoute) {
+    case 'launchpad':
+      return <LaunchpadScreen />;
     case 'master-chars':
       return <MasterCharsScreen />;
     case 'catalogs-sampling':
@@ -48,7 +51,7 @@ const WorkspaceRouter: React.FC = () => {
     case 'inspection-lots':
       return <InspectionLotsScreen />;
     default:
-      return <InspectionPlansScreen />;
+      return <LaunchpadScreen />;
   }
 };
 

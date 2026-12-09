@@ -23,9 +23,9 @@ export const COAModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-[#1B232D] border border-[#344254] rounded-lg w-full max-w-4xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg w-full max-w-4xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         {/* Modal Toolbar */}
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex items-center justify-between gap-4 no-print shrink-0">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex items-center justify-between gap-4 no-print shrink-0">
           <div>
             <h2 className="text-sm font-semibold text-white">
               Edinborough Products (Pvt) Ltd — Certificate of Analysis (COA)

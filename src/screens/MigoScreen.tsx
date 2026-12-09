@@ -291,9 +291,9 @@ export const MigoScreen: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Main SAP WebGUI MIGO Workspace Frame */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
         {/* Top MIGO WebGUI Toolbar */}
-        <div className="px-4 py-2.5 bg-[#141A21] border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 py-2.5 bg-[#141A21] border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -308,7 +308,7 @@ export const MigoScreen: React.FC = () => {
               <span>{overviewVisible ? 'Hide Overview' : 'Show Overview'}</span>
             </button>
 
-            <span className="h-4 w-px bg-[#2A3441]" />
+            <span className="h-4 w-px bg-[#2e3742]" />
 
             <button
               type="button"
@@ -338,7 +338,7 @@ export const MigoScreen: React.FC = () => {
         <div className="flex flex-col lg:flex-row min-h-[640px]">
           {/* LEFT: Collapsible My Documents Overview Tree */}
           {overviewVisible && (
-            <aside className="w-full lg:w-60 bg-[#151C24] border-b lg:border-b-0 lg:border-r border-[#2A3441] p-3 shrink-0 overflow-y-auto">
+            <aside className="w-full lg:w-60 bg-[#161c22] border-b lg:border-b-0 lg:border-r border-[#2e3742] p-3 shrink-0 overflow-y-auto">
               <div className="flex items-center gap-2 px-1.5 pb-2.5 mb-2 border-b border-[#25303D]">
                 <FolderOpen className="w-4 h-4 text-[#4DB1FF]" />
                 <span className="text-xs font-semibold text-white">My Documents</span>
@@ -495,14 +495,14 @@ export const MigoScreen: React.FC = () => {
           )}
 
           {/* RIGHT: Main MIGO Transaction Canvas */}
-          <div className="flex-1 min-w-0 flex flex-col divide-y divide-[#2A3441]">
+          <div className="flex-1 min-w-0 flex flex-col divide-y divide-[#2e3742]">
             {/* 1. Top Action & Reference Dropdowns Bar */}
-            <div className="px-5 py-3.5 bg-[#171F28] flex flex-wrap items-center gap-3">
+            <div className="px-5 py-3.5 bg-[#161c22] flex flex-wrap items-center gap-3">
               <select
                 aria-label="MIGO Action"
                 value={action}
                 onChange={(e) => setAction(e.target.value)}
-                className="h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-xs font-semibold text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-xs font-semibold text-white focus:border-[#4DB1FF] focus:outline-none"
               >
                 {MIGO_ACTIONS.map((act) => (
                   <option key={act} value={act}>
@@ -515,7 +515,7 @@ export const MigoScreen: React.FC = () => {
                 aria-label="MIGO Reference Document"
                 value={reference}
                 onChange={(e) => handleReferenceChange(e.target.value)}
-                className="h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-xs font-semibold text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-xs font-semibold text-white focus:border-[#4DB1FF] focus:outline-none"
               >
                 {MIGO_REFERENCES.map((ref) => (
                   <option key={ref.label} value={ref.label}>
@@ -530,10 +530,10 @@ export const MigoScreen: React.FC = () => {
                   value={referenceDocNo}
                   onChange={(e) => setReferenceDocNo(e.target.value)}
                   placeholder={`Enter ${reference} No.`}
-                  className="w-40 h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-40 h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
-                <div className="h-9 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center gap-2 text-xs text-[#DCE2E8]">
+                <div className="h-9 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center gap-2 text-xs text-[#DCE2E8]">
                   <span>{currentRefMeta.mvtDesc}</span>
                 </div>
               )}
@@ -547,13 +547,13 @@ export const MigoScreen: React.FC = () => {
                     setMovementType(e.target.value);
                     setLines((prev) => prev.map((l) => ({ ...l, movementType: e.target.value })));
                   }}
-                  className="w-16 h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-xs font-semibold text-[#4DB1FF] text-center focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-16 h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-xs font-semibold text-[#4DB1FF] text-center focus:border-[#4DB1FF] focus:outline-none"
                 />
               </div>
             </div>
 
             {/* 2. Header Data Section */}
-            <div className="px-5 py-4 bg-[#1B232D]">
+            <div className="px-5 py-4 bg-[#1c2228]">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 text-xs">
                 <div className="grid grid-cols-12 items-center gap-2">
                   <label className="col-span-5 text-[#98A6B5]">Document Date</label>
@@ -561,7 +561,7 @@ export const MigoScreen: React.FC = () => {
                     type="text"
                     value={docDate}
                     onChange={(e) => setDocDate(e.target.value)}
-                    className="col-span-7 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="col-span-7 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
                 <div className="grid grid-cols-12 items-center gap-2">
@@ -570,7 +570,7 @@ export const MigoScreen: React.FC = () => {
                     type="text"
                     value={postingDate}
                     onChange={(e) => setPostingDate(e.target.value)}
-                    className="col-span-7 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="col-span-7 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
                 <div className="flex items-center gap-2">
@@ -590,7 +590,7 @@ export const MigoScreen: React.FC = () => {
                     type="text"
                     value={materialSlip}
                     onChange={(e) => setMaterialSlip(e.target.value)}
-                    className="col-span-7 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="col-span-7 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
                 <div className="grid grid-cols-12 items-center gap-2">
@@ -599,7 +599,7 @@ export const MigoScreen: React.FC = () => {
                     type="text"
                     value={headerText}
                     onChange={(e) => setHeaderText(e.target.value)}
-                    className="col-span-7 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="col-span-7 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
                 <div className="grid grid-cols-12 items-center gap-2">
@@ -608,15 +608,15 @@ export const MigoScreen: React.FC = () => {
                     type="text"
                     value={grGiSlipNo}
                     onChange={(e) => setGrGiSlipNo(e.target.value)}
-                    className="col-span-7 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="col-span-7 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
             {/* 3. Line Item Grid + Distribute Quantity Toolbar */}
-            <div className="bg-[#1B232D]">
-              <div className="px-5 py-2.5 bg-[#151C24] border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-[#1c2228]">
+              <div className="px-5 py-2.5 bg-[#161c22] border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-2">
                 <div className="text-xs font-semibold text-white">
                   Item Overview ({lines.length} {lines.length === 1 ? 'Line' : 'Lines'} · Total{' '}
                   <span className="font-mono-num text-[#4DB1FF]">
@@ -652,10 +652,10 @@ export const MigoScreen: React.FC = () => {
                 </div>
               </div>
 
-              <div className="overflow-x-auto bg-[#12171C]">
+              <div className="overflow-x-auto bg-[#12171c]">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="bg-[#171F28] border-b border-[#2A3441] text-[#98A6B5] text-left">
+                    <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                       <th className="px-4 py-2.5 font-medium w-14">Line</th>
                       <th className="px-3 py-2.5 font-medium">Material Short Text</th>
                       <th className="px-3 py-2.5 font-medium text-center w-14">OK</th>
@@ -675,7 +675,7 @@ export const MigoScreen: React.FC = () => {
                           key={line.id}
                           onClick={() => setSelectedLineId(line.id)}
                           className={`cursor-pointer transition-colors ${
-                            active ? 'bg-[#0070F2]/20' : 'hover:bg-[#1B232D]'
+                            active ? 'bg-[#0070F2]/20' : 'hover:bg-[#1c2228]'
                           }`}
                         >
                           <td className="px-4 py-2.5 font-mono-num font-semibold text-[#4DB1FF]">
@@ -729,8 +729,8 @@ export const MigoScreen: React.FC = () => {
 
             {/* 4. Item Detail Tabs: Material | Quantity | Where | Partner | Batch | Account Assignment */}
             {selectedLine && (
-              <div className="bg-[#1B232D] flex-1">
-                <div className="px-4 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between gap-4 overflow-x-auto">
+              <div className="bg-[#1c2228] flex-1">
+                <div className="px-4 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between gap-4 overflow-x-auto">
                   <div className="flex items-center gap-1">
                     {(
                       [
@@ -748,7 +748,7 @@ export const MigoScreen: React.FC = () => {
                         onClick={() => setDetailTab(tab)}
                         className={`px-3.5 py-2.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap ${
                           detailTab === tab
-                            ? 'border-[#4DB1FF] text-[#4DB1FF] bg-[#1B232D]'
+                            ? 'border-[#4DB1FF] text-[#4DB1FF] bg-[#1c2228]'
                             : 'border-transparent text-[#98A6B5] hover:text-white'
                         }`}
                       >
@@ -766,19 +766,19 @@ export const MigoScreen: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-xs">
                       <div>
                         <label className="block text-[#98A6B5] mb-1">Material</label>
-                        <div className="h-8 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center font-mono-num text-white">
+                        <div className="h-8 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center font-mono-num text-white">
                           {selectedLine.materialCode}
                         </div>
                       </div>
                       <div>
                         <label className="block text-[#98A6B5] mb-1">Material Short Text</label>
-                        <div className="h-8 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center text-white">
+                        <div className="h-8 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center text-white">
                           {selectedLine.materialDesc}
                         </div>
                       </div>
                       <div>
                         <label className="block text-[#98A6B5] mb-1">Material Group</label>
-                        <div className="h-8 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center font-mono-num text-[#DCE2E8]">
+                        <div className="h-8 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center font-mono-num text-[#DCE2E8]">
                           PKG-POLY (Food Grade LDPE)
                         </div>
                       </div>
@@ -799,14 +799,14 @@ export const MigoScreen: React.FC = () => {
                                 qty: Math.max(1, parseInt(e.target.value, 10) || 1),
                               })
                             }
-                            className="w-32 h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                            className="w-32 h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                           />
                           <span className="font-mono-num text-[#98A6B5]">{selectedLine.uom}</span>
                         </div>
                       </div>
                       <div>
                         <label className="block text-[#98A6B5] mb-1">Qty in SKU</label>
-                        <div className="h-8 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center font-mono-num text-white">
+                        <div className="h-8 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center font-mono-num text-white">
                           {selectedLine.qty.toLocaleString()} {selectedLine.uom}
                         </div>
                       </div>
@@ -827,7 +827,7 @@ export const MigoScreen: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-xs">
                       <div>
                         <label className="block text-[#98A6B5] mb-1">Movement Type</label>
-                        <div className="h-8 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center justify-between">
+                        <div className="h-8 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center justify-between">
                           <span className="font-mono-num font-semibold text-[#4DB1FF]">
                             {selectedLine.movementType}
                           </span>
@@ -839,7 +839,7 @@ export const MigoScreen: React.FC = () => {
                         <select
                           value={selectedLine.stockType}
                           onChange={(e) => updateSelectedLine({ stockType: e.target.value })}
-                          className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] text-white focus:border-[#4DB1FF] focus:outline-none"
+                          className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] text-white focus:border-[#4DB1FF] focus:outline-none"
                         >
                           <option value="Unrestricted-Use">Unrestricted-Use</option>
                           <option value="Quality Inspection">Quality Inspection</option>
@@ -848,7 +848,7 @@ export const MigoScreen: React.FC = () => {
                       </div>
                       <div>
                         <label className="block text-[#98A6B5] mb-1">Plant</label>
-                        <div className="h-8 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center font-mono-num text-white">
+                        <div className="h-8 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center font-mono-num text-white">
                           {plant} · General Plant - Padukka
                         </div>
                       </div>
@@ -876,7 +876,7 @@ export const MigoScreen: React.FC = () => {
                                 setSlocModalOpen(true);
                               }
                             }}
-                            className="w-28 h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                            className="w-28 h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                           />
                           <button
                             type="button"
@@ -897,13 +897,13 @@ export const MigoScreen: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
                       <div>
                         <label className="block text-[#98A6B5] mb-1">Supplier</label>
-                        <div className="h-8 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center text-white">
+                        <div className="h-8 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center text-white">
                           {selectedLine.supplier}
                         </div>
                       </div>
                       <div>
                         <label className="block text-[#98A6B5] mb-1">Goods Recipient / Unloading Point</label>
-                        <div className="h-8 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center text-[#DCE2E8]">
+                        <div className="h-8 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center text-[#DCE2E8]">
                           Padukka Receiving Bay 02 — QC Quarantine Dock
                         </div>
                       </div>
@@ -922,7 +922,7 @@ export const MigoScreen: React.FC = () => {
                             value={selectedLine.batch}
                             onChange={(e) => updateSelectedLine({ batch: e.target.value })}
                             placeholder="Leave blank for auto-gen"
-                            className="flex-1 h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none"
+                            className="flex-1 h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none"
                           />
                           <button
                             type="button"
@@ -960,7 +960,7 @@ export const MigoScreen: React.FC = () => {
                           type="text"
                           value={selectedLine.mfgDate}
                           onChange={(e) => updateSelectedLine({ mfgDate: e.target.value })}
-                          className="w-40 h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                          className="w-40 h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                         />
                       </div>
 
@@ -970,7 +970,7 @@ export const MigoScreen: React.FC = () => {
                           type="text"
                           value={selectedLine.sled}
                           onChange={(e) => updateSelectedLine({ sled: e.target.value })}
-                          className="w-40 h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                          className="w-40 h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -980,19 +980,19 @@ export const MigoScreen: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-xs">
                       <div>
                         <label className="block text-[#98A6B5] mb-1">G/L Account</label>
-                        <div className="h-8 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center font-mono-num text-white">
+                        <div className="h-8 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center font-mono-num text-white">
                           {selectedLine.glAccount} · Inventory Raw Materials
                         </div>
                       </div>
                       <div>
                         <label className="block text-[#98A6B5] mb-1">Cost Center</label>
-                        <div className="h-8 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center font-mono-num text-white">
+                        <div className="h-8 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center font-mono-num text-white">
                           {selectedLine.costCenter}
                         </div>
                       </div>
                       <div>
                         <label className="block text-[#98A6B5] mb-1">Functional Area</label>
-                        <div className="h-8 px-3 rounded bg-[#151C24] border border-[#2A3441] flex items-center text-[#4DB1FF] font-medium">
+                        <div className="h-8 px-3 rounded bg-[#161c22] border border-[#2e3742] flex items-center text-[#4DB1FF] font-medium">
                           {selectedLine.functionalArea}
                         </div>
                       </div>
@@ -1007,7 +1007,7 @@ export const MigoScreen: React.FC = () => {
 
       {/* Live Post Confirmation Banner */}
       {lastPostedResult && (
-        <div className="bg-[#1B232D] border border-[#3A6B35] rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-[#1c2228] border border-[#3A6B35] rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-[#5DC122] shrink-0 mt-0.5" />
             <div>

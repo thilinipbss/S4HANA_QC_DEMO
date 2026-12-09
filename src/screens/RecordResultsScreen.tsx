@@ -50,7 +50,7 @@ const CharProgressMiniBar: React.FC<{ lot: InspectionLot }> = ({ lot }) => {
   return (
     <div className="min-w-[160px]" title={`Open: ${open} · Rejected: ${rejected} · Accepted: ${accepted} · Skipped: ${skipped}`}>
       {/* 4-segment mini bar */}
-      <div className="h-2 w-full bg-[#12171C] rounded-sm overflow-hidden flex border border-[#2A3441]">
+      <div className="h-2 w-full bg-[#12171c] rounded-sm overflow-hidden flex border border-[#2e3742]">
         {accepted > 0 && (
           <div
             style={{ width: `${(accepted / safeTotal) * 100}%` }}
@@ -527,7 +527,7 @@ export const RecordResultsScreen: React.FC = () => {
     return (
       <div className="space-y-5 pb-20">
         {!canRecord && (
-          <div className="bg-[#1B232D] border border-[#6E4D1B] rounded-lg px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-[#1c2228] border border-[#6E4D1B] rounded-lg px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs text-[#F5B041]">
               <Lock className="w-4 h-4 shrink-0" />
               <span>
@@ -547,7 +547,7 @@ export const RecordResultsScreen: React.FC = () => {
         )}
 
         {/* Sticky Inspection Object Header */}
-        <div className="sticky -top-6 z-20 -mx-6 px-6 py-4 bg-[#1B232D]/95 backdrop-blur border-b border-[#2A3441] shadow-md">
+        <div className="sticky -top-6 z-20 -mx-6 px-6 py-4 bg-[#1c2228]/95 backdrop-blur border-b border-[#2e3742] shadow-md">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 text-xs text-[#98A6B5]">
@@ -636,9 +636,9 @@ export const RecordResultsScreen: React.FC = () => {
         </div>
 
         {/* Characteristics Results Table — SAP Fiori Inspection Object / Inspection Characteristics */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
           {/* SAP Table Toolbar: All Characteristics ▾ | Add Characteristic | Create Defect ▾ */}
-          <div className="px-5 py-3.5 border-b border-[#2A3441] bg-[#151C24] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-5 py-3.5 border-b border-[#2e3742] bg-[#161c22] flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="text-sm font-semibold text-white">
                 Inspection Characteristics ({visibleCharRows.length})
@@ -648,7 +648,7 @@ export const RecordResultsScreen: React.FC = () => {
                 value={charFilterMode}
                 onChange={(e) => setCharFilterMode(e.target.value as CharFilterMode)}
                 aria-label="Filter Inspection Characteristics"
-                className="h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] text-xs font-medium text-[#EAECEE] focus:border-[#4DB1FF] focus:outline-none"
+                className="h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] text-xs font-medium text-[#EAECEE] focus:border-[#4DB1FF] focus:outline-none"
               >
                 <option value="ALL">All Characteristics ({activeRows.length})</option>
                 <option value="OPEN">
@@ -699,7 +699,7 @@ export const RecordResultsScreen: React.FC = () => {
                 </button>
 
                 {createDefectMenuOpen && (
-                  <div className="absolute right-0 mt-1.5 w-64 bg-[#1B232D] border border-[#394759] rounded-md shadow-2xl py-1 z-30">
+                  <div className="absolute right-0 mt-1.5 w-64 bg-[#1c2228] border border-[#394759] rounded-md shadow-2xl py-1 z-30">
                     <button
                       type="button"
                       onClick={() => openCreateDefectDialog('CHAR')}
@@ -732,7 +732,7 @@ export const RecordResultsScreen: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1280px] text-xs">
               <thead>
-                <tr className="bg-[#171F28] border-b border-[#2A3441] text-[11px] text-[#98A6B5] text-left">
+                <tr className="bg-[#161c22] border-b border-[#2e3742] text-[11px] text-[#98A6B5] text-left">
                   <th className="px-4 py-3 font-medium">Inspection Object</th>
                   <th className="px-3 py-3 font-medium">Material</th>
                   <th className="px-3 py-3 font-medium">Plant</th>
@@ -858,7 +858,7 @@ export const RecordResultsScreen: React.FC = () => {
                                   onFocus={() => setSelectedCharRowId(ch.id)}
                                   onChange={(e) => handleQuantitativeChange(ch.id, e.target.value)}
                                   placeholder={`${ch.targetValue?.toFixed(2) ?? '6.50'}`}
-                                  className="w-24 h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+                                  className="w-24 h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
                                 />
                                 <span className="text-[11px] text-[#98A6B5]">{ch.uom}</span>
                               </div>
@@ -878,7 +878,7 @@ export const RecordResultsScreen: React.FC = () => {
                                   setCodeModalCharId(ch.id);
                                 }}
                                 placeholder="Select Code..."
-                                className="w-24 h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-xs text-white cursor-pointer focus:border-[#4DB1FF] focus:outline-none"
+                                className="w-24 h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-xs text-white cursor-pointer focus:border-[#4DB1FF] focus:outline-none"
                               />
                               <button
                                 type="button"
@@ -974,7 +974,7 @@ export const RecordResultsScreen: React.FC = () => {
                             onFocus={() => setSelectedCharRowId(ch.id)}
                             onChange={(e) => handleRemarkChange(ch.id, e.target.value)}
                             placeholder={editMode ? 'Enter remark...' : '—'}
-                            className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] disabled:bg-[#151C24] disabled:border-[#26313E] disabled:text-[#98A6B5] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+                            className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] disabled:bg-[#161c22] disabled:border-[#26313E] disabled:text-[#98A6B5] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
                           />
                         </td>
 
@@ -1004,7 +1004,7 @@ export const RecordResultsScreen: React.FC = () => {
         </div>
 
         {/* Sticky Bottom Footer (Save / Cancel) */}
-        <div className="sticky bottom-0 z-20 -mx-6 px-6 py-3 bg-[#1A2129]/95 backdrop-blur border-t border-[#2A3441] shadow-2xl flex flex-wrap items-center justify-between gap-3">
+        <div className="sticky bottom-0 z-20 -mx-6 px-6 py-3 bg-[#1A2129]/95 backdrop-blur border-t border-[#2e3742] shadow-2xl flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 text-xs text-[#98A6B5]">
             <span>
               Progress:{' '}
@@ -1052,8 +1052,8 @@ export const RecordResultsScreen: React.FC = () => {
         {/* CHARACTERISTIC DRILLDOWN MODAL (Triggered by > Chevron or MIC Name) */}
         {drilldownChar && (
           <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-            <div className="bg-[#1B232D] border border-[#394759] rounded-lg w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-              <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between shrink-0">
+            <div className="bg-[#1c2228] border border-[#394759] rounded-lg w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+              <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between shrink-0">
                 <div>
                   <h2 className="text-sm font-semibold text-white">
                     {drilldownChar.itemNo} — {drilldownChar.description} ({drilldownChar.micCode})
@@ -1109,12 +1109,12 @@ export const RecordResultsScreen: React.FC = () => {
 
                 <div className="border-t border-[#25303D] pt-3">
                   <div className="text-[#98A6B5] mb-1">Recorded Lab Remark</div>
-                  <div className="p-3 rounded bg-[#151C24] border border-[#2A3441] text-[#DCE2E8]">
+                  <div className="p-3 rounded bg-[#161c22] border border-[#2e3742] text-[#DCE2E8]">
                     {drilldownChar.remark || 'No remark recorded yet.'}
                   </div>
                 </div>
               </div>
-              <div className="px-5 py-3 border-t border-[#2A3441] flex justify-end gap-2 shrink-0">
+              <div className="px-5 py-3 border-t border-[#2e3742] flex justify-end gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => {
@@ -1142,8 +1142,8 @@ export const RecordResultsScreen: React.FC = () => {
         {/* CREATE DEFECT MODAL */}
         {createDefectModalOpen && (
           <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-            <div className="bg-[#1B232D] border border-[#394759] rounded-lg w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-              <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between shrink-0">
+            <div className="bg-[#1c2228] border border-[#394759] rounded-lg w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+              <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between shrink-0">
                 <div>
                   <h2 className="text-sm font-semibold text-white">Create Defect</h2>
                   <p className="text-xs text-[#98A6B5] mt-0.5">
@@ -1169,7 +1169,7 @@ export const RecordResultsScreen: React.FC = () => {
                     <select
                       value={defectCodeGroup}
                       onChange={(e) => setDefectCodeGroup(e.target.value)}
-                      className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] text-white focus:border-[#4DB1FF] focus:outline-none"
                     >
                       <option value="RM01">RM01 — Raw Material Visual / Polymer</option>
                       <option value="QM01">QM01 — Chemical / pH Tolerance</option>
@@ -1182,7 +1182,7 @@ export const RecordResultsScreen: React.FC = () => {
                     <select
                       value={defectCode}
                       onChange={(e) => setDefectCode(e.target.value)}
-                      className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                     >
                       <option value="UNSA">UNSA — Off-Tint / Visual Discoloration</option>
                       <option value="OOS">OOS — Out of Quantitative Spec</option>
@@ -1200,7 +1200,7 @@ export const RecordResultsScreen: React.FC = () => {
                       onChange={(e) =>
                         setDefectSeverity(e.target.value as 'Minor' | 'Major' | 'Critical')
                       }
-                      className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] text-white focus:border-[#4DB1FF] focus:outline-none"
                     >
                       <option value="Minor">Minor Defect (Class C)</option>
                       <option value="Major">Major Defect (Class B)</option>
@@ -1214,7 +1214,7 @@ export const RecordResultsScreen: React.FC = () => {
                       min={1}
                       value={defectCount}
                       onChange={(e) => setDefectCount(parseInt(e.target.value, 10) || 1)}
-                      className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1226,12 +1226,12 @@ export const RecordResultsScreen: React.FC = () => {
                     value={defectDesc}
                     onChange={(e) => setDefectDesc(e.target.value)}
                     placeholder="Describe defect details, affected roll/sample location, and immediate containment..."
-                    className="w-full p-3 rounded bg-[#12171C] border border-[#394759] text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full p-3 rounded bg-[#12171c] border border-[#394759] text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="px-5 py-3.5 border-t border-[#2A3441] flex justify-end gap-2 shrink-0">
+              <div className="px-5 py-3.5 border-t border-[#2e3742] flex justify-end gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setCreateDefectModalOpen(false)}
@@ -1254,8 +1254,8 @@ export const RecordResultsScreen: React.FC = () => {
         {/* SELECT: CODE POPUP MODAL */}
         {codeModalCharId && (
           <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-            <div className="bg-[#1B232D] border border-[#394759] rounded-lg w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-              <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between shrink-0">
+            <div className="bg-[#1c2228] border border-[#394759] rounded-lg w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+              <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between shrink-0">
                 <div>
                   <h2 className="text-sm font-semibold text-white">Select: Code</h2>
                   <p className="text-xs text-[#98A6B5] mt-0.5">
@@ -1273,7 +1273,7 @@ export const RecordResultsScreen: React.FC = () => {
               <div className="p-4 overflow-y-auto overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                    <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                       <th className="px-4 py-2.5 font-medium">Code</th>
                       <th className="px-4 py-2.5 font-medium">Description</th>
                       <th className="px-4 py-2.5 font-medium">Valuation</th>
@@ -1309,8 +1309,8 @@ export const RecordResultsScreen: React.FC = () => {
         {/* ADD CHARACTERISTIC POPUP MODAL */}
         {addCharModalOpen && (
           <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-            <div className="bg-[#1B232D] border border-[#394759] rounded-lg w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-              <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between shrink-0">
+            <div className="bg-[#1c2228] border border-[#394759] rounded-lg w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+              <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between shrink-0">
                 <div>
                   <h2 className="text-sm font-semibold text-white">Add Characteristic</h2>
                   <p className="text-xs text-[#98A6B5] mt-0.5">
@@ -1333,7 +1333,7 @@ export const RecordResultsScreen: React.FC = () => {
                       type="text"
                       readOnly
                       value={selectedLot.lotNumber}
-                      className="w-full h-9 px-3 rounded bg-[#151C24] border border-[#2E3A48] font-mono-num text-sm text-[#98A6B5]"
+                      className="w-full h-9 px-3 rounded bg-[#161c22] border border-[#2E3A48] font-mono-num text-sm text-[#98A6B5]"
                     />
                   </div>
                   <div>
@@ -1342,7 +1342,7 @@ export const RecordResultsScreen: React.FC = () => {
                       type="text"
                       value={newCharOp}
                       onChange={(e) => setNewCharOp(e.target.value)}
-                      className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1354,7 +1354,7 @@ export const RecordResultsScreen: React.FC = () => {
                   <select
                     value={newMicCode}
                     onChange={(e) => setNewMicCode(e.target.value)}
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   >
                     {masterChars.map((m) => (
                       <option key={m.id} value={m.micCode}>
@@ -1371,7 +1371,7 @@ export const RecordResultsScreen: React.FC = () => {
                       type="text"
                       value={newCharPlant}
                       onChange={(e) => setNewCharPlant(e.target.value)}
-                      className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1380,12 +1380,12 @@ export const RecordResultsScreen: React.FC = () => {
                       type="text"
                       value={newCharVersion}
                       onChange={(e) => setNewCharVersion(e.target.value)}
-                      className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
-              <div className="px-5 py-3.5 border-t border-[#2A3441] flex justify-end gap-2 shrink-0">
+              <div className="px-5 py-3.5 border-t border-[#2e3742] flex justify-end gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setAddCharModalOpen(false)}
@@ -1428,7 +1428,7 @@ export const RecordResultsScreen: React.FC = () => {
       </div>
 
       {/* Full 10-Field SAP Fiori Filter Bar */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-4 space-y-3">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-4 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
           {/* 1. Search */}
           <div>
@@ -1440,7 +1440,7 @@ export const RecordResultsScreen: React.FC = () => {
                 value={filterSearch}
                 onChange={(e) => setFilterSearch(e.target.value)}
                 placeholder="Lot, Batch, Material..."
-                className="w-full h-8 pl-8 pr-2.5 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-8 pl-8 pr-2.5 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
               />
             </div>
           </div>
@@ -1453,7 +1453,7 @@ export const RecordResultsScreen: React.FC = () => {
               value={filterLotNo}
               onChange={(e) => setFilterLotNo(e.target.value)}
               placeholder="e.g. 50000000251"
-              className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
 
@@ -1464,7 +1464,7 @@ export const RecordResultsScreen: React.FC = () => {
               type="text"
               value={filterPlant}
               onChange={(e) => setFilterPlant(e.target.value)}
-              className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
 
@@ -1474,7 +1474,7 @@ export const RecordResultsScreen: React.FC = () => {
             <select
               value={filterOrigin}
               onChange={(e) => setFilterOrigin(e.target.value)}
-              className="w-full h-8 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-8 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
             >
               <option value="ALL">All Origins</option>
               <option value="01">01 — Goods Receipt for PO</option>
@@ -1491,7 +1491,7 @@ export const RecordResultsScreen: React.FC = () => {
               value={filterMaterial}
               onChange={(e) => setFilterMaterial(e.target.value)}
               placeholder="RM000021 / LDPE / SUGAR"
-              className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
 
@@ -1504,7 +1504,7 @@ export const RecordResultsScreen: React.FC = () => {
                 setFilterEndDate(e.target.value);
                 setRecordFilterPreset('ALL');
               }}
-              className="w-full h-8 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-8 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
             >
               <option value="ALL">All End Dates</option>
               <option value="Overdue">Overdue (Past Due)</option>
@@ -1522,7 +1522,7 @@ export const RecordResultsScreen: React.FC = () => {
                 setFilterRecordingStatus(e.target.value);
                 setRecordFilterPreset('ALL');
               }}
-              className="w-full h-8 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-8 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
             >
               <option value="ALL">All Statuses</option>
               <option value="OPEN">All Open (Not Started / In Process)</option>
@@ -1538,7 +1538,7 @@ export const RecordResultsScreen: React.FC = () => {
             <select
               value={filterCharStatus}
               onChange={(e) => setFilterCharStatus(e.target.value)}
-              className="w-full h-8 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-8 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
             >
               <option value="ALL">All Characteristic States</option>
               <option value="Open">Has Open</option>
@@ -1556,7 +1556,7 @@ export const RecordResultsScreen: React.FC = () => {
               value={filterOrder}
               onChange={(e) => setFilterOrder(e.target.value)}
               placeholder="e.g. 1000003"
-              className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
 
@@ -1568,7 +1568,7 @@ export const RecordResultsScreen: React.FC = () => {
               value={filterPO}
               onChange={(e) => setFilterPO(e.target.value)}
               placeholder="e.g. 4500000492"
-              className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
         </div>
@@ -1594,8 +1594,8 @@ export const RecordResultsScreen: React.FC = () => {
       </div>
 
       {/* 3 Fiori View Tabs + Action Toolbar (Record Multiple Results / Skipped Toggle) */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
-        <div className="px-5 pt-3 bg-[#151C24] border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
+        <div className="px-5 pt-3 bg-[#161c22] border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
           {/* 3 View Tabs */}
           <div className="flex items-center gap-6 overflow-x-auto">
             {[
@@ -1653,7 +1653,7 @@ export const RecordResultsScreen: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-[#171F28] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                   <th className="px-4 py-3 w-10 text-center">
                     <input
                       type="checkbox"
@@ -1690,7 +1690,7 @@ export const RecordResultsScreen: React.FC = () => {
                   groupedByPostingDate.map((group) => (
                     <React.Fragment key={group.dateLabel}>
                       {/* SAP Group Header Row: Document Posting Date */}
-                      <tr className="bg-[#141A21] border-y border-[#2A3441]">
+                      <tr className="bg-[#141A21] border-y border-[#2e3742]">
                         <td colSpan={9} className="px-4 py-2 text-xs font-semibold text-[#DCE2E8]">
                           Document Posting Date:{' '}
                           <span className="font-mono-num text-[#4DB1FF]">{group.dateLabel}</span>{' '}
@@ -1783,7 +1783,7 @@ export const RecordResultsScreen: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-[#171F28] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                   <th className="px-5 py-3 font-medium">Inspection Lot</th>
                   <th className="px-4 py-3 font-medium">Operation</th>
                   <th className="px-4 py-3 font-medium">Work Center</th>
@@ -1839,7 +1839,7 @@ export const RecordResultsScreen: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-[#171F28] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                   <th className="px-5 py-3 font-medium">MIC Code</th>
                   <th className="px-4 py-3 font-medium">Characteristic</th>
                   <th className="px-4 py-3 font-medium">Inspection Lot</th>

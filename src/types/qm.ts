@@ -1,6 +1,7 @@
 export type UserRole = 'ALL' | 'TECHNICIAN' | 'ENGINEER';
 
 export type AppRouteId =
+  | 'launchpad'
   | 'master-chars'
   | 'catalogs-sampling'
   | 'inspection-plans'

@@ -132,9 +132,9 @@ export const DistributeQtyModal: React.FC<DistributeQtyModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-      <div className="bg-[#1B232D] border border-[#394759] rounded-lg w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-[#1c2228] border border-[#394759] rounded-lg w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
-        <div className="px-5 py-3.5 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+        <div className="px-5 py-3.5 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <Split className="w-4 h-4 text-[#4DB1FF]" />
             <h2 className="text-sm font-semibold text-white">
@@ -152,7 +152,7 @@ export const DistributeQtyModal: React.FC<DistributeQtyModalProps> = ({
         </div>
 
         {/* Material & Plant Header */}
-        <div className="px-5 py-3.5 bg-[#171F28] border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-4 text-xs">
+        <div className="px-5 py-3.5 bg-[#161c22] border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex flex-wrap items-center gap-6">
             <div>
               <span className="text-[#98A6B5]">Material: </span>
@@ -179,10 +179,10 @@ export const DistributeQtyModal: React.FC<DistributeQtyModalProps> = ({
 
         {/* Multi-Row Split Table */}
         <div className="p-5 overflow-y-auto flex-1 space-y-4">
-          <div className="border border-[#2A3441] rounded-md overflow-x-auto bg-[#12171C]">
+          <div className="border border-[#2e3742] rounded-md overflow-x-auto bg-[#12171c]">
             <table className="w-full text-xs">
               <thead>
-                <tr className="bg-[#171F28] border-b border-[#2A3441] text-[#98A6B5] text-left">
+                <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                   <th className="px-3 py-2.5 font-medium w-14">Line</th>
                   <th className="px-3 py-2.5 font-medium">Qty in UnE</th>
                   <th className="px-3 py-2.5 font-medium">Stock Type</th>
@@ -194,7 +194,7 @@ export const DistributeQtyModal: React.FC<DistributeQtyModalProps> = ({
               </thead>
               <tbody className="divide-y divide-[#202935]">
                 {rows.map((row, idx) => (
-                  <tr key={row.id} className="hover:bg-[#1B232D]/60">
+                  <tr key={row.id} className="hover:bg-[#1c2228]/60">
                     <td className="px-3 py-2.5 font-mono-num text-[#98A6B5]">{idx + 1}</td>
                     <td className="px-3 py-2.5">
                       <div className="flex items-center gap-1.5">
@@ -205,7 +205,7 @@ export const DistributeQtyModal: React.FC<DistributeQtyModalProps> = ({
                           onChange={(e) =>
                             updateRow(row.id, { qty: Math.max(0, parseInt(e.target.value, 10) || 0) })
                           }
-                          className="w-24 h-8 px-2 rounded bg-[#151C24] border border-[#394759] font-mono-num text-right text-white focus:border-[#4DB1FF] focus:outline-none"
+                          className="w-24 h-8 px-2 rounded bg-[#161c22] border border-[#394759] font-mono-num text-right text-white focus:border-[#4DB1FF] focus:outline-none"
                         />
                         <span className="font-mono-num text-[#98A6B5]">{uom}</span>
                       </div>
@@ -214,7 +214,7 @@ export const DistributeQtyModal: React.FC<DistributeQtyModalProps> = ({
                       <select
                         value={row.stockType}
                         onChange={(e) => updateRow(row.id, { stockType: e.target.value })}
-                        className="h-8 px-2 rounded bg-[#151C24] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                        className="h-8 px-2 rounded bg-[#161c22] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
                       >
                         <option value="Unrestricted-Use">Unrestricted-Use</option>
                         <option value="Quality Inspection">Quality Inspection</option>
@@ -234,7 +234,7 @@ export const DistributeQtyModal: React.FC<DistributeQtyModalProps> = ({
                             slocDesc: found?.description || row.slocDesc,
                           });
                         }}
-                        className="h-8 px-2 rounded bg-[#151C24] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                        className="h-8 px-2 rounded bg-[#161c22] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
                       >
                         {STORAGE_LOCATIONS_1100.map((sl) => (
                           <option key={sl.sloc} value={sl.sloc}>
@@ -249,7 +249,7 @@ export const DistributeQtyModal: React.FC<DistributeQtyModalProps> = ({
                         value={row.batch}
                         onChange={(e) => updateRow(row.id, { batch: e.target.value })}
                         placeholder="Auto-gen"
-                        className="w-32 h-8 px-2 rounded bg-[#151C24] border border-[#324050] font-mono-num text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none"
+                        className="w-32 h-8 px-2 rounded bg-[#161c22] border border-[#324050] font-mono-num text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none"
                       />
                     </td>
                     <td className="px-3 py-2.5 text-right">
@@ -289,7 +289,7 @@ export const DistributeQtyModal: React.FC<DistributeQtyModalProps> = ({
         </div>
 
         {/* Live Footer: Already distributed + Check | Adopt | Cancel */}
-        <div className="px-5 py-3.5 bg-[#151C24] border-t border-[#2A3441] flex flex-wrap items-center justify-between gap-4">
+        <div className="px-5 py-3.5 bg-[#161c22] border-t border-[#2e3742] flex flex-wrap items-center justify-between gap-4">
           <div className="text-xs font-mono-num flex items-center gap-4">
             <span>
               <span className="text-[#98A6B5]">Already distributed: </span>

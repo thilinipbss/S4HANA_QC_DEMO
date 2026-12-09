@@ -149,7 +149,7 @@ export const FioriAnchorTabBar: React.FC<AnchorTabBarProps> = ({
     <div
       role="tablist"
       aria-label="Object Page Sections"
-      className="flex items-center gap-5 border-t border-[#2A3441] mt-4 pt-2.5 overflow-x-auto no-scrollbar"
+      className="flex items-center gap-5 border-t border-[#2e3742] mt-4 pt-2.5 overflow-x-auto no-scrollbar"
     >
       {sections.map((sec) => {
         const isActive = activeSectionId === sec.id;

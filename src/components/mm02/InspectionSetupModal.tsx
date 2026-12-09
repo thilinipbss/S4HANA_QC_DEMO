@@ -154,9 +154,9 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-[#1B232D] border border-[#394759] rounded-lg w-full max-w-5xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="bg-[#1c2228] border border-[#394759] rounded-lg w-full max-w-5xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Step 5 Modal Title Bar */}
-        <div className="px-5 py-3.5 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between gap-4">
+        <div className="px-5 py-3.5 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <SlidersHorizontal className="w-4 h-4 text-[#4DB1FF] shrink-0" />
             <div className="min-w-0">
@@ -181,8 +181,8 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
         {/* Scrollable Content Body */}
         <div className="p-5 space-y-5 overflow-y-auto flex-1">
           {/* Inspection Types Table */}
-          <div className="border border-[#2A3441] rounded-md overflow-hidden">
-            <div className="px-4 py-2.5 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+          <div className="border border-[#2e3742] rounded-md overflow-hidden">
+            <div className="px-4 py-2.5 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
               <span className="text-xs font-semibold text-white">
                 Inspection Types ({inspectionTypes.length})
               </span>
@@ -191,10 +191,10 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
               </span>
             </div>
 
-            <div className="overflow-x-auto bg-[#12171C]">
+            <div className="overflow-x-auto bg-[#12171c]">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="bg-[#171F28] border-b border-[#2A3441] text-[#98A6B5] text-left">
+                  <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                     <th className="px-3 py-2.5 text-center w-12 font-medium">Sel.</th>
                     <th className="px-3 py-2.5 font-medium w-24">InspType</th>
                     <th className="px-3 py-2.5 font-medium">Short Text</th>
@@ -211,7 +211,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                         key={row.inspType}
                         onClick={() => setSelectedCode(row.inspType)}
                         className={`cursor-pointer transition-colors ${
-                          isSelected ? 'bg-[#0070F2]/20' : 'hover:bg-[#1B232D]'
+                          isSelected ? 'bg-[#0070F2]/20' : 'hover:bg-[#1c2228]'
                         }`}
                       >
                         <td className="px-3 py-2.5 text-center">
@@ -285,7 +285,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
 
           {/* Detailed Information on Inspection Type (3-Column Grid) */}
           {selectedRow && (
-            <div className="bg-[#151C24] border border-[#2A3441] rounded-md p-5">
+            <div className="bg-[#161c22] border border-[#2e3742] rounded-md p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#25303D]">
                 <h3 className="text-xs font-semibold text-white">
                   Detailed Information on Inspection Type —{' '}
@@ -345,7 +345,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                       onChange={(e) =>
                         updateRow(selectedRow.inspType, { samplingProcDefault: e.target.value })
                       }
-                      className="col-span-7 h-7 px-2 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
+                      className="col-span-7 h-7 px-2 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
                     />
                   </div>
                   <label className="flex items-center gap-2.5 text-[#DCE2E8] cursor-pointer">
@@ -373,7 +373,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                           inspectionPct: Math.min(100, Math.max(0, parseInt(e.target.value, 10) || 0)),
                         })
                       }
-                      className="col-span-7 h-7 px-2 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
+                      className="col-span-7 h-7 px-2 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
                     />
                   </div>
                   <label className="flex items-center gap-2.5 text-[#DCE2E8] cursor-pointer">
@@ -410,7 +410,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                         updateRow(selectedRow.inspType, { dynModRule: e.target.value })
                       }
                       placeholder="e.g. ZDM1"
-                      className="col-span-7 h-7 px-2 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
+                      className="col-span-7 h-7 px-2 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
                     />
                   </div>
                   <label className="flex items-center gap-2.5 text-[#DCE2E8] cursor-pointer">
@@ -468,7 +468,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                           aveInspDurationDays: parseInt(e.target.value, 10) || 0,
                         })
                       }
-                      className="w-24 h-7 px-2 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
+                      className="w-24 h-7 px-2 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
                     />
                   </div>
                   <div>
@@ -479,7 +479,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                       onChange={(e) =>
                         updateRow(selectedRow.inspType, { qScoreProcedure: e.target.value })
                       }
-                      className="w-full h-7 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
+                      className="w-full h-7 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
                     >
                       <option value="06 (From usage decision code)">
                         06 (From usage decision code)
@@ -500,7 +500,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                       onChange={(e) =>
                         updateRow(selectedRow.inspType, { controlInspLot: e.target.value })
                       }
-                      className="w-full h-7 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
+                      className="w-full h-7 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
                     >
                       <option value="For each material doc., item, batch">
                         For each material doc., item, batch
@@ -527,7 +527,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                       onChange={(e) =>
                         updateRow(selectedRow.inspType, { inspLotSummary: e.target.value })
                       }
-                      className="w-full h-7 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
+                      className="w-full h-7 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-60"
                     >
                       <option value="One Insp. for Production Order / Batch">
                         One Insp. for Production Order / Batch
@@ -550,7 +550,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
         </div>
 
         {/* Step 5 Footer Buttons: ✓ | + Inspection Types | - Inspection Type | ✕ */}
-        <div className="px-5 py-3.5 bg-[#151C24] border-t border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-3.5 bg-[#161c22] border-t border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -609,15 +609,15 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
       {/* STEP 6: INSPECTION TYPE (1) — SEARCH AND SELECT MODAL (Items 13) */}
       {searchModalOpen && (
         <div className="fixed inset-0 z-[60] bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-[#1B232D] border border-[#4DB1FF]/60 rounded-lg w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[86vh]">
+          <div className="bg-[#1c2228] border border-[#4DB1FF]/60 rounded-lg w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[86vh]">
             {/* Title Bar */}
-            <div className="px-4 py-3 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+            <div className="px-4 py-3 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   Inspection Type (1) — Search and Select
                 </h3>
                 <p className="text-[11px] text-[#98A6B5] mt-0.5">
-                  Select a standard SAP Inspection Type and click OK to add it to Material {materialCode}
+                  Select a standard QM Inspection Type and click OK to add it to Material {materialCode}
                 </p>
               </div>
               <button
@@ -630,7 +630,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
             </div>
 
             {/* Collapsible Restrictions Bar */}
-            <div className="border-b border-[#2A3441] bg-[#171F28]">
+            <div className="border-b border-[#2e3742] bg-[#161c22]">
               <button
                 type="button"
                 onClick={() => setRestrictionsOpen((v) => !v)}
@@ -645,7 +645,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                   <span>Restrictions</span>
                 </span>
                 <span className="text-[11px] text-[#8FA3B8]">
-                  Standard SAP QMAT Inspection Type Catalog
+                  Standard QMAT Inspection Type Catalog
                 </span>
               </button>
 
@@ -661,7 +661,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                       onChange={(e) => setFilterCode(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleApplyRestrictions()}
                       placeholder="e.g. 04, 08, CL"
-                      className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
                     />
                   </div>
                   <div className="sm:col-span-6">
@@ -672,7 +672,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                       onChange={(e) => setFilterShortText(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleApplyRestrictions()}
                       placeholder="e.g. production, stock transfer..."
-                      className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
                     />
                   </div>
                   <div className="sm:col-span-2">
@@ -689,7 +689,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
             </div>
 
             {/* Find Expression & Items (13) Header */}
-            <div className="px-4 py-2.5 bg-[#151C24] border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+            <div className="px-4 py-2.5 bg-[#161c22] border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs font-semibold text-white">
                 Items (<span className="font-mono-num text-[#4DB1FF]">{filteredCatalog.length}</span>)
               </div>
@@ -700,15 +700,15 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                   value={findExpression}
                   onChange={(e) => setFindExpression(e.target.value)}
                   placeholder="Find expression..."
-                  className="w-full h-7 pl-8 pr-3 rounded bg-[#12171C] border border-[#324050] text-xs text-white placeholder-[#7B8B9C] focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-7 pl-8 pr-3 rounded bg-[#12171c] border border-[#324050] text-xs text-white placeholder-[#7B8B9C] focus:border-[#4DB1FF] focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Items (13) Table */}
-            <div className="overflow-y-auto flex-1 bg-[#12171C]">
+            <div className="overflow-y-auto flex-1 bg-[#12171c]">
               <table className="w-full text-xs">
-                <thead className="sticky top-0 bg-[#171F28] border-b border-[#2A3441] text-[#98A6B5] text-left">
+                <thead className="sticky top-0 bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                   <tr>
                     <th className="px-3 py-2 w-10 text-center font-medium">Sel.</th>
                     <th className="px-3 py-2 w-28 font-medium">Inspection Type</th>
@@ -731,7 +731,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
                           setTimeout(() => handleConfirmAddFromSearch(), 0);
                         }}
                         className={`cursor-pointer transition-colors ${
-                          isPicked ? 'bg-[#0070F2]/22' : 'hover:bg-[#1B232D]'
+                          isPicked ? 'bg-[#0070F2]/22' : 'hover:bg-[#1c2228]'
                         }`}
                       >
                         <td className="px-3 py-2.5 text-center">
@@ -762,7 +762,7 @@ export const InspectionSetupModal: React.FC<InspectionSetupModalProps> = ({
             </div>
 
             {/* Step 6 Footer */}
-            <div className="px-4 py-3 bg-[#151C24] border-t border-[#2A3441] flex items-center justify-between gap-3">
+            <div className="px-4 py-3 bg-[#161c22] border-t border-[#2e3742] flex items-center justify-between gap-3">
               <span className="text-[11px] text-[#98A6B5]">
                 Selected:{' '}
                 <strong className="font-mono-num text-[#4DB1FF]">{pickedSearchType}</strong>

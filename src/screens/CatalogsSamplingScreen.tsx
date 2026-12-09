@@ -121,12 +121,12 @@ export const CatalogsSamplingScreen: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Header + 2-Tab SAP Fiori IconTabBar */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
         <div className="px-6 pt-5 pb-4 flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs text-[#98A6B5] mb-1">
               <BookOpen className="w-3.5 h-3.5 text-[#4DB1FF]" />
-              <span>SAP S/4HANA QM Parameter Master Data · QS41 / QS51 / QDV1</span>
+              <span>Perfect Business QM Parameter Master Data · QS41 / QS51 / QDV1</span>
             </div>
             <h1 className="text-xl font-semibold text-white">
               Catalogs & Sampling Procedures
@@ -163,7 +163,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
         </div>
 
         {/* 2-Tab Navigation Bar */}
-        <div className="px-6 border-t border-[#2A3441] flex items-center gap-6 bg-[#151C24]">
+        <div className="px-6 border-t border-[#2e3742] flex items-center gap-6 bg-[#161c22]">
           <button
             type="button"
             onClick={() => setActiveTab('catalogs')}
@@ -202,9 +202,9 @@ export const CatalogsSamplingScreen: React.FC = () => {
           {catalogSets.map((set) => (
             <section
               key={set.id}
-              className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden"
+              className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden"
             >
-              <div className="px-5 py-4 border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+              <div className="px-5 py-4 border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="font-mono-num text-xs font-semibold px-2 py-0.5 rounded bg-[#0070F2]/20 border border-[#0070F2]/40 text-[#4DB1FF]">
@@ -237,7 +237,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                    <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                       <th className="px-5 py-3 font-medium">Code</th>
                       <th className="px-4 py-3 font-medium">Short Text</th>
                       <th className="px-4 py-3 font-medium">Code Valuation</th>
@@ -298,8 +298,8 @@ export const CatalogsSamplingScreen: React.FC = () => {
       {/* TAB 2: SAMPLING PROCEDURES (QDV1) */}
       {activeTab === 'sampling' && (
         <div className="space-y-5">
-          <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-[#2A3441] flex items-center justify-between">
+          <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-[#2e3742] flex items-center justify-between">
               <h2 className="text-sm font-semibold text-white">
                 Sampling Procedures ({samplingProcedures.length})
               </h2>
@@ -311,7 +311,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                  <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                     <th className="px-5 py-3 font-medium">Sampling Procedure</th>
                     <th className="px-4 py-3 font-medium">Description</th>
                     <th className="px-4 py-3 font-medium">Sampling Type</th>
@@ -356,7 +356,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
           </div>
 
           {selectedProc && (
-            <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6">
+            <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#25303D]">
                 <div>
                   <h3 className="text-sm font-semibold text-white">
@@ -404,9 +404,9 @@ export const CatalogsSamplingScreen: React.FC = () => {
           <form
             onSubmit={handleAddCodeSubmit}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-[#1B232D] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
+            className="w-full max-w-lg bg-[#1c2228] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
           >
-            <div className="px-5 py-3.5 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   Add Code — Selected Set {addCodeTarget.selectedSet} (Catalog{' '}
@@ -438,7 +438,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
                     value={newCodeVal}
                     onChange={(e) => setNewCodeVal(e.target.value)}
                     placeholder={addCodeTarget.catalogType === '1' ? 'e.g. HAZY' : 'e.g. A4'}
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white uppercase focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white uppercase focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -446,7 +446,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
                   <select
                     value={newCodeValuation}
                     onChange={(e) => setNewCodeValuation(e.target.value as 'A' | 'R')}
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   >
                     <option value="A">A — Accepted</option>
                     <option value="R">R — Rejected</option>
@@ -468,7 +468,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
                       ? 'e.g. Slightly Hazy — Re-Test Required'
                       : 'e.g. Accepted - Conditional Release'
                   }
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               </div>
 
@@ -482,7 +482,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
                       max={100}
                       value={newCodeScore}
                       onChange={(e) => setNewCodeScore(e.target.value)}
-                      className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                      className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                     />
                   </div>
                   <div>
@@ -493,14 +493,14 @@ export const CatalogsSamplingScreen: React.FC = () => {
                       type="text"
                       value={newCodeStockProp}
                       onChange={(e) => setNewCodeStockProp(e.target.value)}
-                      className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white"
+                      className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white"
                     />
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="px-5 py-3.5 bg-[#151C24] border-t border-[#2A3441] flex justify-end gap-2">
+            <div className="px-5 py-3.5 bg-[#161c22] border-t border-[#2e3742] flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setAddCodeTarget(null)}
@@ -528,9 +528,9 @@ export const CatalogsSamplingScreen: React.FC = () => {
           <form
             onSubmit={handleCreateProcSubmit}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-[#1B232D] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
+            className="w-full max-w-lg bg-[#1c2228] border border-[#324050] rounded-lg shadow-2xl overflow-hidden"
           >
-            <div className="px-5 py-3.5 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   Create Sampling Procedure (QDV1)
@@ -560,7 +560,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
                     value={procCode}
                     onChange={(e) => setProcCode(e.target.value)}
                     placeholder="e.g. Z_PM_05"
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white uppercase focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white uppercase focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -573,7 +573,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
                     value={procDesc}
                     onChange={(e) => setProcDesc(e.target.value)}
                     placeholder="e.g. Packaging Material 5-PC Sample"
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
               </div>
@@ -584,7 +584,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
                   <select
                     value={procType}
                     onChange={(e) => setProcType(e.target.value)}
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white"
                   >
                     <option value="100 Fixed Sample">100 Fixed Sample</option>
                     <option value="200 100% Inspection">200 100% Inspection</option>
@@ -599,7 +599,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
                   <select
                     value={procValMode}
                     onChange={(e) => setProcValMode(e.target.value)}
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white"
                   >
                     <option value="100 Attributive/Manual">100 Attributive/Manual</option>
                     <option value="400 Mean Value Within Tolerance">
@@ -618,7 +618,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
                     min={1}
                     value={procSize}
                     onChange={(e) => setProcSize(e.target.value)}
-                    className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                    className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                   />
                 </div>
                 <div>
@@ -627,7 +627,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
                     type="text"
                     value={procUom}
                     onChange={(e) => setProcUom(e.target.value)}
-                    className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                    className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                   />
                 </div>
                 <div>
@@ -637,7 +637,7 @@ export const CatalogsSamplingScreen: React.FC = () => {
                     min={0}
                     value={procAcc}
                     onChange={(e) => setProcAcc(e.target.value)}
-                    className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                    className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                   />
                 </div>
                 <div>
@@ -647,13 +647,13 @@ export const CatalogsSamplingScreen: React.FC = () => {
                     min={1}
                     value={procRej}
                     onChange={(e) => setProcRej(e.target.value)}
-                    className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                    className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="px-5 py-3.5 bg-[#151C24] border-t border-[#2A3441] flex justify-end gap-2">
+            <div className="px-5 py-3.5 bg-[#161c22] border-t border-[#2e3742] flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setCreateProcOpen(false)}

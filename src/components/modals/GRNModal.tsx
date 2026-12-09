@@ -14,8 +14,8 @@ export const GRNModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-[#1B232D] border border-[#344254] rounded-lg w-full max-w-4xl shadow-2xl flex flex-col max-h-[92vh]">
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex items-center justify-between gap-4 no-print">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg w-full max-w-4xl shadow-2xl flex flex-col max-h-[92vh]">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex items-center justify-between gap-4 no-print">
           <div>
             <h2 className="text-sm font-semibold text-white">
               Output Management — Goods Received Note (GRN) PDF Preview
@@ -145,7 +145,7 @@ export const GRNModal: React.FC = () => {
             <div className="grid grid-cols-3 gap-6 pt-6 text-xs">
               <div>
                 <div className="border-b border-slate-400 pb-6 font-medium">{doc.createdBy}</div>
-                <div className="mt-1 text-slate-600">Posted By (SAP S/4HANA)</div>
+                <div className="mt-1 text-slate-600">Posted By (Perfect Business)</div>
               </div>
               <div>
                 <div className="border-b border-slate-400 pb-6 font-medium">Stores Supervisor</div>

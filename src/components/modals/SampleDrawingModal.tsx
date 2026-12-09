@@ -13,14 +13,14 @@ export const SampleDrawingModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-[#1B232D] border border-[#344254] rounded-lg w-full max-w-3xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg w-full max-w-3xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         {/* Toolbar */}
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex items-center justify-between gap-4 no-print shrink-0">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex items-center justify-between gap-4 no-print shrink-0">
           <div className="flex items-center gap-2.5">
-            <Beaker className="w-4 h-4 text-[#4DB1FF]" />
+            <Beaker className="w-4 h-4 text-[#4db1ff]" />
             <div>
               <h2 className="text-sm font-semibold text-white">
-                SAP Sample-Drawing Instruction (QPR2 / F2343)
+                Perfect Business Sample-Drawing Instruction (QPR2 / F2343)
               </h2>
               <p className="text-xs text-[#98A6B5] mt-0.5">
                 Lot {lot.lotNumber} · {lot.materialCode} ({lot.materialDesc}) · Sample Size{' '}
@@ -58,7 +58,7 @@ export const SampleDrawingModal: React.FC = () => {
                   EDINBOROUGH PRODUCTS (PVT) LTD
                 </div>
                 <div className="text-xs text-slate-600 mt-0.5">
-                  Halbarawa, Padukka · SAP S/4HANA Quality Management — Sample-Drawing Instruction
+                  Halbarawa, Padukka · PBSS Perfect Business Quality Management — Sample-Drawing Instruction
                 </div>
               </div>
               <div className="text-right font-mono-num text-xs text-slate-700">
@@ -192,7 +192,7 @@ export const SampleDrawingModal: React.FC = () => {
                 and deliver to Padukka Central QC Lab within 30 minutes.
               </p>
               <p>
-                3. Affix SAP Quality Inspection Quarantine label to remaining{' '}
+                3. Affix Quality Inspection Quarantine label to remaining{' '}
                 <span className="font-mono-num font-semibold">
                   {lot.lotQty.toLocaleString()} {lot.uom}
                 </span>{' '}

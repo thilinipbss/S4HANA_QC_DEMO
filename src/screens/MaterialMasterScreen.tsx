@@ -227,7 +227,7 @@ export const MaterialMasterScreen: React.FC = () => {
       items: [
         { label: 'Check Screen Data', action: handleCheckScreenData },
         {
-          label: 'Status (SAP S/4HANA Cloud MM02)',
+          label: 'Status (Perfect Business MM02)',
           action: () =>
             pushToast({
               type: 'info',
@@ -258,7 +258,7 @@ export const MaterialMasterScreen: React.FC = () => {
     <div className="space-y-4">
       {/* Role Segregation of Duties Notice */}
       {role === 'TECHNICIAN' && (
-        <div className="bg-[#1B232D] border border-[#6E4D1B] rounded-lg px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-[#1c2228] border border-[#6E4D1B] rounded-lg px-5 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 text-xs text-[#F5B041]">
             <Lock className="w-4 h-4 shrink-0" />
             <span>
@@ -277,11 +277,11 @@ export const MaterialMasterScreen: React.FC = () => {
       )}
 
       {/* SAP S/4HANA WebGUI Frame Container */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
         {/* Top WebGUI Menu Bar: Material | Edit | Goto | Defaults | System | Help */}
         <div
           ref={menuBarRef}
-          className="px-4 py-2 bg-[#141A21] border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3"
+          className="px-4 py-2 bg-[#141A21] border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3"
         >
           <div className="flex items-center gap-1 flex-wrap">
             {webGuiMenus.map((menu) => (
@@ -299,7 +299,7 @@ export const MaterialMasterScreen: React.FC = () => {
                   <ChevronDown className="w-3 h-3 text-[#7F91A4]" />
                 </button>
                 {openMenu === menu.name && (
-                  <div className="absolute left-0 mt-1 w-60 bg-[#1B232D] border border-[#394759] rounded-md shadow-2xl py-1 z-40">
+                  <div className="absolute left-0 mt-1 w-60 bg-[#1c2228] border border-[#394759] rounded-md shadow-2xl py-1 z-40">
                     {menu.items.map((item) => (
                       <button
                         key={item.label}
@@ -352,7 +352,7 @@ export const MaterialMasterScreen: React.FC = () => {
         {stage === 'initial' && (
           <div>
             {/* Screen Title & Sub-buttons */}
-            <div className="px-6 py-4 bg-[#171F28] border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-4">
+            <div className="px-6 py-4 bg-[#161c22] border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h1 className="text-lg font-semibold text-white">
                   Change Material (Initial Screen)
@@ -388,7 +388,7 @@ export const MaterialMasterScreen: React.FC = () => {
 
             {/* Initial Screen Form */}
             <div className="p-6 space-y-6">
-              <div className="max-w-xl bg-[#151C24] border border-[#2A3441] rounded-md p-6 space-y-4">
+              <div className="max-w-xl bg-[#161c22] border border-[#2e3742] rounded-md p-6 space-y-4">
                 <div className="grid grid-cols-12 items-center gap-3">
                   <label
                     htmlFor="mm02-material-input"
@@ -407,7 +407,7 @@ export const MaterialMasterScreen: React.FC = () => {
                           setSelectViewsOpen(true);
                         }
                       }}
-                      className="w-52 h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-52 h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                     />
                     <span className="text-xs text-[#98A6B5]">
                       {materialInput.toUpperCase() === 'RM000021' ? 'LDPE (Raw materials)' : ''}
@@ -429,7 +429,7 @@ export const MaterialMasterScreen: React.FC = () => {
                       value={changeNumber}
                       onChange={(e) => setChangeNumber(e.target.value)}
                       placeholder="Optional ECN"
-                      className="w-52 h-9 px-3 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-52 h-9 px-3 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -449,7 +449,7 @@ export const MaterialMasterScreen: React.FC = () => {
               </div>
 
               {/* Clean Guided 6-Step Overview Strip */}
-              <div className="border-t border-[#2A3441] pt-5">
+              <div className="border-t border-[#2e3742] pt-5">
                 <div className="text-xs font-semibold text-[#98A6B5] mb-3">
                   Interactive 6-Step MM02 Quality Management Flow
                 </div>
@@ -457,17 +457,17 @@ export const MaterialMasterScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSelectViewsOpen(true)}
-                    className="p-3.5 rounded-md bg-[#151C24] border border-[#2A3441] hover:border-[#4DB1FF] text-left transition-colors"
+                    className="p-3.5 rounded-md bg-[#161c22] border border-[#2e3742] hover:border-[#4DB1FF] text-left transition-colors"
                   >
                     <div className="font-mono-num text-[#4DB1FF] font-semibold">Step 1 · Select View(s)</div>
                     <div className="text-[#DCE2E8] mt-1">
-                      22 SAP views with Quality Management ☑ pre-selected
+                      22 Material views with Quality Management ☑ pre-selected
                     </div>
                   </button>
                   <button
                     type="button"
                     onClick={() => setOrgLevelsOpen(true)}
-                    className="p-3.5 rounded-md bg-[#151C24] border border-[#2A3441] hover:border-[#4DB1FF] text-left transition-colors"
+                    className="p-3.5 rounded-md bg-[#161c22] border border-[#2e3742] hover:border-[#4DB1FF] text-left transition-colors"
                   >
                     <div className="font-mono-num text-[#4DB1FF] font-semibold">Steps 2–3 · Org. Levels & F4 Plant</div>
                     <div className="text-[#DCE2E8] mt-1">
@@ -480,11 +480,11 @@ export const MaterialMasterScreen: React.FC = () => {
                       handleDirectJumpToDetail();
                       setInspSetupOpen(true);
                     }}
-                    className="p-3.5 rounded-md bg-[#151C24] border border-[#2A3441] hover:border-[#4DB1FF] text-left transition-colors"
+                    className="p-3.5 rounded-md bg-[#161c22] border border-[#2e3742] hover:border-[#4DB1FF] text-left transition-colors"
                   >
                     <div className="font-mono-num text-[#4DB1FF] font-semibold">Steps 4–6 · QM Tab & Insp. Setup</div>
                     <div className="text-[#DCE2E8] mt-1">
-                      Inspection Setup Data (3-col detail) + 13 SAP Inspection Types
+                      Inspection Setup Data (3-col detail) + 13 QM Inspection Types
                     </div>
                   </button>
                 </div>
@@ -499,7 +499,7 @@ export const MaterialMasterScreen: React.FC = () => {
         {stage === 'detail' && (
           <div>
             {/* WebGUI Application Toolbar */}
-            <div className="px-5 py-3 bg-[#171F28] border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+            <div className="px-5 py-3 bg-[#161c22] border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
@@ -561,7 +561,7 @@ export const MaterialMasterScreen: React.FC = () => {
                     <ChevronDown className="w-3.5 h-3.5 text-[#8FA3B8]" />
                   </button>
                   {servicesMenuOpen && (
-                    <div className="absolute left-0 mt-1 w-56 bg-[#1B232D] border border-[#394759] rounded-md shadow-2xl py-1 z-40">
+                    <div className="absolute left-0 mt-1 w-56 bg-[#1c2228] border border-[#394759] rounded-md shadow-2xl py-1 z-40">
                       <button
                         type="button"
                         onClick={() => {
@@ -615,14 +615,14 @@ export const MaterialMasterScreen: React.FC = () => {
             </div>
 
             {/* Screen Title Banner */}
-            <div className="px-6 py-3.5 bg-[#1B232D] border-b border-[#2A3441]">
+            <div className="px-6 py-3.5 bg-[#1c2228] border-b border-[#2e3742]">
               <h1 className="text-base font-semibold text-white">
                 Change Material {draft.materialCode} (Raw materials)
               </h1>
             </div>
 
             {/* Full Horizontal SAP 12-Tab Strip */}
-            <div className="px-4 bg-[#151C24] border-b border-[#2A3441] flex items-center gap-1 overflow-x-auto">
+            <div className="px-4 bg-[#161c22] border-b border-[#2e3742] flex items-center gap-1 overflow-x-auto">
               {MM02_TABS.map((tab) => {
                 const isActive = activeTab === tab;
                 return (
@@ -632,8 +632,8 @@ export const MaterialMasterScreen: React.FC = () => {
                     onClick={() => setActiveTab(tab)}
                     className={`px-3 py-2.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                       isActive
-                        ? 'border-[#4DB1FF] text-[#4DB1FF] bg-[#1B232D]'
-                        : 'border-transparent text-[#98A6B5] hover:text-white hover:bg-[#1B232D]/60'
+                        ? 'border-[#4DB1FF] text-[#4DB1FF] bg-[#1c2228]'
+                        : 'border-transparent text-[#98A6B5] hover:text-white hover:bg-[#1c2228]/60'
                     }`}
                   >
                     {tab}
@@ -643,7 +643,7 @@ export const MaterialMasterScreen: React.FC = () => {
             </div>
 
             {/* Material / Descr. / Plant Persistent Header Strip */}
-            <div className="px-6 py-4 bg-[#171F28] border-b border-[#2A3441]">
+            <div className="px-6 py-4 bg-[#161c22] border-b border-[#2e3742]">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 <div className="flex items-center gap-3">
                   <span className="text-[#98A6B5] w-20 shrink-0">Material:</span>
@@ -661,7 +661,7 @@ export const MaterialMasterScreen: React.FC = () => {
                     disabled={!canEdit}
                     value={draft.materialDesc}
                     onChange={(e) => setDraft({ ...draft, materialDesc: e.target.value })}
-                    className="flex-1 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] text-sm font-medium text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
+                    className="flex-1 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] text-sm font-medium text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
                   />
                 </div>
                 <div className="flex items-center gap-3">
@@ -678,7 +678,7 @@ export const MaterialMasterScreen: React.FC = () => {
             {activeTab === 'Quality management' ? (
               <div className="p-6 space-y-6">
                 {/* SECTION 1: General Data */}
-                <div className="bg-[#151C24] border border-[#2A3441] rounded-md p-5 space-y-5">
+                <div className="bg-[#161c22] border border-[#2e3742] rounded-md p-5 space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#25303D]">
                     <h2 className="text-sm font-semibold text-white">General Data</h2>
                     <span className="text-xs text-[#98A6B5]">
@@ -706,7 +706,7 @@ export const MaterialMasterScreen: React.FC = () => {
                           disabled={!canEdit}
                           value={draft.baseUom}
                           onChange={(e) => setDraft({ ...draft, baseUom: e.target.value })}
-                          className="w-20 h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
+                          className="w-20 h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
                         />
                         <span className="text-[#C8D1DB]">({draft.baseUomDesc || 'Piece'})</span>
                       </div>
@@ -721,7 +721,7 @@ export const MaterialMasterScreen: React.FC = () => {
                         value={draft.unitOfIssue}
                         onChange={(e) => setDraft({ ...draft, unitOfIssue: e.target.value })}
                         placeholder="Same as Base UoM"
-                        className="w-40 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
+                        className="w-40 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
                       />
                     </div>
 
@@ -734,7 +734,7 @@ export const MaterialMasterScreen: React.FC = () => {
                         value={draft.qmMaterialAuth}
                         onChange={(e) => setDraft({ ...draft, qmMaterialAuth: e.target.value })}
                         placeholder="Optional auth. group"
-                        className="w-44 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
+                        className="w-44 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
                       />
                     </div>
 
@@ -793,7 +793,7 @@ export const MaterialMasterScreen: React.FC = () => {
                               grProcessingTimeDays: Math.max(0, parseInt(e.target.value, 10) || 0),
                             })
                           }
-                          className="w-24 h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
+                          className="w-24 h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
                         />
                         <span className="text-[#C8D1DB]">Days</span>
                       </div>
@@ -818,7 +818,7 @@ export const MaterialMasterScreen: React.FC = () => {
                             })
                           }
                           placeholder=""
-                          className="w-24 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
+                          className="w-24 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
                         />
                         <span className="text-[#C8D1DB]">Days</span>
                       </div>
@@ -833,7 +833,7 @@ export const MaterialMasterScreen: React.FC = () => {
                         value={draft.materialStatus}
                         onChange={(e) => setDraft({ ...draft, materialStatus: e.target.value })}
                         placeholder="Active (Blank)"
-                        className="w-40 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
+                        className="w-40 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
                       />
                     </div>
 
@@ -845,14 +845,14 @@ export const MaterialMasterScreen: React.FC = () => {
                         disabled={!canEdit}
                         value={draft.validFrom}
                         onChange={(e) => setDraft({ ...draft, validFrom: e.target.value })}
-                        className="w-44 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
+                        className="w-44 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* SECTION 2: Procurement Data */}
-                <div className="bg-[#151C24] border border-[#2A3441] rounded-md p-5 space-y-5">
+                <div className="bg-[#161c22] border border-[#2e3742] rounded-md p-5 space-y-5">
                   <div className="pb-2.5 border-b border-[#25303D]">
                     <h2 className="text-sm font-semibold text-white">Procurement Data</h2>
                   </div>
@@ -893,7 +893,7 @@ export const MaterialMasterScreen: React.FC = () => {
                               qmControlKeyDesc: descMap[code] || '',
                             });
                           }}
-                          className="h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
+                          className="h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
                         >
                           <option value="0007">0007 — Supplier release, Invoice block</option>
                           <option value="0005">0005 — Delivery release, Certificate required</option>
@@ -912,7 +912,7 @@ export const MaterialMasterScreen: React.FC = () => {
                         value={draft.certificateType}
                         onChange={(e) => setDraft({ ...draft, certificateType: e.target.value })}
                         placeholder="e.g. Z001 (Optional)"
-                        className="w-52 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
+                        className="w-52 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
                       />
                     </div>
 
@@ -925,14 +925,14 @@ export const MaterialMasterScreen: React.FC = () => {
                         value={draft.targetQMSystem}
                         onChange={(e) => setDraft({ ...draft, targetQMSystem: e.target.value })}
                         placeholder="e.g. ISO 9001"
-                        className="w-52 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
+                        className="w-52 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] text-sm text-white placeholder-[#68788A] focus:border-[#4DB1FF] focus:outline-none disabled:opacity-70"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Bottom Quick Workflow Links */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#2A3441] text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#2e3742] text-xs">
                   <div className="flex items-center gap-2 text-[#98A6B5]">
                     <CheckCircle2 className="w-4 h-4 text-[#5DC122]" />
                     <span>
@@ -961,7 +961,7 @@ export const MaterialMasterScreen: React.FC = () => {
             ) : (
               /* Clean Contextual Summary for Other SAP Tabs in the 12-Tab Strip */
               <div className="p-6 space-y-4">
-                <div className="bg-[#151C24] border border-[#2A3441] rounded-md p-6 flex flex-wrap items-center justify-between gap-4">
+                <div className="bg-[#161c22] border border-[#2e3742] rounded-md p-6 flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <h2 className="text-sm font-semibold text-white">
                       {activeTab} — {draft.materialCode} ({draft.materialDesc})
@@ -1060,8 +1060,8 @@ export const MaterialMasterScreen: React.FC = () => {
       {/* ADDITIONAL DATA QUICK DIALOG */}
       {additionalDataOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-[#1B232D] border border-[#394759] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
-            <div className="px-4 py-3 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+          <div className="bg-[#1c2228] border border-[#394759] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
+            <div className="px-4 py-3 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
               <h3 className="text-sm font-semibold text-white">
                 Additional Data — {draft.materialCode} ({draft.materialDesc})
               </h3>
@@ -1093,7 +1093,7 @@ export const MaterialMasterScreen: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div className="px-4 py-3 bg-[#151C24] border-t border-[#2A3441] flex justify-end">
+            <div className="px-4 py-3 bg-[#161c22] border-t border-[#2e3742] flex justify-end">
               <button
                 type="button"
                 onClick={() => setAdditionalDataOpen(false)}

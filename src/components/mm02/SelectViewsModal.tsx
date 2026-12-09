@@ -33,9 +33,9 @@ export const SelectViewsModal: React.FC<SelectViewsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-      <div className="bg-[#1B232D] border border-[#394759] rounded-lg w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div className="bg-[#1c2228] border border-[#394759] rounded-lg w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
         {/* SAP Dialog Title Bar */}
-        <div className="px-4 py-3 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+        <div className="px-4 py-3 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-[#4DB1FF]" />
             <h2 className="text-sm font-semibold text-white">Select View(s)</h2>
@@ -51,7 +51,7 @@ export const SelectViewsModal: React.FC<SelectViewsModalProps> = ({
         </div>
 
         {/* Selection Toolbar */}
-        <div className="px-4 py-2 bg-[#171F28] border-b border-[#25303D] flex items-center justify-between text-xs">
+        <div className="px-4 py-2 bg-[#161c22] border-b border-[#25303D] flex items-center justify-between text-xs">
           <span className="text-[#98A6B5]">
             Views Selected:{' '}
             <strong className="font-mono-num text-[#4DB1FF]">{selectedViews.length}</strong> /{' '}
@@ -76,9 +76,9 @@ export const SelectViewsModal: React.FC<SelectViewsModalProps> = ({
         </div>
 
         {/* Scrollable Views Table */}
-        <div className="overflow-y-auto flex-1 bg-[#12171C]">
+        <div className="overflow-y-auto flex-1 bg-[#12171c]">
           <table className="w-full text-xs">
-            <thead className="sticky top-0 bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5]">
+            <thead className="sticky top-0 bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5]">
               <tr>
                 <th className="w-10 px-3 py-2 text-center font-medium">Sel.</th>
                 <th className="px-3 py-2 text-left font-medium">View</th>
@@ -93,7 +93,7 @@ export const SelectViewsModal: React.FC<SelectViewsModalProps> = ({
                     key={view}
                     onClick={() => onToggleView(view)}
                     className={`cursor-pointer transition-colors ${
-                      checked ? 'bg-[#0070F2]/18' : 'hover:bg-[#1B232D]'
+                      checked ? 'bg-[#0070F2]/18' : 'hover:bg-[#1c2228]'
                     }`}
                   >
                     <td className="px-3 py-2 text-center">
@@ -120,7 +120,7 @@ export const SelectViewsModal: React.FC<SelectViewsModalProps> = ({
         </div>
 
         {/* Checkbox Option */}
-        <div className="px-4 py-2.5 bg-[#171F28] border-t border-[#2A3441]">
+        <div className="px-4 py-2.5 bg-[#161c22] border-t border-[#2e3742]">
           <label className="inline-flex items-center gap-2 text-xs text-[#DCE2E8] cursor-pointer">
             <input
               type="checkbox"
@@ -133,7 +133,7 @@ export const SelectViewsModal: React.FC<SelectViewsModalProps> = ({
         </div>
 
         {/* Footer Buttons: ✓ | Org. Levels | Data | Default Setting | ✕ */}
-        <div className="px-4 py-3 bg-[#151C24] border-t border-[#2A3441] flex flex-wrap items-center justify-between gap-2">
+        <div className="px-4 py-3 bg-[#161c22] border-t border-[#2e3742] flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"

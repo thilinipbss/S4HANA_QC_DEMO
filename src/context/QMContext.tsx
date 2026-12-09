@@ -50,6 +50,8 @@ interface QMContextValue {
   setRole: (role: UserRole) => void;
   breadcrumbs: BreadcrumbItem[];
   setBreadcrumbs: (items: BreadcrumbItem[]) => void;
+  launchpadSearch: string;
+  setLaunchpadSearch: (query: string) => void;
 
   // Navigation Deep Links
   selectedPlanId: string | null;
@@ -166,12 +168,13 @@ function loadPersistedState() {
 export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const persisted = loadPersistedState();
 
-  const [activeRoute, setActiveRoute] = useState<AppRouteId>('inspection-plans');
+  const [activeRoute, setActiveRoute] = useState<AppRouteId>('launchpad');
   const [plant, setPlant] = useState<string>('1100');
   const [role, setRole] = useState<UserRole>('ALL');
+  const [launchpadSearch, setLaunchpadSearch] = useState<string>('');
   const [breadcrumbs, setBreadcrumbs] = useState<BreadcrumbItem[]>([
-    { label: 'SAP Fiori Launchpad' },
-    { label: 'Manage Inspection Plans' },
+    { label: 'Perfect Business' },
+    { label: 'Home / Apps' },
   ]);
 
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
@@ -1143,6 +1146,8 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         setRole,
         breadcrumbs,
         setBreadcrumbs,
+        launchpadSearch,
+        setLaunchpadSearch,
         selectedPlanId,
         setSelectedPlanId,
         selectedLotId,

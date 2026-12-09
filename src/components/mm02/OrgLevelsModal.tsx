@@ -50,9 +50,9 @@ export const OrgLevelsModal: React.FC<OrgLevelsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-      <div className="bg-[#1B232D] border border-[#394759] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
+      <div className="bg-[#1c2228] border border-[#394759] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
         {/* SAP Dialog Title Bar */}
-        <div className="px-4 py-3 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+        <div className="px-4 py-3 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Building2 className="w-4 h-4 text-[#4DB1FF]" />
             <h2 className="text-sm font-semibold text-white">Organizational Levels</h2>
@@ -69,7 +69,7 @@ export const OrgLevelsModal: React.FC<OrgLevelsModalProps> = ({
 
         {/* Body */}
         <div className="p-5 space-y-5">
-          <div className="border border-[#2A3441] rounded-md p-4 bg-[#151C24] space-y-4">
+          <div className="border border-[#2e3742] rounded-md p-4 bg-[#161c22] space-y-4">
             <div className="text-xs font-semibold text-[#98A6B5] pb-2 border-b border-[#25303D]">
               Organizational levels
             </div>
@@ -97,7 +97,7 @@ export const OrgLevelsModal: React.FC<OrgLevelsModalProps> = ({
                     }
                   }}
                   placeholder="Enter or F4 Search (e.g. 1100)"
-                  className="flex-1 h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="flex-1 h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
                 <button
                   type="button"
@@ -113,7 +113,7 @@ export const OrgLevelsModal: React.FC<OrgLevelsModalProps> = ({
             </div>
 
             <div className="text-[11px] text-[#8FA3B8]">
-              Tip: Click the <strong className="text-[#4DB1FF]">F4</strong> Value Help icon next to Plant to open the SAP Plant Search Results table (Padukka 1100).
+              Tip: Click the <strong className="text-[#4db1ff]">F4</strong> Value Help icon next to Plant to open the Plant Search Results table (Padukka 1100).
             </div>
           </div>
 
@@ -129,7 +129,7 @@ export const OrgLevelsModal: React.FC<OrgLevelsModalProps> = ({
         </div>
 
         {/* Footer: ✓ | Select View(s) | Default Setting | ✕ */}
-        <div className="px-4 py-3 bg-[#151C24] border-t border-[#2A3441] flex flex-wrap items-center justify-between gap-2">
+        <div className="px-4 py-3 bg-[#161c22] border-t border-[#2e3742] flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
@@ -170,8 +170,8 @@ export const OrgLevelsModal: React.FC<OrgLevelsModalProps> = ({
       {/* STEP 3: PLANT VALUE-HELP (SEARCH RESULTS) POPUP */}
       {valueHelpOpen && (
         <div className="fixed inset-0 z-[60] bg-black/65 flex items-center justify-center p-4">
-          <div className="bg-[#1B232D] border border-[#4DB1FF]/60 rounded-lg w-full max-w-3xl shadow-2xl overflow-hidden">
-            <div className="px-4 py-3 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+          <div className="bg-[#1c2228] border border-[#4DB1FF]/60 rounded-lg w-full max-w-3xl shadow-2xl overflow-hidden">
+            <div className="px-4 py-3 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   Search Results — Plant (1) Value Help
@@ -189,7 +189,7 @@ export const OrgLevelsModal: React.FC<OrgLevelsModalProps> = ({
               </button>
             </div>
 
-            <div className="p-3 bg-[#171F28] border-b border-[#25303D] flex items-center gap-2">
+            <div className="p-3 bg-[#161c22] border-b border-[#25303D] flex items-center gap-2">
               <Search className="w-3.5 h-3.5 text-[#8FA3B8]" />
               <input
                 type="text"
@@ -203,10 +203,10 @@ export const OrgLevelsModal: React.FC<OrgLevelsModalProps> = ({
               </span>
             </div>
 
-            <div className="overflow-x-auto bg-[#12171C]">
+            <div className="overflow-x-auto bg-[#12171c]">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5] text-left">
+                  <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                     <th className="px-4 py-2.5 font-medium">Plnt</th>
                     <th className="px-4 py-2.5 font-medium">Name</th>
                     <th className="px-4 py-2.5 font-medium">Search Term 2</th>
@@ -240,7 +240,7 @@ export const OrgLevelsModal: React.FC<OrgLevelsModalProps> = ({
               </table>
             </div>
 
-            <div className="px-4 py-2.5 bg-[#151C24] border-t border-[#2A3441] flex justify-end">
+            <div className="px-4 py-2.5 bg-[#161c22] border-t border-[#2e3742] flex justify-end">
               <button
                 type="button"
                 onClick={() => setValueHelpOpen(false)}

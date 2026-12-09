@@ -233,7 +233,7 @@ const UsageDecisionObjectPage: React.FC<{
     <div className="space-y-5">
       {/* Role Segregation of Duties Banner */}
       {!canMakeUD && (
-        <div className="bg-[#1B232D] border border-[#6E4D1B] rounded-lg px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-[#1c2228] border border-[#6E4D1B] rounded-lg px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 text-xs text-[#F5B041]">
             <Lock className="w-4 h-4 shrink-0" />
             <span>
@@ -255,7 +255,7 @@ const UsageDecisionObjectPage: React.FC<{
       {/* STICKY OBJECT HEADER + TOP-RIGHT ACTIONS + STICKY 11-SECTION ANCHOR TAB BAR */}
       <div
         ref={stickyHeaderRef}
-        className="sticky -top-6 z-20 -mx-6 px-6 pt-4 pb-0 bg-[#1B232D]/95 backdrop-blur border-b border-[#2A3441] shadow-md"
+        className="sticky -top-6 z-20 -mx-6 px-6 pt-4 pb-0 bg-[#1c2228]/95 backdrop-blur border-b border-[#2e3742] shadow-md"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
@@ -414,7 +414,7 @@ const UsageDecisionObjectPage: React.FC<{
       {/* SECTION 1: GENERAL INFORMATION */}
       <section
         ref={registerSection('ud-general')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-4">General Information</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
@@ -469,7 +469,7 @@ const UsageDecisionObjectPage: React.FC<{
 
       {/* SECTION 2: USAGE DECISION */}
       <section ref={registerSection('ud-decision')} className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-6 bg-[#1B232D] border border-[#2A3441] rounded-lg p-6">
+        <div className="lg:col-span-6 bg-[#1c2228] border border-[#2e3742] rounded-lg p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-sm font-semibold text-white">
@@ -500,7 +500,7 @@ const UsageDecisionObjectPage: React.FC<{
                   className={`block p-3.5 rounded-md border transition-colors ${
                     checked
                       ? 'bg-[#0070F2]/15 border-[#4DB1FF]'
-                      : 'bg-[#151C24] border-[#2A3441] hover:border-[#3E526A]'
+                      : 'bg-[#161c22] border-[#2e3742] hover:border-[#3E526A]'
                   } ${editMode ? 'cursor-pointer' : 'cursor-default'}`}
                 >
                   <div className="flex items-start gap-3">
@@ -534,7 +534,7 @@ const UsageDecisionObjectPage: React.FC<{
           </div>
         </div>
 
-        <div className="lg:col-span-6 bg-[#1B232D] border border-[#2A3441] rounded-lg p-6 flex flex-col justify-between">
+        <div className="lg:col-span-6 bg-[#1c2228] border border-[#2e3742] rounded-lg p-6 flex flex-col justify-between">
           <div>
             <h2 className="text-sm font-semibold text-white mb-1">
               Usage Decision Comments (Commercial Approval & QA Notes)
@@ -550,16 +550,16 @@ const UsageDecisionObjectPage: React.FC<{
                 value={draftComments}
                 onChange={(e) => setDraftComments(e.target.value)}
                 placeholder="Enter QA release justification, commercial override rationale, or downgrade instructions..."
-                className="w-full p-3.5 rounded-md bg-[#12171C] border border-[#394759] text-sm text-white leading-relaxed focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full p-3.5 rounded-md bg-[#12171c] border border-[#394759] text-sm text-white leading-relaxed focus:border-[#4DB1FF] focus:outline-none"
               />
             ) : (
-              <div className="p-4 rounded-md bg-[#151C24] border border-[#2A3441] text-sm text-[#DCE2E8] leading-relaxed min-h-[140px]">
+              <div className="p-4 rounded-md bg-[#161c22] border border-[#2e3742] text-sm text-[#DCE2E8] leading-relaxed min-h-[140px]">
                 {selectedLot.udComments || 'No usage decision comments recorded yet.'}
               </div>
             )}
           </div>
 
-          <div className="mt-5 pt-4 border-t border-[#2A3441] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="mt-5 pt-4 border-t border-[#2e3742] flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="text-[#98A6B5]">
               Stock Balance Status:{' '}
               <strong className={isStockBalanced ? 'text-[#5DC122]' : 'text-[#FF5C77]'}>
@@ -584,11 +584,11 @@ const UsageDecisionObjectPage: React.FC<{
         ref={registerSection('ud-stock')}
         className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start"
       >
-        <div className="lg:col-span-8 bg-[#1B232D] border border-[#2A3441] rounded-lg p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2A3441] pb-3">
+        <div className="lg:col-span-8 bg-[#1c2228] border border-[#2e3742] rounded-lg p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2e3742] pb-3">
             <div>
               <h2 className="text-sm font-semibold text-white">
-                Stock Posting Summary (7 SAP QM Buckets)
+                Stock Posting Summary (7 QM Stock Buckets)
               </h2>
               <p className="text-xs text-[#98A6B5] mt-0.5">
                 Distribute full lot quantity ({selectedLot.lotQty.toLocaleString()}{' '}
@@ -672,7 +672,7 @@ const UsageDecisionObjectPage: React.FC<{
                         onChange={(e) =>
                           handlePostingChange(bucket.field, parseInt(e.target.value, 10) || 0)
                         }
-                        className="w-28 h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-right text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                        className="w-28 h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-right text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                       />
                     ) : (
                       <div className="w-28 text-right font-mono-num text-sm font-semibold text-white">
@@ -705,7 +705,7 @@ const UsageDecisionObjectPage: React.FC<{
                               newMaterialBatch: target?.defaultBatch || prev.newMaterialBatch,
                             }));
                           }}
-                          className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] text-xs text-white disabled:opacity-70"
+                          className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] text-xs text-white disabled:opacity-70"
                         >
                           {TARGET_NEW_MATERIALS.map((tm) => (
                             <option key={tm.code} value={tm.code}>
@@ -729,7 +729,7 @@ const UsageDecisionObjectPage: React.FC<{
                                 newMaterialBatch: e.target.value,
                               }))
                             }
-                            className="flex-1 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-xs text-white disabled:opacity-70"
+                            className="flex-1 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-xs text-white disabled:opacity-70"
                           />
                           {editMode && (
                             <button
@@ -758,8 +758,8 @@ const UsageDecisionObjectPage: React.FC<{
           {/* SAP F4 Value-Help Modal: Select: Batch Transferred To */}
           {batchVHOpen && (
             <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-              <div className="bg-[#1B232D] border border-[#344254] rounded-lg w-full max-w-2xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden">
-                <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between shrink-0">
+              <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg w-full max-w-2xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden">
+                <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between shrink-0">
                   <div>
                     <h3 className="text-sm font-semibold text-white">
                       Select: Batch Transferred To (Mvt 309)
@@ -779,7 +779,7 @@ const UsageDecisionObjectPage: React.FC<{
                 </div>
 
                 {/* Target Material & Search Controls */}
-                <div className="px-5 py-3.5 bg-[#151C24] border-b border-[#2A3441] grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
+                <div className="px-5 py-3.5 bg-[#161c22] border-b border-[#2e3742] grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
                   <div>
                     <label className="block text-[11px] text-[#98A6B5] mb-1">
                       Target Material
@@ -787,7 +787,7 @@ const UsageDecisionObjectPage: React.FC<{
                     <select
                       value={batchVHMatCode}
                       onChange={(e) => setBatchVHMatCode(e.target.value)}
-                      className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#324050] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#324050] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
                     >
                       {TARGET_NEW_MATERIALS.map((tm) => (
                         <option key={tm.code} value={tm.code}>
@@ -807,7 +807,7 @@ const UsageDecisionObjectPage: React.FC<{
                         value={batchVHSearch}
                         onChange={(e) => setBatchVHSearch(e.target.value)}
                         placeholder="Search batch or storage location..."
-                        className="w-full h-9 pl-8 pr-3 rounded bg-[#12171C] border border-[#324050] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+                        className="w-full h-9 pl-8 pr-3 rounded bg-[#12171c] border border-[#324050] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -817,7 +817,7 @@ const UsageDecisionObjectPage: React.FC<{
                 <div className="overflow-y-auto overflow-x-auto flex-1">
                   <table className="w-full text-xs">
                     <thead>
-                      <tr className="bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5] text-left">
+                      <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                         <th className="px-5 py-2.5 font-medium">Batch</th>
                         <th className="px-4 py-2.5 font-medium">Material</th>
                         <th className="px-4 py-2.5 font-medium">Plant / SLoc</th>
@@ -866,7 +866,7 @@ const UsageDecisionObjectPage: React.FC<{
                 </div>
 
                 {/* Or Enter New Batch Number */}
-                <div className="px-5 py-3.5 bg-[#151C24] border-t border-[#2A3441] flex flex-wrap items-end justify-between gap-3 shrink-0">
+                <div className="px-5 py-3.5 bg-[#161c22] border-t border-[#2e3742] flex flex-wrap items-end justify-between gap-3 shrink-0">
                   <div className="flex-1 min-w-[200px]">
                     <label className="block text-[11px] text-[#98A6B5] mb-1">
                       Or Type a New Target Batch Number
@@ -876,7 +876,7 @@ const UsageDecisionObjectPage: React.FC<{
                       value={batchVHNewBatch}
                       onChange={(e) => setBatchVHNewBatch(e.target.value)}
                       placeholder="e.g. 0000009099"
-                      className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#324050] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+                      className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#324050] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
                     />
                   </div>
                   <div className="flex items-center gap-2">
@@ -910,11 +910,11 @@ const UsageDecisionObjectPage: React.FC<{
         </div>
 
         {/* Right: Live Summary Panel */}
-        <div className="lg:col-span-4 bg-[#1B232D] border border-[#2A3441] rounded-lg p-6 space-y-5">
-          <div className="border-b border-[#2A3441] pb-3">
+        <div className="lg:col-span-4 bg-[#1c2228] border border-[#2e3742] rounded-lg p-6 space-y-5">
+          <div className="border-b border-[#2e3742] pb-3">
             <h3 className="text-sm font-semibold text-white">Summary</h3>
             <p className="text-xs text-[#98A6B5] mt-0.5">
-              Live SAP QM stock quantity reconciliation
+              Live QM stock quantity reconciliation
             </p>
           </div>
 
@@ -931,7 +931,7 @@ const UsageDecisionObjectPage: React.FC<{
                 {totalPosted.toLocaleString()} {selectedLot.uom}
               </span>
             </div>
-            <div className="pt-3 border-t border-[#2A3441] flex items-center justify-between">
+            <div className="pt-3 border-t border-[#2e3742] flex items-center justify-between">
               <span className="font-medium text-white">Remaining Lot Quantity</span>
               <span
                 className={`font-mono-num text-lg font-bold ${
@@ -955,14 +955,14 @@ const UsageDecisionObjectPage: React.FC<{
                 <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#5DC122]" />
                 <span>
                   Stock postings reconciled cleanly to <strong>0 {selectedLot.uom}</strong>{' '}
-                  remaining. Ready to save Usage Decision & trigger SAP Material Document.
+                  remaining. Ready to save Usage Decision & trigger Material Document.
                 </span>
               </div>
             ) : (
               <div className="flex items-start gap-2">
                 <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#FF5C77]" />
                 <span>
-                  SAP QM Rule: Remaining Inspection Lot Quantity must equal{' '}
+                  QM Posting Rule: Remaining Inspection Lot Quantity must equal{' '}
                   <strong>0 {selectedLot.uom}</strong> before saving Usage Decision.{' '}
                   {remainingQty > 0
                     ? `Allocate ${remainingQty.toLocaleString()} ${selectedLot.uom} more.`
@@ -989,9 +989,9 @@ const UsageDecisionObjectPage: React.FC<{
       {/* SECTION 4: RESULTS HISTORY */}
       <section
         ref={registerSection('ud-results')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden"
       >
-        <div className="px-5 py-4 border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-2">
+        <div className="px-5 py-4 border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-white">
               Results History ({selectedLot.characteristics.length})
@@ -1011,7 +1011,7 @@ const UsageDecisionObjectPage: React.FC<{
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                 <th className="px-5 py-3 font-medium">Char.</th>
                 <th className="px-4 py-3 font-medium">Characteristic</th>
                 <th className="px-4 py-3 font-medium">Specification</th>
@@ -1064,7 +1064,7 @@ const UsageDecisionObjectPage: React.FC<{
       {/* SECTION 5: DEFECTS */}
       <section
         ref={registerSection('ud-defects')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-3">
           Defects ({selectedLot.defects.length})
@@ -1077,7 +1077,7 @@ const UsageDecisionObjectPage: React.FC<{
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5] text-left">
+                <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                   <th className="px-4 py-2.5 font-medium">Defect ID</th>
                   <th className="px-4 py-2.5 font-medium">Code Group / Code</th>
                   <th className="px-4 py-2.5 font-medium">Description</th>
@@ -1114,7 +1114,7 @@ const UsageDecisionObjectPage: React.FC<{
       {/* SECTION 6: QUALITY SCORE HISTORY */}
       <section
         ref={registerSection('ud-qscore')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <div className="flex items-center justify-between mb-4">
           <div>
@@ -1127,7 +1127,7 @@ const UsageDecisionObjectPage: React.FC<{
           <span className="font-mono-num text-xs text-[#4DB1FF]">Scale 0 – 100</span>
         </div>
 
-        <div className="h-52 flex items-end justify-between gap-3 pt-4 px-2 border-b border-[#2A3441]">
+        <div className="h-52 flex items-end justify-between gap-3 pt-4 px-2 border-b border-[#2e3742]">
           {historyData.map((pt) => {
             const isCurrent = pt.lot === selectedLot.lotNumber;
             const barColor =
@@ -1140,7 +1140,7 @@ const UsageDecisionObjectPage: React.FC<{
                 <span className="font-mono-num text-[11px] font-semibold text-white mb-1">
                   {pt.score}
                 </span>
-                <div className="w-full max-w-[52px] h-36 bg-[#141A21] rounded-t flex items-end overflow-hidden border border-[#2A3441]">
+                <div className="w-full max-w-[52px] h-36 bg-[#141A21] rounded-t flex items-end overflow-hidden border border-[#2e3742]">
                   <div
                     style={{ height: `${pt.score}%`, backgroundColor: barColor }}
                     className={`w-full transition-opacity ${
@@ -1167,7 +1167,7 @@ const UsageDecisionObjectPage: React.FC<{
       {/* SECTION 7: INSPECTION POINTS */}
       <section
         ref={registerSection('ud-points')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-2">Inspection Points</h2>
         <p className="text-xs text-[#98A6B5]">
@@ -1180,9 +1180,9 @@ const UsageDecisionObjectPage: React.FC<{
       {/* SECTION 8: MATERIAL DOCUMENTS */}
       <section
         ref={registerSection('ud-matdocs')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden"
       >
-        <div className="px-5 py-3.5 border-b border-[#2A3441]">
+        <div className="px-5 py-3.5 border-b border-[#2e3742]">
           <h2 className="text-sm font-semibold text-white">
             Material Documents ({linkedMaterialDocs.length})
           </h2>
@@ -1194,7 +1194,7 @@ const UsageDecisionObjectPage: React.FC<{
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                 <th className="px-5 py-3 font-medium">Material Document</th>
                 <th className="px-4 py-3 font-medium">Document Type</th>
                 <th className="px-4 py-3 font-medium">Header Text</th>
@@ -1232,7 +1232,7 @@ const UsageDecisionObjectPage: React.FC<{
       {/* SECTION 9: ADMINISTRATIVE DATA */}
       <section
         ref={registerSection('ud-admin')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-4">Administrative Data</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
@@ -1264,7 +1264,7 @@ const UsageDecisionObjectPage: React.FC<{
       {/* SECTION 10: ATTACHMENTS */}
       <section
         ref={registerSection('ud-attachments')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-3">
           Attachments ({selectedLot.attachments.length})
@@ -1295,9 +1295,9 @@ const UsageDecisionObjectPage: React.FC<{
       {/* SECTION 11: CHANGES (AUDIT CHANGE LOG) */}
       <section
         ref={registerSection('ud-changes')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden"
       >
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex items-center justify-between">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <History className="w-4 h-4 text-[#4DB1FF]" />
             <h2 className="text-sm font-semibold text-white">
@@ -1305,14 +1305,14 @@ const UsageDecisionObjectPage: React.FC<{
             </h2>
           </div>
           <span className="text-xs text-[#98A6B5]">
-            SAP S/4HANA Change Document Audit Log (CDHDR / CDPOS)
+            Perfect Business Change Document Audit Log (CDHDR / CDPOS)
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                 <th className="px-5 py-3 font-medium">Date / Time</th>
                 <th className="px-4 py-3 font-medium">Changed By</th>
                 <th className="px-4 py-3 font-medium">Object / Area</th>
@@ -1626,7 +1626,7 @@ export const UsageDecisionsScreen: React.FC = () => {
             ref={colMenuRef}
             className={`absolute ${
               alignRight ? 'right-2' : 'left-2'
-            } top-full mt-1 w-48 bg-[#1B232D] border border-[#394759] rounded-md shadow-2xl py-1 z-30 text-left font-normal`}
+            } top-full mt-1 w-48 bg-[#1c2228] border border-[#394759] rounded-md shadow-2xl py-1 z-30 text-left font-normal`}
           >
             <div className="px-3 py-1.5 text-[10px] font-semibold text-[#8FA3B8] border-b border-[#25303D]">
               Column Settings — {label}
@@ -1704,7 +1704,7 @@ export const UsageDecisionsScreen: React.FC = () => {
       </div>
 
       {/* FULL 11-FIELD SAP FIORI FILTER BAR */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-4 space-y-3">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-4 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 text-xs">
           {/* 1. Search */}
           {visibleFilterKeys.includes('search') && (
@@ -1717,7 +1717,7 @@ export const UsageDecisionsScreen: React.FC = () => {
                   value={filterSearch}
                   onChange={(e) => setFilterSearch(e.target.value)}
                   placeholder="Lot, Batch, Status..."
-                  className="w-full h-8 pl-8 pr-2.5 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-8 pl-8 pr-2.5 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               </div>
             </div>
@@ -1730,7 +1730,7 @@ export const UsageDecisionsScreen: React.FC = () => {
               <select
                 value={filterEditingStatus}
                 onChange={(e) => setFilterEditingStatus(e.target.value)}
-                className="w-full h-8 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-8 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
               >
                 <option value="ALL">All</option>
                 <option value="OWN_DRAFT">Own Draft</option>
@@ -1750,7 +1750,7 @@ export const UsageDecisionsScreen: React.FC = () => {
                 value={filterLot}
                 onChange={(e) => setFilterLot(e.target.value)}
                 placeholder="e.g. 50000000250"
-                className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
               />
             </div>
           )}
@@ -1762,7 +1762,7 @@ export const UsageDecisionsScreen: React.FC = () => {
               <select
                 value={filterOrigin}
                 onChange={(e) => setFilterOrigin(e.target.value)}
-                className="w-full h-8 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-8 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
               >
                 <option value="ALL">All Origins</option>
                 <option value="01">01 — Goods Receipt for PO</option>
@@ -1780,7 +1780,7 @@ export const UsageDecisionsScreen: React.FC = () => {
                 type="text"
                 value={filterPlant}
                 onChange={(e) => setFilterPlant(e.target.value)}
-                className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
               />
             </div>
           )}
@@ -1791,7 +1791,7 @@ export const UsageDecisionsScreen: React.FC = () => {
               <label className="block text-[#98A6B5] mb-1">
                 Material <span className="text-[10px] text-[#7B8B9C]">(Enter to add token)</span>
               </label>
-              <div className="min-h-[32px] px-2 py-1 rounded bg-[#12171C] border border-[#324050] focus-within:border-[#4DB1FF] flex flex-wrap items-center gap-1.5">
+              <div className="min-h-[32px] px-2 py-1 rounded bg-[#12171c] border border-[#324050] focus-within:border-[#4DB1FF] flex flex-wrap items-center gap-1.5">
                 {materialTokens.map((tok) => (
                   <span
                     key={tok}
@@ -1834,7 +1834,7 @@ export const UsageDecisionsScreen: React.FC = () => {
               <select
                 value={filterUDMade}
                 onChange={(e) => setFilterUDMade(e.target.value as 'ALL' | 'YES' | 'NO')}
-                className="w-full h-8 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-8 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
               >
                 <option value="ALL">All</option>
                 <option value="YES">Yes</option>
@@ -1850,7 +1850,7 @@ export const UsageDecisionsScreen: React.FC = () => {
               <select
                 value={filterResultsStatus}
                 onChange={(e) => setFilterResultsStatus(e.target.value)}
-                className="w-full h-8 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-8 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="Not Started">Not Started</option>
@@ -1867,7 +1867,7 @@ export const UsageDecisionsScreen: React.FC = () => {
               <select
                 value={filterLotStatus}
                 onChange={(e) => setFilterLotStatus(e.target.value)}
-                className="w-full h-8 px-2 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-8 px-2 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
               >
                 <option value="ALL">All System Statuses</option>
                 <option value="REL CALC SPRQ">REL CALC SPRQ</option>
@@ -1883,7 +1883,7 @@ export const UsageDecisionsScreen: React.FC = () => {
               <select
                 value={filterEndDate}
                 onChange={(e) => setFilterEndDate(e.target.value)}
-                className="w-full h-8 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-8 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
               >
                 <option value="ALL">All Dates</option>
                 <option value="Overdue">Overdue</option>
@@ -1900,7 +1900,7 @@ export const UsageDecisionsScreen: React.FC = () => {
               <select
                 value={filterSerial}
                 onChange={(e) => setFilterSerial(e.target.value)}
-                className="w-full h-8 px-2 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-8 px-2 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
               >
                 <option value="ALL">All</option>
                 <option value="YES">Yes</option>
@@ -1986,8 +1986,8 @@ export const UsageDecisionsScreen: React.FC = () => {
       </div>
 
       {/* INSPECTION LOTS TABLE WITH MULTI-SELECT, MAKE QUICK USAGE DECISION & COLUMN SETTINGS POPOVER */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-semibold text-white">
               Inspection Lots ({filteredAndSortedLots.length})
@@ -2016,7 +2016,7 @@ export const UsageDecisionsScreen: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[960px] text-sm">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs">
                 <th className="px-4 py-3 w-10 text-center">
                   <input
                     type="checkbox"
@@ -2055,7 +2055,7 @@ export const UsageDecisionsScreen: React.FC = () => {
                 groupedTableRows.map((grp, gIdx) => (
                   <React.Fragment key={grp.groupTitle ?? `flat-${gIdx}`}>
                     {grp.groupTitle && (
-                      <tr className="bg-[#141A21] border-y border-[#2A3441]">
+                      <tr className="bg-[#141A21] border-y border-[#2e3742]">
                         <td
                           colSpan={10}
                           className="px-4 py-2 text-xs font-semibold text-[#4DB1FF]"
@@ -2196,12 +2196,12 @@ export const UsageDecisionsScreen: React.FC = () => {
       {/* ADAPT FILTERS MODAL */}
       {adaptModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-[#1B232D] border border-[#394759] rounded-lg w-full max-w-md max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between shrink-0">
+          <div className="bg-[#1c2228] border border-[#394759] rounded-lg w-full max-w-md max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between shrink-0">
               <div>
                 <h2 className="text-sm font-semibold text-white">Adapt Filters</h2>
                 <p className="text-xs text-[#98A6B5] mt-0.5">
-                  Choose which SAP Fiori filter bar fields are displayed
+                  Choose which filter bar fields are displayed
                 </p>
               </div>
               <button
@@ -2237,7 +2237,7 @@ export const UsageDecisionsScreen: React.FC = () => {
                 );
               })}
             </div>
-            <div className="px-5 py-3 border-t border-[#2A3441] flex justify-between items-center shrink-0">
+            <div className="px-5 py-3 border-t border-[#2e3742] flex justify-between items-center shrink-0">
               <button
                 type="button"
                 onClick={() => setVisibleFilterKeys(ALL_UD_FILTER_FIELDS.map((f) => f.key))}
@@ -2260,8 +2260,8 @@ export const UsageDecisionsScreen: React.FC = () => {
       {/* MAKE QUICK USAGE DECISION MODAL */}
       {quickUDModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-[#1B232D] border border-[#394759] rounded-lg w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between shrink-0">
+          <div className="bg-[#1c2228] border border-[#394759] rounded-lg w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between shrink-0">
               <div>
                 <h2 className="text-sm font-semibold text-white">Make Quick Usage Decision</h2>
                 <p className="text-xs text-[#98A6B5] mt-0.5">
@@ -2288,7 +2288,7 @@ export const UsageDecisionsScreen: React.FC = () => {
                       className={`flex items-center justify-between p-3 rounded border cursor-pointer ${
                         quickUDCode === opt.code
                           ? 'bg-[#0070F2]/15 border-[#4DB1FF]'
-                          : 'bg-[#151C24] border-[#2A3441]'
+                          : 'bg-[#161c22] border-[#2e3742]'
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
@@ -2324,12 +2324,12 @@ export const UsageDecisionsScreen: React.FC = () => {
                   value={quickUDComments}
                   onChange={(e) => setQuickUDComments(e.target.value)}
                   placeholder="Optional QA release note recorded in Changes audit log..."
-                  className="w-full p-2.5 rounded bg-[#12171C] border border-[#394759] text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full p-2.5 rounded bg-[#12171c] border border-[#394759] text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="px-5 py-3.5 border-t border-[#2A3441] flex justify-end gap-2 shrink-0">
+            <div className="px-5 py-3.5 border-t border-[#2e3742] flex justify-end gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setQuickUDModalOpen(false)}

@@ -201,7 +201,7 @@ export const EngineerOverviewScreen: React.FC = () => {
         <div>
           <h1 className="text-xl font-semibold text-white">Quality Engineer Overview</h1>
           <p className="text-xs text-[#98A6B5] mt-1">
-            Fiori App F2361 · SAP S/4HANA Overview Page (11 Analytical Cards) — Plant {filterPlant}
+            App F2361 · Perfect Business Overview Page (11 Analytical Cards) — Plant {filterPlant}
           </p>
         </div>
         <div className="flex items-center gap-2.5">
@@ -225,14 +225,14 @@ export const EngineerOverviewScreen: React.FC = () => {
       </div>
 
       {/* Global OVP Filter Bar */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <label className="text-xs text-[#98A6B5]">Plant</label>
           <input
             type="text"
             value={filterPlant}
             onChange={(e) => setFilterPlant(e.target.value)}
-            className="w-24 h-8 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+            className="w-24 h-8 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
           />
           <span className="text-xs text-[#8FA3B8]">General Plant - Padukka</span>
         </div>
@@ -258,7 +258,7 @@ export const EngineerOverviewScreen: React.FC = () => {
       {/* FULL 11-CARD SAP FIORI OVP GRID */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         {/* CARD 1: Inspection Lots Without Inspection Plan (3 of 19) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#25303D]">
               <div>
@@ -310,7 +310,7 @@ export const EngineerOverviewScreen: React.FC = () => {
         </div>
 
         {/* CARD 2: Inspection Lots Without Usage Decision (96 — Interactive Donut) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#25303D]">
               <div>
@@ -480,7 +480,7 @@ export const EngineerOverviewScreen: React.FC = () => {
         </div>
 
         {/* CARD 3: Inspection Lots Ready for Usage Decision (6 of 6, View All) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#25303D]">
               <div>
@@ -533,7 +533,7 @@ export const EngineerOverviewScreen: React.FC = () => {
         </div>
 
         {/* CARD 4: Inspection Lots with Defects (0, Today ▾) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#25303D]">
               <div>
@@ -544,7 +544,7 @@ export const EngineerOverviewScreen: React.FC = () => {
                 value={defectsPeriod}
                 onChange={(e) => setDefectsPeriod(e.target.value as PeriodFilter)}
                 aria-label="Inspection Lots with Defects Period"
-                className="h-7 px-2 rounded bg-[#12171C] border border-[#324050] text-[11px] text-[#DCE2E8] focus:border-[#4DB1FF] focus:outline-none"
+                className="h-7 px-2 rounded bg-[#12171c] border border-[#324050] text-[11px] text-[#DCE2E8] focus:border-[#4DB1FF] focus:outline-none"
               >
                 {periodOptions.map((p) => (
                   <option key={p} value={p}>
@@ -580,7 +580,7 @@ export const EngineerOverviewScreen: React.FC = () => {
         </div>
 
         {/* CARD 5: Top Defective Materials (Today ▾) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#25303D]">
               <div>
@@ -591,7 +591,7 @@ export const EngineerOverviewScreen: React.FC = () => {
                 value={topMatPeriod}
                 onChange={(e) => setTopMatPeriod(e.target.value as PeriodFilter)}
                 aria-label="Top Defective Materials Period"
-                className="h-7 px-2 rounded bg-[#12171C] border border-[#324050] text-[11px] text-[#DCE2E8] focus:border-[#4DB1FF] focus:outline-none"
+                className="h-7 px-2 rounded bg-[#12171c] border border-[#324050] text-[11px] text-[#DCE2E8] focus:border-[#4DB1FF] focus:outline-none"
               >
                 {periodOptions.map((p) => (
                   <option key={p} value={p}>
@@ -619,7 +619,7 @@ export const EngineerOverviewScreen: React.FC = () => {
                           {m.count} ({m.pct}%)
                         </span>
                       </div>
-                      <div className="h-2 bg-[#12171C] rounded-full overflow-hidden">
+                      <div className="h-2 bg-[#12171c] rounded-full overflow-hidden">
                         <div
                           style={{ width: `${m.pct}%` }}
                           className="h-full bg-[#4DB1FF] rounded-full"
@@ -638,7 +638,7 @@ export const EngineerOverviewScreen: React.FC = () => {
         </div>
 
         {/* CARD 6: Top Defects (Today ▾) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#25303D]">
               <div>
@@ -649,7 +649,7 @@ export const EngineerOverviewScreen: React.FC = () => {
                 value={topDefPeriod}
                 onChange={(e) => setTopDefPeriod(e.target.value as PeriodFilter)}
                 aria-label="Top Defects Period"
-                className="h-7 px-2 rounded bg-[#12171C] border border-[#324050] text-[11px] text-[#DCE2E8] focus:border-[#4DB1FF] focus:outline-none"
+                className="h-7 px-2 rounded bg-[#12171c] border border-[#324050] text-[11px] text-[#DCE2E8] focus:border-[#4DB1FF] focus:outline-none"
               >
                 {periodOptions.map((p) => (
                   <option key={p} value={p}>
@@ -697,7 +697,7 @@ export const EngineerOverviewScreen: React.FC = () => {
         </div>
 
         {/* CARD 7: Quality Levels for Characteristics (0, By Skip Status) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#25303D]">
               <div>
@@ -731,7 +731,7 @@ export const EngineerOverviewScreen: React.FC = () => {
         </div>
 
         {/* CARD 8: Quality Levels for Inspection Lots (By Skip Status) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#25303D]">
               <div>
@@ -749,7 +749,7 @@ export const EngineerOverviewScreen: React.FC = () => {
                   <span className="text-[#DCE2E8]">No Skip (Normal / Tightened)</span>
                   <span className="font-mono-num text-white font-semibold">4</span>
                 </div>
-                <div className="h-2 bg-[#12171C] rounded overflow-hidden">
+                <div className="h-2 bg-[#12171c] rounded overflow-hidden">
                   <div className="h-full bg-[#4DB1FF]" style={{ width: '80%' }} />
                 </div>
               </div>
@@ -758,7 +758,7 @@ export const EngineerOverviewScreen: React.FC = () => {
                   <span className="text-[#DCE2E8]">Skip Permitted (Reduced Stage)</span>
                   <span className="font-mono-num text-[#5DC122] font-semibold">1</span>
                 </div>
-                <div className="h-2 bg-[#12171C] rounded overflow-hidden">
+                <div className="h-2 bg-[#12171c] rounded overflow-hidden">
                   <div className="h-full bg-[#5DC122]" style={{ width: '20%' }} />
                 </div>
               </div>
@@ -780,7 +780,7 @@ export const EngineerOverviewScreen: React.FC = () => {
         </div>
 
         {/* CARD 9: Inspection Severity of Next Inspection Stage */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#25303D]">
               <div>
@@ -805,7 +805,7 @@ export const EngineerOverviewScreen: React.FC = () => {
                     <span className="text-[#DCE2E8]">{s.stage}</span>
                     <span className="font-mono-num text-white font-semibold">{s.count}</span>
                   </div>
-                  <div className="h-2 bg-[#12171C] rounded overflow-hidden">
+                  <div className="h-2 bg-[#12171c] rounded overflow-hidden">
                     <div
                       style={{ width: `${s.pct}%`, backgroundColor: s.color }}
                       className="h-full"
@@ -822,7 +822,7 @@ export const EngineerOverviewScreen: React.FC = () => {
         </div>
 
         {/* CARD 10: Action Limit Violations (0, Today and Last 6 Days, By Work Center ▾) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#25303D]">
               <div>
@@ -834,7 +834,7 @@ export const EngineerOverviewScreen: React.FC = () => {
                   value={violationGroupBy}
                   onChange={(e) => setViolationGroupBy(e.target.value as ViolationGroupBy)}
                   aria-label="Action Limit Violations Grouping"
-                  className="h-7 px-2 rounded bg-[#12171C] border border-[#324050] text-[11px] text-[#DCE2E8] focus:border-[#4DB1FF] focus:outline-none"
+                  className="h-7 px-2 rounded bg-[#12171c] border border-[#324050] text-[11px] text-[#DCE2E8] focus:border-[#4DB1FF] focus:outline-none"
                 >
                   <option value="By Work Center">By Work Center</option>
                   <option value="By Material">By Material</option>
@@ -867,7 +867,7 @@ export const EngineerOverviewScreen: React.FC = () => {
         </div>
 
         {/* CARD 11: Quality Tasks by Planned End (Created, In Process) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between xl:col-span-2">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between xl:col-span-2">
           <div>
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#25303D]">
               <div>
@@ -883,7 +883,7 @@ export const EngineerOverviewScreen: React.FC = () => {
               {qualityTasksByPlannedEnd.map((bucket) => (
                 <div
                   key={bucket.label}
-                  className="bg-[#151C24] border border-[#2A3441] rounded-md p-3.5"
+                  className="bg-[#161c22] border border-[#2e3742] rounded-md p-3.5"
                 >
                   <div className="flex items-center justify-between text-xs mb-2">
                     <span className="text-[#DCE2E8] font-medium">{bucket.label}</span>
@@ -894,7 +894,7 @@ export const EngineerOverviewScreen: React.FC = () => {
                       {bucket.count}
                     </span>
                   </div>
-                  <div className="h-2 bg-[#12171C] rounded overflow-hidden">
+                  <div className="h-2 bg-[#12171c] rounded overflow-hidden">
                     <div
                       style={{ width: `${bucket.pct}%`, backgroundColor: bucket.color }}
                       className="h-full"

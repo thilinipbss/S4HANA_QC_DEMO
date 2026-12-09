@@ -51,9 +51,9 @@ export const StorageLocationModal: React.FC<StorageLocationModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-      <div className="bg-[#1B232D] border border-[#4DB1FF]/60 rounded-lg w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[86vh]">
+      <div className="bg-[#1c2228] border border-[#4DB1FF]/60 rounded-lg w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[86vh]">
         {/* Header */}
-        <div className="px-4 py-3 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between">
+        <div className="px-4 py-3 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Warehouse className="w-4 h-4 text-[#4DB1FF]" />
             <div>
@@ -76,7 +76,7 @@ export const StorageLocationModal: React.FC<StorageLocationModalProps> = ({
         </div>
 
         {/* Filter Bar: Description | Storage Location | Plant */}
-        <div className="px-4 py-3 bg-[#171F28] border-b border-[#2A3441] grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+        <div className="px-4 py-3 bg-[#161c22] border-b border-[#2e3742] grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
           <div className="sm:col-span-5">
             <label className="block text-[11px] text-[#98A6B5] mb-1">Description</label>
             <div className="relative">
@@ -86,7 +86,7 @@ export const StorageLocationModal: React.FC<StorageLocationModalProps> = ({
                 value={filterDesc}
                 onChange={(e) => setFilterDesc(e.target.value)}
                 placeholder="e.g. Cool Room, RM Store..."
-                className="w-full h-8 pl-8 pr-2.5 rounded bg-[#12171C] border border-[#394759] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-8 pl-8 pr-2.5 rounded bg-[#12171c] border border-[#394759] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
               />
             </div>
           </div>
@@ -97,7 +97,7 @@ export const StorageLocationModal: React.FC<StorageLocationModalProps> = ({
               value={filterSloc}
               onChange={(e) => setFilterSloc(e.target.value)}
               placeholder="e.g. 1112"
-              className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
           <div className="sm:col-span-3">
@@ -106,13 +106,13 @@ export const StorageLocationModal: React.FC<StorageLocationModalProps> = ({
               type="text"
               value={filterPlant}
               onChange={(e) => setFilterPlant(e.target.value)}
-              className="w-full h-8 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-8 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
         </div>
 
         {/* Items (13) Header */}
-        <div className="px-4 py-2 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between text-xs">
+        <div className="px-4 py-2 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between text-xs">
           <span className="font-semibold text-white">
             Items (<span className="font-mono-num text-[#4DB1FF]">{filteredRows.length}</span>)
           </span>
@@ -120,9 +120,9 @@ export const StorageLocationModal: React.FC<StorageLocationModalProps> = ({
         </div>
 
         {/* Table */}
-        <div className="overflow-y-auto flex-1 bg-[#12171C]">
+        <div className="overflow-y-auto flex-1 bg-[#12171c]">
           <table className="w-full text-xs">
-            <thead className="sticky top-0 bg-[#171F28] border-b border-[#2A3441] text-[#98A6B5] text-left">
+            <thead className="sticky top-0 bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
               <tr>
                 <th className="px-3 py-2 w-10 text-center font-medium">Sel.</th>
                 <th className="px-3 py-2 w-24 font-medium">Plant</th>
@@ -142,7 +142,7 @@ export const StorageLocationModal: React.FC<StorageLocationModalProps> = ({
                       onClose();
                     }}
                     className={`cursor-pointer transition-colors ${
-                      isSelected ? 'bg-[#0070F2]/22' : 'hover:bg-[#1B232D]'
+                      isSelected ? 'bg-[#0070F2]/22' : 'hover:bg-[#1c2228]'
                     }`}
                   >
                     <td className="px-3 py-2.5 text-center">
@@ -167,7 +167,7 @@ export const StorageLocationModal: React.FC<StorageLocationModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-4 py-3 bg-[#151C24] border-t border-[#2A3441] flex items-center justify-between">
+        <div className="px-4 py-3 bg-[#161c22] border-t border-[#2e3742] flex items-center justify-between">
           <span className="text-[11px] text-[#98A6B5]">
             Selected:{' '}
             <strong className="font-mono-num text-[#4DB1FF]">{pickedCode}</strong>

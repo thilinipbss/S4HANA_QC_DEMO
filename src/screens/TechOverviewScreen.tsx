@@ -81,7 +81,7 @@ export const TechOverviewScreen: React.FC = () => {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-4">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
           <div>
             <label className="block text-xs text-[#98A6B5] mb-1">Plant</label>
@@ -89,7 +89,7 @@ export const TechOverviewScreen: React.FC = () => {
               type="text"
               value={filterPlant}
               onChange={(e) => setFilterPlant(e.target.value)}
-              className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
           <div>
@@ -101,7 +101,7 @@ export const TechOverviewScreen: React.FC = () => {
                 value={filterMaterial}
                 onChange={(e) => setFilterMaterial(e.target.value)}
                 placeholder="RM000021 (LDPE), TOMATO PASTE, or All"
-                className="w-full h-9 pl-8 pr-3 rounded bg-[#12171C] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-9 pl-8 pr-3 rounded bg-[#12171c] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
               />
             </div>
           </div>
@@ -120,7 +120,7 @@ export const TechOverviewScreen: React.FC = () => {
       {/* 4 Fiori Analytical KPI Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Card 1: Inspection Lots Without Inspection Plan (1000000000, 1000000001, 1000000002 — TOMATO PASTE BULK) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -182,7 +182,7 @@ export const TechOverviewScreen: React.FC = () => {
         </div>
 
         {/* Card 2: Inspection Lots with Open Results Recording, No Inspection Points (Overdue | Today | Upcoming) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-sm font-semibold text-white">
@@ -213,7 +213,7 @@ export const TechOverviewScreen: React.FC = () => {
                 <span className="font-mono-num text-sm font-semibold text-[#FF5C77] mb-1.5">
                   {overdueOpenLots.length}
                 </span>
-                <div className="w-full max-w-[78px] bg-[#141A21] rounded-t flex items-end h-24 overflow-hidden border border-[#2A3441]">
+                <div className="w-full max-w-[78px] bg-[#141A21] rounded-t flex items-end h-24 overflow-hidden border border-[#2e3742]">
                   <div
                     style={{
                       height: `${Math.max(
@@ -238,7 +238,7 @@ export const TechOverviewScreen: React.FC = () => {
                 <span className="font-mono-num text-sm font-semibold text-[#F5B041] mb-1.5">
                   {todayOpenLots.length}
                 </span>
-                <div className="w-full max-w-[78px] bg-[#141A21] rounded-t flex items-end h-24 overflow-hidden border border-[#2A3441]">
+                <div className="w-full max-w-[78px] bg-[#141A21] rounded-t flex items-end h-24 overflow-hidden border border-[#2e3742]">
                   <div
                     style={{
                       height: `${Math.max(
@@ -263,7 +263,7 @@ export const TechOverviewScreen: React.FC = () => {
                 <span className="font-mono-num text-sm font-semibold text-[#4DB1FF] mb-1.5">
                   {upcomingOpenLots.length}
                 </span>
-                <div className="w-full max-w-[78px] bg-[#141A21] rounded-t flex items-end h-24 overflow-hidden border border-[#2A3441]">
+                <div className="w-full max-w-[78px] bg-[#141A21] rounded-t flex items-end h-24 overflow-hidden border border-[#2e3742]">
                   <div
                     style={{
                       height: `${Math.max(
@@ -283,7 +283,7 @@ export const TechOverviewScreen: React.FC = () => {
         </div>
 
         {/* Card 3: Open Results Recording: Inspection Points (0) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col justify-between">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-sm font-semibold text-white">
@@ -302,7 +302,7 @@ export const TechOverviewScreen: React.FC = () => {
         </div>
 
         {/* Card 4: My Tasks */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5 flex flex-col">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5 flex flex-col">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h2 className="text-sm font-semibold text-white">My Tasks</h2>

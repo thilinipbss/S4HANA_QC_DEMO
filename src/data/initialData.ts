@@ -1865,7 +1865,7 @@ export const INITIAL_INSPECTION_LOTS: InspectionLot[] = [
       {
         id: 'chg-251-2',
         timestamp: '2026-12-08 09:14:24',
-        user: 'SAP QM Auto-Assign',
+        user: 'PBSS QM Auto-Assign',
         objectArea: 'Task List Assignment',
         field: 'Inspection Plan',
         oldValue: 'Unassigned',
@@ -2329,7 +2329,7 @@ export const INITIAL_INSPECTION_LOTS: InspectionLot[] = [
       {
         id: 'chg-255-2',
         timestamp: '2026-12-08 07:30:20',
-        user: 'SAP QM Dynamic Mod.',
+        user: 'PBSS QM Dynamic Mod.',
         objectArea: 'Characteristic 0020',
         field: 'COLOUR Status',
         oldValue: 'Open',

@@ -52,7 +52,7 @@ const SegmentedProgressPill: React.FC<{
 
   return (
     <div className="inline-flex items-center gap-2.5">
-      <div className="inline-flex items-center h-7 min-w-[96px] rounded overflow-hidden border border-[#344254] font-mono-num text-xs font-bold shadow-inner">
+      <div className="inline-flex items-center h-7 min-w-[96px] rounded overflow-hidden border border-[#2e3742] font-mono-num text-xs font-bold shadow-inner">
         {completed > 0 && (
           <div
             style={{ width: `${Math.max(28, completedPct)}%` }}
@@ -69,7 +69,7 @@ const SegmentedProgressPill: React.FC<{
         {remaining > 0 && (
           <div
             style={{ width: `${Math.max(24, remainingPct)}%` }}
-            className="h-full px-2.5 bg-[#2A3746] text-[#DCE2E8] border-l border-[#12171C] flex items-center justify-center"
+            className="h-full px-2.5 bg-[#2A3746] text-[#DCE2E8] border-l border-[#12171c] flex items-center justify-center"
             title={`${remaining} Can Be Processed / Open`}
           >
             {remaining}
@@ -126,7 +126,7 @@ const InspectionOperationScreen: React.FC<{
   return (
     <div className="space-y-5">
       {/* Sticky Operation Object Header */}
-      <div className="sticky -top-6 z-20 -mx-6 px-6 py-4 bg-[#1B232D]/95 backdrop-blur border-b border-[#2A3441] shadow-md">
+      <div className="sticky -top-6 z-20 -mx-6 px-6 py-4 bg-[#1c2228]/95 backdrop-blur border-b border-[#2e3742] shadow-md">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs text-[#98A6B5]">
@@ -201,8 +201,8 @@ const InspectionOperationScreen: React.FC<{
       </div>
 
       {/* Characteristics Table Section */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-semibold text-white">
               Characteristics ({filteredChars.length}
@@ -221,7 +221,7 @@ const InspectionOperationScreen: React.FC<{
               value={charSearch}
               onChange={(e) => setCharSearch(e.target.value)}
               placeholder="Search characteristics..."
-              className="w-full h-9 pl-9 pr-8 rounded bg-[#12171C] border border-[#324050] text-xs text-white placeholder-[#7B8B9C] focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 pl-9 pr-8 rounded bg-[#12171c] border border-[#324050] text-xs text-white placeholder-[#7B8B9C] focus:border-[#4DB1FF] focus:outline-none"
             />
             {charSearch && (
               <button
@@ -238,7 +238,7 @@ const InspectionOperationScreen: React.FC<{
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                 <th className="px-5 py-3 font-medium">Characteristics</th>
                 <th className="px-4 py-3 font-medium">Status</th>
                 <th className="px-4 py-3 font-medium text-center">Valuation</th>
@@ -364,7 +364,7 @@ const InspectionOperationScreen: React.FC<{
                           Array.from({ length: Math.min(3, blockCount) }).map((_, idx) => (
                             <span
                               key={idx}
-                              className="inline-block w-4 h-3.5 rounded-[2px] bg-[#151C24] border border-[#3B4A5C]"
+                              className="inline-block w-4 h-3.5 rounded-[2px] bg-[#161c22] border border-[#3B4A5C]"
                             />
                           ))}
                         {ch.valuation === 'Skipped' && (
@@ -400,8 +400,8 @@ const InspectionOperationScreen: React.FC<{
       {/* Characteristic Single-Result Detail Modal */}
       {selectedChar && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-[#1B232D] border border-[#344254] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between">
+          <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   {selectedChar.itemNo} {selectedChar.description}
@@ -473,7 +473,7 @@ const InspectionOperationScreen: React.FC<{
                 <div className="text-sm text-[#DCE2E8] mt-0.5">{selectedChar.remark || '—'}</div>
               </div>
             </div>
-            <div className="px-5 py-3.5 border-t border-[#2A3441] flex justify-end gap-2">
+            <div className="px-5 py-3.5 border-t border-[#2e3742] flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -748,7 +748,7 @@ const InspectionLotObjectPage: React.FC<{
       {/* STICKY OBJECT HEADER + TOP-RIGHT ACTIONS + STICKY ANCHOR TAB BAR */}
       <div
         ref={stickyHeaderRef}
-        className="sticky -top-6 z-20 -mx-6 px-6 pt-4 pb-0 bg-[#1B232D]/95 backdrop-blur border-b border-[#2A3441] shadow-md"
+        className="sticky -top-6 z-20 -mx-6 px-6 pt-4 pb-0 bg-[#1c2228]/95 backdrop-blur border-b border-[#2e3742] shadow-md"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
@@ -851,12 +851,12 @@ const InspectionLotObjectPage: React.FC<{
         className="space-y-4"
       >
         {/* Operations Table (Click row to open #InspectionOperation-display) */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-semibold text-white">Result — Operations (1)</h2>
               <p className="text-xs text-[#98A6B5] mt-0.5">
-                Click the Operation row below to open the dedicated SAP Inspection Operation
+                Click the Operation row below to open the dedicated Inspection Operation
                 (#InspectionOperation-display) screen
               </p>
             </div>
@@ -872,7 +872,7 @@ const InspectionLotObjectPage: React.FC<{
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5] text-left">
+                <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                   <th className="px-5 py-3 font-medium">Operation</th>
                   <th className="px-4 py-3 font-medium">Work Center</th>
                   <th className="px-4 py-3 font-medium text-right">Characteristics</th>
@@ -926,8 +926,8 @@ const InspectionLotObjectPage: React.FC<{
         </div>
 
         {/* Characteristics Summary Table */}
-        <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-2">
+        <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-semibold text-white">
                 Inspection Characteristics ({totalChars})
@@ -949,7 +949,7 @@ const InspectionLotObjectPage: React.FC<{
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5] text-left">
+                <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                   <th className="px-5 py-3 font-medium">Char.</th>
                   <th className="px-4 py-3 font-medium">Characteristic (MIC)</th>
                   <th className="px-4 py-3 font-medium">Specification Limit</th>
@@ -1023,13 +1023,13 @@ const InspectionLotObjectPage: React.FC<{
       {/* SECTION 2: ORIGIN */}
       <section
         ref={registerSection('lot-origin')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6 space-y-5"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6 space-y-5"
       >
         <h2 className="text-sm font-semibold text-white">
           Origin — Scheduling, Order & Lot Quantities
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
-          <div className="space-y-3 bg-[#151C24] border border-[#2A3441] rounded-md p-4">
+          <div className="space-y-3 bg-[#161c22] border border-[#2e3742] rounded-md p-4">
             <div className="font-semibold text-[#4DB1FF]">Source & Order Reference</div>
             <div>
               <div className="text-[#98A6B5]">Inspection Lot Origin</div>
@@ -1062,7 +1062,7 @@ const InspectionLotObjectPage: React.FC<{
             </div>
           </div>
 
-          <div className="space-y-3 bg-[#151C24] border border-[#2A3441] rounded-md p-4">
+          <div className="space-y-3 bg-[#161c22] border border-[#2e3742] rounded-md p-4">
             <div className="font-semibold text-[#4DB1FF]">Scheduling Dates</div>
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -1084,7 +1084,7 @@ const InspectionLotObjectPage: React.FC<{
             </div>
           </div>
 
-          <div className="space-y-3 bg-[#151C24] border border-[#2A3441] rounded-md p-4">
+          <div className="space-y-3 bg-[#161c22] border border-[#2e3742] rounded-md p-4">
             <div className="font-semibold text-[#4DB1FF]">Lot Quantities</div>
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -1119,7 +1119,7 @@ const InspectionLotObjectPage: React.FC<{
       {/* SECTION 3: GENERAL */}
       <section
         ref={registerSection('lot-general')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-sm font-semibold text-white mb-4">
           General — Task List & Plant Assignment
@@ -1175,7 +1175,7 @@ const InspectionLotObjectPage: React.FC<{
       {/* SECTION 4: USAGE DECISION */}
       <section
         ref={registerSection('lot-ud')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6 space-y-4"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6 space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-sm font-semibold text-white">Usage Decision</h2>
@@ -1217,7 +1217,7 @@ const InspectionLotObjectPage: React.FC<{
           </div>
         </div>
 
-        <div className="p-3.5 rounded-md bg-[#151C24] border border-[#2A3441] text-xs text-[#DCE2E8] leading-relaxed">
+        <div className="p-3.5 rounded-md bg-[#161c22] border border-[#2e3742] text-xs text-[#DCE2E8] leading-relaxed">
           <span className="font-semibold text-[#98A6B5]">QA Disposition Comments: </span>
           {lot.udComments || 'No usage decision comments entered yet.'}
         </div>
@@ -1226,9 +1226,9 @@ const InspectionLotObjectPage: React.FC<{
       {/* SECTION 5: STOCK POSTINGS */}
       <section
         ref={registerSection('lot-stock')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden"
       >
-        <div className="px-5 py-3.5 border-b border-[#2A3441]">
+        <div className="px-5 py-3.5 border-b border-[#2e3742]">
           <h2 className="text-sm font-semibold text-white">
             Stock Postings ({stockPostingRows.length})
           </h2>
@@ -1241,7 +1241,7 @@ const InspectionLotObjectPage: React.FC<{
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                 <th className="px-5 py-3 font-medium">Movement Type</th>
                 <th className="px-4 py-3 font-medium">Material Document</th>
                 <th className="px-4 py-3 font-medium">Posting Date</th>
@@ -1286,7 +1286,7 @@ const InspectionLotObjectPage: React.FC<{
       {/* SECTION 6: ATTACHMENTS */}
       <section
         ref={registerSection('lot-attachments')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-sm font-semibold text-white">
@@ -1334,11 +1334,11 @@ const InspectionLotObjectPage: React.FC<{
       {/* SECTION 7: ADMINISTRATIVE DATA */}
       <section
         ref={registerSection('lot-admin')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6 space-y-4"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6 space-y-4"
       >
         <h2 className="text-sm font-semibold text-white">Administrative Data</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-[#151C24] border border-[#2A3441] rounded-md p-4 space-y-3">
+          <div className="bg-[#161c22] border border-[#2e3742] rounded-md p-4 space-y-3">
             <div className="text-xs font-semibold text-[#4DB1FF]">Inspection Lot</div>
             <div className="grid grid-cols-2 gap-4 text-xs">
               <div>
@@ -1366,7 +1366,7 @@ const InspectionLotObjectPage: React.FC<{
             </div>
           </div>
 
-          <div className="bg-[#151C24] border border-[#2A3441] rounded-md p-4 space-y-3">
+          <div className="bg-[#161c22] border border-[#2e3742] rounded-md p-4 space-y-3">
             <div className="text-xs font-semibold text-[#4DB1FF]">Usage Decision</div>
             <div className="grid grid-cols-2 gap-4 text-xs">
               <div>
@@ -1397,14 +1397,14 @@ const InspectionLotObjectPage: React.FC<{
       {/* SAP OUTPUT ITEMS DIALOG */}
       {outputDialogOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-[#1B232D] border border-[#344254] rounded-lg w-full max-w-4xl shadow-2xl flex flex-col max-h-[86vh] overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between gap-4 shrink-0">
+          <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg w-full max-w-4xl shadow-2xl flex flex-col max-h-[86vh] overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between gap-4 shrink-0">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   Output Items — Inspection Lot {lot.lotNumber}
                 </h3>
                 <p className="text-xs text-[#98A6B5] mt-0.5">
-                  SAP S/4HANA Output Parameter Determination (`FORM_INSPECTION_REPORT`)
+                  Perfect Business Output Parameter Determination (`FORM_INSPECTION_REPORT`)
                 </p>
               </div>
               <button
@@ -1417,7 +1417,7 @@ const InspectionLotObjectPage: React.FC<{
               </button>
             </div>
 
-            <div className="px-5 py-3 bg-[#151C24] border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div className="px-5 py-3 bg-[#161c22] border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-2 shrink-0">
               <span className="text-xs text-[#98A6B5]">
                 Items (<span className="font-mono-num text-white">{outputItems.length}</span>) ·
                 Click <strong className="text-white">Display Document (PDF)</strong> to preview &
@@ -1446,7 +1446,7 @@ const InspectionLotObjectPage: React.FC<{
             <div className="overflow-y-auto overflow-x-auto flex-1">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5] text-left">
+                  <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                     <th className="px-5 py-3 font-medium">Output Type</th>
                     <th className="px-4 py-3 font-medium">Channel</th>
                     <th className="px-4 py-3 font-medium">Status</th>
@@ -1498,7 +1498,7 @@ const InspectionLotObjectPage: React.FC<{
               </table>
             </div>
 
-            <div className="px-5 py-3 border-t border-[#2A3441] flex justify-end shrink-0">
+            <div className="px-5 py-3 border-t border-[#2e3742] flex justify-end shrink-0">
               <button
                 type="button"
                 onClick={() => setOutputDialogOpen(false)}
@@ -1514,8 +1514,8 @@ const InspectionLotObjectPage: React.FC<{
       {/* CHARACTERISTIC QUICK MODAL */}
       {selectedChar && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-[#1B232D] border border-[#344254] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between">
+          <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   Characteristic {selectedChar.itemNo} — {selectedChar.description}
@@ -1581,7 +1581,7 @@ const InspectionLotObjectPage: React.FC<{
                 <div className="text-sm text-[#DCE2E8] mt-0.5">{selectedChar.remark || '—'}</div>
               </div>
             </div>
-            <div className="px-5 py-3.5 border-t border-[#2A3441] flex justify-end gap-2">
+            <div className="px-5 py-3.5 border-t border-[#2e3742] flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -1610,8 +1610,8 @@ const InspectionLotObjectPage: React.FC<{
       {/* PRODUCTION ORDER QUICK VIEW MODAL */}
       {orderModalOpen && lot.orderNumber && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-[#1B232D] border border-[#344254] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between">
+          <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   Production Order {lot.orderNumber} (CO03)
@@ -1657,7 +1657,7 @@ const InspectionLotObjectPage: React.FC<{
                 <div className="font-mono-num text-sm text-[#4DB1FF] mt-0.5">{lot.lotNumber}</div>
               </div>
             </div>
-            <div className="px-5 py-3.5 border-t border-[#2A3441] flex justify-end">
+            <div className="px-5 py-3.5 border-t border-[#2e3742] flex justify-end">
               <button
                 type="button"
                 onClick={() => setOrderModalOpen(false)}
@@ -1814,7 +1814,7 @@ export const InspectionLotsScreen: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="text-xs font-mono-num text-[#8FA3B8]">
-            SAP Fiori App F2343 · #InspectionLot-manage
+            Perfect Business QM App F2343 · #InspectionLot-manage
           </div>
           <h1 className="text-xl font-semibold text-white mt-0.5">
             Manage Inspection Lots & COA (Certificate of Analysis)
@@ -1844,7 +1844,7 @@ export const InspectionLotsScreen: React.FC = () => {
       </div>
 
       {/* SAP Fiori Filter Bar */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-5">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
           <div>
             <label className="block text-xs text-[#98A6B5] mb-1.5">Inspection Lot</label>
@@ -1855,7 +1855,7 @@ export const InspectionLotsScreen: React.FC = () => {
                 value={lotFilter}
                 onChange={(e) => setLotFilter(e.target.value)}
                 placeholder="e.g. 40000009534"
-                className="w-full h-9 pl-8 pr-3 rounded bg-[#12171C] border border-[#324050] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-9 pl-8 pr-3 rounded bg-[#12171c] border border-[#324050] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
               />
             </div>
           </div>
@@ -1865,7 +1865,7 @@ export const InspectionLotsScreen: React.FC = () => {
             <select
               value={originFilter}
               onChange={(e) => setOriginFilter(e.target.value)}
-              className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#324050] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#324050] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
             >
               <option value="ALL">All Origins (01, 04, 05)</option>
               <option value="01">01 — PO Goods Receipt</option>
@@ -1879,7 +1879,7 @@ export const InspectionLotsScreen: React.FC = () => {
             <select
               value={plantFilter}
               onChange={(e) => setPlantFilter(e.target.value)}
-              className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#324050] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#324050] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
             >
               <option value="ALL">All Plants (PP05 / 1150, 1100)</option>
               <option value="PP05">PP05 / 1150 — PET Blowing & Caps</option>
@@ -1895,7 +1895,7 @@ export const InspectionLotsScreen: React.FC = () => {
               value={materialFilter}
               onChange={(e) => setMaterialFilter(e.target.value)}
               placeholder="PET, 90000042, CAN, LDPE..."
-              className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#324050] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#324050] text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
 
@@ -1906,7 +1906,7 @@ export const InspectionLotsScreen: React.FC = () => {
               value={batchFilter}
               onChange={(e) => setBatchFilter(e.target.value)}
               placeholder="e.g. 0000000124"
-              className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#324050] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#324050] font-mono-num text-xs text-white focus:border-[#4DB1FF] focus:outline-none"
             />
           </div>
 
@@ -1929,9 +1929,9 @@ export const InspectionLotsScreen: React.FC = () => {
       </div>
 
       {/* Inspection Lots Table with SAP Fiori Action Toolbar */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
         {/* Table Action Toolbar: Create | Record Results | Make Usage Decision | Print COA */}
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-sm font-semibold text-white">
               Inspection Lots ({filteredLots.length})
@@ -2006,7 +2006,7 @@ export const InspectionLotsScreen: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-[#98A6B5] text-left">
                 <th className="pl-4 pr-2 py-3 w-10"></th>
                 <th className="px-4 py-3 font-medium">Inspection Lot</th>
                 <th className="px-4 py-3 font-medium">Material</th>
@@ -2173,14 +2173,14 @@ export const InspectionLotsScreen: React.FC = () => {
       {/* CREATE INSPECTION LOT MODAL (QA01) */}
       {createModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-[#1B232D] border border-[#344254] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#2A3441] flex items-center justify-between">
+          <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg w-full max-w-lg shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#2e3742] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   Create Inspection Lot (QA01 / F2343)
                 </h3>
                 <p className="text-xs text-[#98A6B5] mt-0.5">
-                  Create a new SAP inspection lot with automatic task list assignment
+                  Create a new inspection lot with automatic task list assignment
                 </p>
               </div>
               <button
@@ -2198,7 +2198,7 @@ export const InspectionLotsScreen: React.FC = () => {
                   type="text"
                   value={newMatCode}
                   onChange={(e) => setNewMatCode(e.target.value)}
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               </div>
               <div>
@@ -2206,7 +2206,7 @@ export const InspectionLotsScreen: React.FC = () => {
                 <select
                   value={newPlant}
                   onChange={(e) => setNewPlant(e.target.value)}
-                  className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
                 >
                   <option value="PP05">PP05 / 1150</option>
                   <option value="1100">1100 — Padukka</option>
@@ -2219,7 +2219,7 @@ export const InspectionLotsScreen: React.FC = () => {
                   type="text"
                   value={newMatDesc}
                   onChange={(e) => setNewMatDesc(e.target.value)}
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               </div>
               <div>
@@ -2227,7 +2227,7 @@ export const InspectionLotsScreen: React.FC = () => {
                 <select
                   value={newOrigin}
                   onChange={(e) => setNewOrigin(e.target.value as '01' | '04' | '05' | '89')}
-                  className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#324050] text-white focus:border-[#4DB1FF] focus:outline-none"
                 >
                   <option value="04">04 — Production GR</option>
                   <option value="01">01 — PO GR</option>
@@ -2241,7 +2241,7 @@ export const InspectionLotsScreen: React.FC = () => {
                   type="text"
                   value={newBatch}
                   onChange={(e) => setNewBatch(e.target.value)}
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               </div>
               <div className="col-span-2">
@@ -2251,11 +2251,11 @@ export const InspectionLotsScreen: React.FC = () => {
                   min={1}
                   value={newQty}
                   onChange={(e) => setNewQty(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#324050] font-mono-num text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               </div>
             </div>
-            <div className="px-5 py-3.5 border-t border-[#2A3441] flex justify-end gap-2">
+            <div className="px-5 py-3.5 border-t border-[#2e3742] flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setCreateModalOpen(false)}

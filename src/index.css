@@ -4,12 +4,12 @@
 @layer base {
   :root {
     --fiori-canvas: #12171c;
-    --fiori-shell: #1a2129;
-    --fiori-surface: #1b232d;
-    --fiori-surface-alt: #151c24;
-    --fiori-surface-hover: #222c38;
-    --fiori-border: #2a3441;
-    --fiori-border-strong: #394759;
+    --fiori-shell: #1c2228;
+    --fiori-surface: #1c2228;
+    --fiori-surface-alt: #161c22;
+    --fiori-surface-hover: #242d37;
+    --fiori-border: #2e3742;
+    --fiori-border-strong: #3c4959;
     --fiori-accent: #4db1ff;
     --fiori-primary: #0070f2;
     --fiori-primary-hover: #1b80f5;
@@ -42,7 +42,7 @@
   }
 }
 
-/* Custom sleek dark scrollbar matching SAP Horizon Dark */
+/* Custom sleek dark scrollbar matching Fiori Quartz Dark */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -53,12 +53,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2f3b49;
+  background: #2e3742;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #435366;
+  background: #425061;
 }
 
 .no-scrollbar::-webkit-scrollbar {

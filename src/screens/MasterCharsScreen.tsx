@@ -172,7 +172,7 @@ const MicObjectPage: React.FC<{
       {/* Sticky Object Header + Anchor Tabs */}
       <div
         ref={stickyHeaderRef}
-        className="sticky -top-6 z-20 -mx-6 px-6 pt-5 pb-0 bg-[#1B232D]/95 backdrop-blur border-b border-[#2A3441] shadow-md"
+        className="sticky -top-6 z-20 -mx-6 px-6 pt-5 pb-0 bg-[#1c2228]/95 backdrop-blur border-b border-[#2e3742] shadow-md"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
@@ -264,7 +264,7 @@ const MicObjectPage: React.FC<{
       {/* SECTION 1: GENERAL */}
       <section
         ref={registerSection('mic-general')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-base font-semibold text-white mb-4">General</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -281,7 +281,7 @@ const MicObjectPage: React.FC<{
                 type="text"
                 value={draft.description}
                 onChange={(e) => setDraft({ ...draft, description: e.target.value })}
-                className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
               />
             ) : (
               <div className="h-9 flex items-center text-sm text-white">{current.description}</div>
@@ -304,7 +304,7 @@ const MicObjectPage: React.FC<{
                     status: e.target.value as MasterInspectionCharacteristic['status'],
                   })
                 }
-                className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
               >
                 <option value="Released">2 — Released</option>
                 <option value="Created">1 — Created</option>
@@ -322,7 +322,7 @@ const MicObjectPage: React.FC<{
               <select
                 value={draft.samplingProcedure}
                 onChange={(e) => setDraft({ ...draft, samplingProcedure: e.target.value })}
-                className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
               >
                 {samplingProcedures.map((sp) => (
                   <option key={sp.id} value={sp.code}>
@@ -350,7 +350,7 @@ const MicObjectPage: React.FC<{
                 type="text"
                 value={draft.searchField}
                 onChange={(e) => setDraft({ ...draft, searchField: e.target.value })}
-                className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
               />
             ) : (
               <div className="h-9 flex items-center text-sm text-[#DCE2E8]">
@@ -364,13 +364,13 @@ const MicObjectPage: React.FC<{
       {/* SECTION 2: CONTROL INDICATORS */}
       <section
         ref={registerSection('mic-indicators')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-base font-semibold text-white">Control Indicators</h2>
             <p className="text-xs text-[#98A6B5] mt-0.5">
-              SAP S/4HANA Characteristic Control Flags governing QE51N / F1685 results recording
+              Perfect Business QM Characteristic Control Flags governing QE51N / F1685 results recording
             </p>
           </div>
         </div>
@@ -383,7 +383,7 @@ const MicObjectPage: React.FC<{
                 className={`p-3.5 rounded-md border flex items-start gap-3 transition-colors ${
                   checked
                     ? 'bg-[#0070F2]/10 border-[#0070F2]/40'
-                    : 'bg-[#151C24] border-[#2A3441]'
+                    : 'bg-[#161c22] border-[#2e3742]'
                 } ${editMode ? 'cursor-pointer hover:border-[#4DB1FF]/60' : 'cursor-default'}`}
               >
                 <input
@@ -391,7 +391,7 @@ const MicObjectPage: React.FC<{
                   checked={checked}
                   disabled={!editMode}
                   onChange={() => toggleIndicator(ind.key)}
-                  className="mt-0.5 w-4 h-4 rounded border-[#46566A] bg-[#12171C] accent-[#0070F2]"
+                  className="mt-0.5 w-4 h-4 rounded border-[#46566A] bg-[#12171c] accent-[#0070F2]"
                 />
                 <div className="min-w-0">
                   <div className="text-sm font-medium text-white flex items-center gap-2">
@@ -409,7 +409,7 @@ const MicObjectPage: React.FC<{
       {/* SECTION 3: QUANTITATIVE DATA OR CATALOGS / SELECTED SET */}
       <section
         ref={registerSection('mic-spec')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h2 className="text-base font-semibold text-white">
@@ -438,7 +438,7 @@ const MicObjectPage: React.FC<{
                   onChange={(e) =>
                     setDraft({ ...draft, lowerLimit: parseFloat(e.target.value) || 0 })
                   }
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="font-mono-num text-base font-semibold text-white">
@@ -456,7 +456,7 @@ const MicObjectPage: React.FC<{
                   onChange={(e) =>
                     setDraft({ ...draft, targetValue: parseFloat(e.target.value) || 0 })
                   }
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="font-mono-num text-base font-semibold text-[#4DB1FF]">
@@ -474,7 +474,7 @@ const MicObjectPage: React.FC<{
                   onChange={(e) =>
                     setDraft({ ...draft, upperLimit: parseFloat(e.target.value) || 0 })
                   }
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="font-mono-num text-base font-semibold text-white">
@@ -496,7 +496,7 @@ const MicObjectPage: React.FC<{
                       decimalPlaces: Math.max(0, Math.min(4, parseInt(e.target.value, 10) || 0)),
                     })
                   }
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="font-mono-num text-sm text-white mt-1">
@@ -511,7 +511,7 @@ const MicObjectPage: React.FC<{
                   type="text"
                   value={draft.uom ?? ''}
                   onChange={(e) => setDraft({ ...draft, uom: e.target.value })}
-                  className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                  className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                 />
               ) : (
                 <div className="font-mono-num text-sm text-white mt-1">{current.uom}</div>
@@ -533,7 +533,7 @@ const MicObjectPage: React.FC<{
                   <select
                     value={draft.selectedSet || 'RM01'}
                     onChange={(e) => setDraft({ ...draft, selectedSet: e.target.value })}
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   >
                     {attrCatalogs.map((c) => (
                       <option key={c.id} value={c.selectedSet}>
@@ -556,14 +556,14 @@ const MicObjectPage: React.FC<{
             </div>
 
             {activeSelectedSet && (
-              <div className="border-t border-[#2A3441] pt-4 overflow-x-auto">
+              <div className="border-t border-[#2e3742] pt-4 overflow-x-auto">
                 <div className="text-xs font-medium text-[#98A6B5] mb-2.5">
                   Assigned Attribute Codes in Selected Set {activeSelectedSet.selectedSet} (Plant{' '}
                   {activeSelectedSet.plant})
                 </div>
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+                    <tr className="border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                       <th className="py-2 pr-4 font-medium">Code</th>
                       <th className="py-2 pr-4 font-medium">Short Text</th>
                       <th className="py-2 font-medium">Code Valuation</th>
@@ -596,7 +596,7 @@ const MicObjectPage: React.FC<{
       {/* SECTION 4: ADMINISTRATIVE DATA */}
       <section
         ref={registerSection('mic-admin')}
-        className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-6"
+        className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-6"
       >
         <h2 className="text-base font-semibold text-white mb-4">Administrative Data</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
@@ -629,7 +629,7 @@ const MicObjectPage: React.FC<{
 
       {/* Sticky Bottom Save / Cancel Footer */}
       {editMode && (
-        <div className="sticky bottom-0 z-30 -mx-6 px-6 py-3 bg-[#151C24]/95 backdrop-blur border-t border-[#324050] shadow-[0_-6px_20px_rgba(0,0,0,0.45)] flex items-center justify-between gap-3">
+        <div className="sticky bottom-0 z-30 -mx-6 px-6 py-3 bg-[#161c22]/95 backdrop-blur border-t border-[#324050] shadow-[0_-6px_20px_rgba(0,0,0,0.45)] flex items-center justify-between gap-3">
           <div className="text-xs text-[#98A6B5]">
             Editing Master Inspection Characteristic{' '}
             <strong className="font-mono-num text-white">{draft.micCode}</strong> (Plant{' '}
@@ -816,7 +816,7 @@ export const MasterCharsScreen: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 text-xs text-[#98A6B5] mb-1">
             <SlidersHorizontal className="w-3.5 h-3.5 text-[#4DB1FF]" />
-            <span>SAP S/4HANA QM Parameter Master Data · QS21 / QS23</span>
+            <span>Perfect Business QM Parameter Master Data · QS21 / QS23</span>
           </div>
           <h1 className="text-xl font-semibold text-white">
             Master Inspection Characteristics (MIC)
@@ -839,7 +839,7 @@ export const MasterCharsScreen: React.FC = () => {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg p-4">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg p-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div>
             <label className="block text-xs text-[#98A6B5] mb-1">Search MIC</label>
@@ -850,7 +850,7 @@ export const MasterCharsScreen: React.FC = () => {
                 value={filterSearch}
                 onChange={(e) => setFilterSearch(e.target.value)}
                 placeholder="PH_VALUE, COLOUR, VOLUME..."
-                className="w-full h-9 pl-8 pr-2.5 rounded bg-[#12171C] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                className="w-full h-9 pl-8 pr-2.5 rounded bg-[#12171c] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
               />
             </div>
           </div>
@@ -860,7 +860,7 @@ export const MasterCharsScreen: React.FC = () => {
             <select
               value={filterPlant}
               onChange={(e) => setFilterPlant(e.target.value)}
-              className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#324050] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
             >
               <option value="">All Plants</option>
               {PLANTS.map((pl) => (
@@ -878,7 +878,7 @@ export const MasterCharsScreen: React.FC = () => {
               onChange={(e) =>
                 setFilterType(e.target.value as 'ALL' | 'Quantitative' | 'Qualitative')
               }
-              className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
             >
               <option value="ALL">All Types</option>
               <option value="Quantitative">Quantitative</option>
@@ -893,7 +893,7 @@ export const MasterCharsScreen: React.FC = () => {
               onChange={(e) =>
                 setFilterStatus(e.target.value as 'ALL' | 'Released' | 'Created')
               }
-              className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+              className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#324050] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
             >
               <option value="ALL">All Statuses</option>
               <option value="Released">Released</option>
@@ -904,8 +904,8 @@ export const MasterCharsScreen: React.FC = () => {
       </div>
 
       {/* Scrollable MIC List Table */}
-      <div className="bg-[#1B232D] border border-[#2A3441] rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#2A3441] flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-[#1c2228] border border-[#2e3742] rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#2e3742] flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold text-white">
             Master Inspection Characteristics ({filteredMics.length})
           </h2>
@@ -917,7 +917,7 @@ export const MasterCharsScreen: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#151C24] border-b border-[#2A3441] text-xs text-[#98A6B5] text-left">
+              <tr className="bg-[#161c22] border-b border-[#2e3742] text-xs text-[#98A6B5] text-left">
                 <th className="px-5 py-3 font-medium">MIC Code</th>
                 <th className="px-4 py-3 font-medium">Short Text</th>
                 <th className="px-4 py-3 font-medium">Plant</th>
@@ -997,9 +997,9 @@ export const MasterCharsScreen: React.FC = () => {
           <form
             onSubmit={handleCreateSubmit}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-[#1B232D] border border-[#324050] rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            className="w-full max-w-2xl bg-[#1c2228] border border-[#324050] rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
           >
-            <div className="px-5 py-3.5 bg-[#151C24] border-b border-[#2A3441] flex items-center justify-between shrink-0">
+            <div className="px-5 py-3.5 bg-[#161c22] border-b border-[#2e3742] flex items-center justify-between shrink-0">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   Create Master Inspection Characteristic (QS21)
@@ -1030,7 +1030,7 @@ export const MasterCharsScreen: React.FC = () => {
                     value={newCode}
                     onChange={(e) => setNewCode(e.target.value)}
                     placeholder="e.g. VISCOSITY"
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white uppercase focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white uppercase focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1038,7 +1038,7 @@ export const MasterCharsScreen: React.FC = () => {
                   <select
                     value={newPlant}
                     onChange={(e) => setNewPlant(e.target.value)}
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   >
                     {PLANTS.map((pl) => (
                       <option key={pl.code} value={pl.code}>
@@ -1054,7 +1054,7 @@ export const MasterCharsScreen: React.FC = () => {
                     onChange={(e) =>
                       setNewType(e.target.value as 'Quantitative' | 'Qualitative')
                     }
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   >
                     <option value="Quantitative">Quantitative</option>
                     <option value="Qualitative">Qualitative</option>
@@ -1073,7 +1073,7 @@ export const MasterCharsScreen: React.FC = () => {
                     value={newDesc}
                     onChange={(e) => setNewDesc(e.target.value)}
                     placeholder="e.g. Dynamic Viscosity (25°C)"
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1081,7 +1081,7 @@ export const MasterCharsScreen: React.FC = () => {
                   <select
                     value={newSampling}
                     onChange={(e) => setNewSampling(e.target.value)}
-                    className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
+                    className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   >
                     {samplingProcedures.map((sp) => (
                       <option key={sp.id} value={sp.code}>
@@ -1093,7 +1093,7 @@ export const MasterCharsScreen: React.FC = () => {
               </div>
 
               {newType === 'Quantitative' ? (
-                <div className="p-4 rounded-md bg-[#151C24] border border-[#2A3441] space-y-3">
+                <div className="p-4 rounded-md bg-[#161c22] border border-[#2e3742] space-y-3">
                   <div className="text-xs font-semibold text-[#C8D1DB]">Quantitative Limits</div>
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                     <div>
@@ -1103,7 +1103,7 @@ export const MasterCharsScreen: React.FC = () => {
                         step="0.01"
                         value={newLower}
                         onChange={(e) => setNewLower(e.target.value)}
-                        className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                        className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                       />
                     </div>
                     <div>
@@ -1113,7 +1113,7 @@ export const MasterCharsScreen: React.FC = () => {
                         step="0.01"
                         value={newTarget}
                         onChange={(e) => setNewTarget(e.target.value)}
-                        className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                        className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                       />
                     </div>
                     <div>
@@ -1123,7 +1123,7 @@ export const MasterCharsScreen: React.FC = () => {
                         step="0.01"
                         value={newUpper}
                         onChange={(e) => setNewUpper(e.target.value)}
-                        className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                        className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                       />
                     </div>
                     <div>
@@ -1133,7 +1133,7 @@ export const MasterCharsScreen: React.FC = () => {
                         value={newUom}
                         onChange={(e) => setNewUom(e.target.value)}
                         placeholder="g / ml / %"
-                        className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                        className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                       />
                     </div>
                     <div>
@@ -1144,13 +1144,13 @@ export const MasterCharsScreen: React.FC = () => {
                         max={4}
                         value={newDecimals}
                         onChange={(e) => setNewDecimals(e.target.value)}
-                        className="w-full h-9 px-2.5 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                        className="w-full h-9 px-2.5 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                       />
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="p-4 rounded-md bg-[#151C24] border border-[#2A3441] space-y-3">
+                <div className="p-4 rounded-md bg-[#161c22] border border-[#2e3742] space-y-3">
                   <div className="text-xs font-semibold text-[#C8D1DB]">
                     Qualitative Catalog Assignment (Catalog Type 1)
                   </div>
@@ -1159,7 +1159,7 @@ export const MasterCharsScreen: React.FC = () => {
                     <select
                       value={newSelectedSet}
                       onChange={(e) => setNewSelectedSet(e.target.value)}
-                      className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] font-mono-num text-sm text-white"
+                      className="w-full h-9 px-3 rounded bg-[#12171c] border border-[#394759] font-mono-num text-sm text-white"
                     >
                       {attrCatalogs.map((c) => (
                         <option key={c.id} value={c.selectedSet}>
@@ -1193,7 +1193,7 @@ export const MasterCharsScreen: React.FC = () => {
               </div>
             </div>
 
-            <div className="px-5 py-3.5 bg-[#151C24] border-t border-[#2A3441] flex justify-end gap-2 shrink-0">
+            <div className="px-5 py-3.5 bg-[#161c22] border-t border-[#2e3742] flex justify-end gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setCreateOpen(false)}
