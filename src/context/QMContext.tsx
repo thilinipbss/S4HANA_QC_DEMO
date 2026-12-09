@@ -1,22 +1,29 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
+  INITIAL_CATALOG_SETS,
   INITIAL_INSPECTION_LOTS,
   INITIAL_INSPECTION_PLANS,
+  INITIAL_MASTER_CHARS,
   INITIAL_MATERIAL_DOCUMENTS,
   INITIAL_MATERIAL_QM,
+  INITIAL_SAMPLING_PROCEDURES,
   UD_QUICK_CODES,
 } from '../data/initialData';
 import {
   AppRouteId,
   BatchSplitLine,
   BreadcrumbItem,
+  CatalogCodeItem,
+  CatalogSelectedSet,
   InspectionLot,
   InspectionPlan,
   LotDefectRecord,
+  MasterInspectionCharacteristic,
   MaterialDocument,
   MaterialDocItem,
   MaterialQMData,
   RecordedCharacteristic,
+  SamplingProcedure,
   StockPostings,
   ToastMessage,
   UDCode,
@@ -30,6 +37,7 @@ interface NavigationTarget {
   selectedPlanId?: string;
   selectedLotId?: string;
   selectedDocId?: string;
+  selectedMicId?: string;
   filterPreset?: string;
 }
 
@@ -50,11 +58,20 @@ interface QMContextValue {
   setSelectedLotId: (id: string | null) => void;
   selectedDocId: string | null;
   setSelectedDocId: (id: string | null) => void;
+  selectedMicId: string | null;
+  setSelectedMicId: (id: string | null) => void;
   recordFilterPreset: string;
   setRecordFilterPreset: (preset: string) => void;
   navigateTo: (target: NavigationTarget) => void;
 
   // Domain Data
+  masterChars: MasterInspectionCharacteristic[];
+  addMasterChar: (mic: MasterInspectionCharacteristic) => void;
+  updateMasterChar: (updated: MasterInspectionCharacteristic) => void;
+  catalogSets: CatalogSelectedSet[];
+  addCatalogCode: (setId: string, code: CatalogCodeItem) => void;
+  samplingProcedures: SamplingProcedure[];
+  addSamplingProcedure: (proc: SamplingProcedure) => void;
   plans: InspectionPlan[];
   updatePlan: (updated: InspectionPlan) => void;
   materialQM: MaterialQMData;
@@ -160,8 +177,18 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
   const [selectedLotId, setSelectedLotId] = useState<string | null>(null);
   const [selectedDocId, setSelectedDocId] = useState<string | null>('4900001404');
+  const [selectedMicId, setSelectedMicId] = useState<string | null>(null);
   const [recordFilterPreset, setRecordFilterPreset] = useState<string>('ALL');
 
+  const [masterChars, setMasterChars] = useState<MasterInspectionCharacteristic[]>(
+    persisted?.masterChars ?? INITIAL_MASTER_CHARS
+  );
+  const [catalogSets, setCatalogSets] = useState<CatalogSelectedSet[]>(
+    persisted?.catalogSets ?? INITIAL_CATALOG_SETS
+  );
+  const [samplingProcedures, setSamplingProcedures] = useState<SamplingProcedure[]>(
+    persisted?.samplingProcedures ?? INITIAL_SAMPLING_PROCEDURES
+  );
   const [plans, setPlans] = useState<InspectionPlan[]>(
     persisted?.plans ?? INITIAL_INSPECTION_PLANS
   );
@@ -184,12 +211,20 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ plans, materialQM, lots, materialDocs })
+        JSON.stringify({
+          masterChars,
+          catalogSets,
+          samplingProcedures,
+          plans,
+          materialQM,
+          lots,
+          materialDocs,
+        })
       );
     } catch {
       // ignore storage quota errors
     }
-  }, [plans, materialQM, lots, materialDocs]);
+  }, [masterChars, catalogSets, samplingProcedures, plans, materialQM, lots, materialDocs]);
 
   const pushToast = (toast: Omit<ToastMessage, 'id'>) => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -211,6 +246,12 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       setSelectedPlanId(null);
     }
 
+    if (target.selectedMicId !== undefined) {
+      setSelectedMicId(target.selectedMicId || null);
+    } else if (target.route !== 'master-chars') {
+      setSelectedMicId(null);
+    }
+
     if (target.selectedLotId !== undefined) {
       setSelectedLotId(target.selectedLotId || null);
     } else if (
@@ -228,6 +269,46 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     if (target.filterPreset !== undefined) {
       setRecordFilterPreset(target.filterPreset);
     }
+  };
+
+  const addMasterChar = (mic: MasterInspectionCharacteristic) => {
+    setMasterChars((prev) => [mic, ...prev]);
+    pushToast({
+      type: 'success',
+      title: `MIC ${mic.micCode} (${mic.description}) created`,
+      detail: `Plant ${mic.plant} · Version ${mic.version} · Available now in Inspection Plans & Record Results.`,
+    });
+  };
+
+  const updateMasterChar = (updated: MasterInspectionCharacteristic) => {
+    setMasterChars((prev) => prev.map((m) => (m.id === updated.id ? updated : m)));
+    pushToast({
+      type: 'success',
+      title: `MIC ${updated.micCode} saved`,
+      detail: `Master Inspection Characteristic updated for Plant ${updated.plant}.`,
+    });
+  };
+
+  const addCatalogCode = (setId: string, code: CatalogCodeItem) => {
+    setCatalogSets((prev) =>
+      prev.map((set) =>
+        set.id === setId ? { ...set, codes: [...set.codes, code] } : set
+      )
+    );
+    pushToast({
+      type: 'success',
+      title: `Catalog code ${code.code} added`,
+      detail: `${code.shortText} (${code.valuationText}) saved to Selected Set.`,
+    });
+  };
+
+  const addSamplingProcedure = (proc: SamplingProcedure) => {
+    setSamplingProcedures((prev) => [proc, ...prev]);
+    pushToast({
+      type: 'success',
+      title: `Sampling Procedure ${proc.code} created`,
+      detail: `${proc.description} · ${proc.samplingType} (${proc.sampleSize} ${proc.uom}).`,
+    });
   };
 
   const updatePlan = (updated: InspectionPlan) => {
@@ -1032,6 +1113,9 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
 
   const resetDemoData = () => {
     localStorage.removeItem(STORAGE_KEY);
+    setMasterChars(INITIAL_MASTER_CHARS);
+    setCatalogSets(INITIAL_CATALOG_SETS);
+    setSamplingProcedures(INITIAL_SAMPLING_PROCEDURES);
     setPlans(INITIAL_INSPECTION_PLANS);
     setMaterialQM(INITIAL_MATERIAL_QM);
     setLots(INITIAL_INSPECTION_LOTS);
@@ -1040,6 +1124,7 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     setPlant('1100');
     setSelectedPlanId(null);
     setSelectedLotId(null);
+    setSelectedMicId(null);
     setSelectedDocId('4900001404');
     pushToast({
       type: 'info',
@@ -1064,9 +1149,18 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         setSelectedLotId,
         selectedDocId,
         setSelectedDocId,
+        selectedMicId,
+        setSelectedMicId,
         recordFilterPreset,
         setRecordFilterPreset,
         navigateTo,
+        masterChars,
+        addMasterChar,
+        updateMasterChar,
+        catalogSets,
+        addCatalogCode,
+        samplingProcedures,
+        addSamplingProcedure,
         plans,
         updatePlan,
         materialQM,

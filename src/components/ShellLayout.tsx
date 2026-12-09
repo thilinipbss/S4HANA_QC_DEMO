@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   BarChart3,
+  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
@@ -16,102 +17,138 @@ import {
   RotateCcw,
   Search,
   ShieldCheck,
+  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import { useQM } from '../context/QMContext';
 import { PLANTS } from '../data/initialData';
 import { AppRouteId, UserRole } from '../types/qm';
 
+export type NavGroupId =
+  | '1. QM Parameter & Master Data'
+  | '2. Goods Receipt Trigger'
+  | '3. Parameter Entering App (Quality Technician)'
+  | '4. Approving App (Quality Engineer) & Outputs';
+
 export interface NavAppItem {
   id: AppRouteId;
   stepNo: string;
   label: string;
   shortLabel: string;
+  subtitle?: string;
+  highlightSubtitle?: boolean;
   tcode: string;
-  group: 'Master Data' | 'Goods Movement' | 'Technician Queue' | 'Engineering & Audit';
+  group: NavGroupId;
   icon: React.ComponentType<{ className?: string }>;
 }
 
 export const NAV_APPS: NavAppItem[] = [
   {
-    id: 'inspection-plans',
+    id: 'master-chars',
     stepNo: '01',
+    label: 'Master Inspection Characteristics (MIC)',
+    shortLabel: 'Master Inspection Chars (MIC)',
+    subtitle: 'QS21 / QS23',
+    tcode: 'QS21 / QS23',
+    group: '1. QM Parameter & Master Data',
+    icon: SlidersHorizontal,
+  },
+  {
+    id: 'catalogs-sampling',
+    stepNo: '02',
+    label: 'Catalogs & Sampling Procedures',
+    shortLabel: 'Catalogs & Sampling Procedures',
+    subtitle: 'QS41 / QS51 / QDV1',
+    tcode: 'QS41 / QS51 / QDV1',
+    group: '1. QM Parameter & Master Data',
+    icon: BookOpen,
+  },
+  {
+    id: 'inspection-plans',
+    stepNo: '03',
     label: 'Manage Inspection Plans',
-    shortLabel: 'Inspection Plans',
+    shortLabel: 'Manage Inspection Plans',
+    subtitle: '4/1 LDPE Inspection Plan',
     tcode: 'QP03 / F3788',
-    group: 'Master Data',
+    group: '1. QM Parameter & Master Data',
     icon: ClipboardList,
   },
   {
     id: 'material-master',
-    stepNo: '02',
-    label: 'Change Material (MM02) — QM View',
-    shortLabel: 'Material Master (MM02)',
+    stepNo: '04',
+    label: 'Material Master — QM View (MM02)',
+    shortLabel: 'Material Master — QM View',
+    subtitle: 'MM02 · RM000021',
     tcode: 'MM02 / MM03',
-    group: 'Master Data',
+    group: '1. QM Parameter & Master Data',
     icon: Database,
   },
   {
     id: 'migo',
-    stepNo: '03',
-    label: 'Goods Receipt & Batch Split',
-    shortLabel: 'Goods Receipt (MIGO)',
+    stepNo: '05',
+    label: 'Post Goods Movement (MIGO)',
+    shortLabel: 'Post Goods Movement (MIGO)',
+    subtitle: '501 / 101',
     tcode: 'MIGO 501/101',
-    group: 'Goods Movement',
+    group: '2. Goods Receipt Trigger',
     icon: PackagePlus,
   },
   {
     id: 'tech-overview',
-    stepNo: '04',
+    stepNo: '06',
     label: 'Quality Technician Overview',
-    shortLabel: 'Technician Overview',
+    shortLabel: 'Quality Technician Overview',
     tcode: 'F2360',
-    group: 'Technician Queue',
+    group: '3. Parameter Entering App (Quality Technician)',
     icon: Activity,
   },
   {
     id: 'record-results',
-    stepNo: '05',
+    stepNo: '07',
     label: 'Record Inspection Results',
-    shortLabel: 'Record Results',
+    shortLabel: 'Record Inspection Results',
+    subtitle: 'Parameter Entering App · F1685',
+    highlightSubtitle: true,
     tcode: 'QE51N / F1685',
-    group: 'Technician Queue',
+    group: '3. Parameter Entering App (Quality Technician)',
     icon: ClipboardCheck,
   },
   {
     id: 'engineer-overview',
-    stepNo: '06',
+    stepNo: '08',
     label: 'Quality Engineer Overview',
-    shortLabel: 'Engineer Overview',
+    shortLabel: 'Quality Engineer Overview',
     tcode: 'F2361',
-    group: 'Engineering & Audit',
+    group: '4. Approving App (Quality Engineer) & Outputs',
     icon: BarChart3,
   },
   {
     id: 'usage-decisions',
-    stepNo: '07',
+    stepNo: '09',
     label: 'Manage Usage Decisions',
-    shortLabel: 'Usage Decisions',
-    tcode: 'QA11 / F2345',
-    group: 'Engineering & Audit',
+    shortLabel: 'Manage Usage Decisions',
+    subtitle: 'Approving App · QA11/QA32',
+    highlightSubtitle: true,
+    tcode: 'QA11 / QA32',
+    group: '4. Approving App (Quality Engineer) & Outputs',
     icon: FileSpreadsheet,
   },
   {
     id: 'material-documents',
-    stepNo: '08',
+    stepNo: '10',
     label: 'Material Documents & Process Flow',
-    shortLabel: 'Material Documents',
+    shortLabel: 'Material Documents & Flow',
     tcode: 'MIGO / F1077',
-    group: 'Engineering & Audit',
+    group: '4. Approving App (Quality Engineer) & Outputs',
     icon: GitBranch,
   },
   {
     id: 'inspection-lots',
-    stepNo: '09',
+    stepNo: '11',
     label: 'Manage Inspection Lots & COA',
-    shortLabel: 'Inspection Lots & COA',
+    shortLabel: 'Manage Inspection Lots & COA',
     tcode: 'QA32 / F2343',
-    group: 'Engineering & Audit',
+    group: '4. Approving App (Quality Engineer) & Outputs',
     icon: FileCheck2,
   },
 ];
@@ -131,6 +168,7 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
     role,
     setRole,
     breadcrumbs,
+    masterChars,
     plans,
     lots,
     materialDocs,
@@ -239,23 +277,49 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     });
 
-    if ('rm000021'.includes(q) || 'ldpe'.includes(q) || 'mm03'.includes(q)) {
+    masterChars.forEach((m) => {
+      if (
+        m.micCode.toLowerCase().includes(q) ||
+        m.description.toLowerCase().includes(q) ||
+        'mic'.includes(q) ||
+        'qs21'.includes(q) ||
+        'qs23'.includes(q)
+      ) {
+        matches.push({
+          category: 'Master Insp. Characteristic (QS23)',
+          title: `${m.micCode} — ${m.description}`,
+          subtitle: `Plant ${m.plant} · ${m.type} · Sampling ${m.samplingProcedure}`,
+          onSelect: () => navigateTo({ route: 'master-chars', selectedMicId: m.id }),
+        });
+      }
+    });
+
+    if ('rm000021'.includes(q) || 'ldpe'.includes(q) || 'mm03'.includes(q) || 'mm02'.includes(q)) {
       matches.push({
         category: 'Material Master',
-        title: 'RM000021 — LDPE (MM03 QM View)',
+        title: 'RM000021 — LDPE (MM02 / MM03 QM View)',
         subtitle: 'Plant 1100 · Insp. Types 01 & 05 Active',
         onSelect: () => navigateTo({ route: 'material-master' }),
       });
     }
 
-    return matches.slice(0, 8);
-  }, [searchQuery, plans, lots, materialDocs, navigateTo]);
+    if ('qs41'.includes(q) || 'qs51'.includes(q) || 'qdv1'.includes(q) || 'rm01'.includes(q) || 'ud05'.includes(q) || 'z_test_1'.includes(q)) {
+      matches.push({
+        category: 'Catalogs & Sampling Procedures',
+        title: 'Catalogs (RM01 / UD05) & Sampling (Z_TEST_1)',
+        subtitle: 'QS41 / QS51 / QDV1 · Plant 1100',
+        onSelect: () => navigateTo({ route: 'catalogs-sampling' }),
+      });
+    }
 
-  const groups: NavAppItem['group'][] = [
-    'Master Data',
-    'Goods Movement',
-    'Technician Queue',
-    'Engineering & Audit',
+    return matches.slice(0, 8);
+  }, [searchQuery, masterChars, plans, lots, materialDocs, navigateTo]);
+
+  const groups: NavGroupId[] = [
+    '1. QM Parameter & Master Data',
+    '2. Goods Receipt Trigger',
+    '3. Parameter Entering App (Quality Technician)',
+    '4. Approving App (Quality Engineer) & Outputs',
   ];
 
   return (
@@ -478,11 +542,11 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
       <div className="flex-1 flex min-h-0 overflow-hidden">
         {/* Left Navigation Rail */}
         {railOpen && (
-          <aside className="w-64 bg-[#161D25] border-r border-[#2A3441] flex flex-col justify-between shrink-0 min-h-0 no-print">
-            <nav className="flex-1 p-3 space-y-5 overflow-y-auto">
+          <aside className="w-72 bg-[#161D25] border-r border-[#2A3441] flex flex-col justify-between shrink-0 min-h-0 no-print">
+            <nav className="flex-1 p-3 space-y-4 overflow-y-auto">
               {groups.map((group) => (
                 <div key={group}>
-                  <div className="px-2.5 mb-1.5 text-[11px] font-medium text-[#7F91A4]">
+                  <div className="px-2.5 mb-1.5 text-[11px] font-semibold tracking-wide text-[#8CA0B5]">
                     {group}
                   </div>
                   <div className="space-y-0.5">
@@ -501,22 +565,39 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
                           key={app.id}
                           type="button"
                           onClick={() => navigateTo({ route: app.id })}
-                          className={`w-full px-2.5 py-2 rounded-md flex items-center justify-between gap-2 text-left transition-colors ${
+                          className={`w-full px-2.5 py-2 rounded-md flex items-start justify-between gap-2 text-left transition-colors ${
                             active
                               ? 'bg-[#0070F2]/18 text-[#4DB1FF] font-medium'
                               : 'text-[#C8D1DB] hover:bg-[#1F2935] hover:text-white'
                           }`}
                         >
-                          <span className="flex items-center gap-2.5 min-w-0">
+                          <span className="flex items-start gap-2.5 min-w-0">
                             <Icon
-                              className={`w-4 h-4 shrink-0 ${
+                              className={`w-4 h-4 shrink-0 mt-0.5 ${
                                 active ? 'text-[#4DB1FF]' : 'text-[#8798AA]'
                               }`}
                             />
-                            <span className="text-[13px] truncate">{app.shortLabel}</span>
+                            <span className="min-w-0 flex flex-col">
+                              <span className="text-[13px] leading-snug truncate">
+                                {app.shortLabel}
+                              </span>
+                              {app.subtitle && (
+                                <span
+                                  className={`text-[10.5px] leading-tight mt-0.5 truncate ${
+                                    app.highlightSubtitle
+                                      ? active
+                                        ? 'text-[#7CC4FF] font-medium'
+                                        : 'text-[#4DB1FF]/90 font-medium'
+                                      : 'text-[#7F91A4]'
+                                  }`}
+                                >
+                                  {app.subtitle}
+                                </span>
+                              )}
+                            </span>
                           </span>
                           {countHint !== null && countHint > 0 && (
-                            <span className="font-mono-num text-[11px] text-[#98A6B5] shrink-0">
+                            <span className="font-mono-num text-[11px] text-[#98A6B5] shrink-0 mt-0.5">
                               {countHint}
                             </span>
                           )}

@@ -9,9 +9,11 @@ import { GRNModal } from './components/modals/GRNModal';
 import { SampleDrawingModal } from './components/modals/SampleDrawingModal';
 import { ShellLayout } from './components/ShellLayout';
 import { QMProvider, useQM } from './context/QMContext';
+import { CatalogsSamplingScreen } from './screens/CatalogsSamplingScreen';
 import { EngineerOverviewScreen } from './screens/EngineerOverviewScreen';
 import { InspectionLotsScreen } from './screens/InspectionLotsScreen';
 import { InspectionPlansScreen } from './screens/InspectionPlansScreen';
+import { MasterCharsScreen } from './screens/MasterCharsScreen';
 import { MaterialDocumentsScreen } from './screens/MaterialDocumentsScreen';
 import { MaterialMasterScreen } from './screens/MaterialMasterScreen';
 import { MigoScreen } from './screens/MigoScreen';
@@ -23,6 +25,10 @@ const WorkspaceRouter: React.FC = () => {
   const { activeRoute } = useQM();
 
   switch (activeRoute) {
+    case 'master-chars':
+      return <MasterCharsScreen />;
+    case 'catalogs-sampling':
+      return <CatalogsSamplingScreen />;
     case 'inspection-plans':
       return <InspectionPlansScreen />;
     case 'material-master':

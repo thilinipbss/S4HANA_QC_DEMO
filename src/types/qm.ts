@@ -1,6 +1,8 @@
 export type UserRole = 'ALL' | 'TECHNICIAN' | 'ENGINEER';
 
 export type AppRouteId =
+  | 'master-chars'
+  | 'catalogs-sampling'
   | 'inspection-plans'
   | 'material-master'
   | 'migo'
@@ -50,15 +52,21 @@ export interface PlanCharacteristic {
   };
   createdBy: string;
   createdOn: string;
+  version?: string;
+  plant?: string;
+  referenceUnlocked?: boolean;
 }
 
 export interface PlanOperation {
   operationNo: string; // '0010'
   controlKey: string; // 'QM01'
   description: string; // 'Quality Inspection'
+  plant?: string; // '1100'
   workCenter: string;
   baseQty: number;
   uom: string;
+  headerRatio?: number;
+  opRatio?: number;
   headerToOpRatio: string; // 'Header 1 : Operation 1'
   characteristics: PlanCharacteristic[];
 }
@@ -317,3 +325,79 @@ export interface MaterialDocument {
   items: MaterialDocItem[];
   attachments: { name: string; type: string; size: string; date: string }[];
 }
+
+// 9. Master Inspection Characteristics (QS21 / QS23)
+export interface MasterInspectionCharacteristic {
+  id: string;
+  micCode: string;
+  description: string;
+  plant: string;
+  version: string;
+  type: 'Quantitative' | 'Qualitative';
+  status: 'Released' | 'Created' | 'Locked';
+  validFrom: string;
+  searchField: string;
+  samplingProcedure: string;
+  lowerLimit?: number;
+  upperLimit?: number;
+  targetValue?: number;
+  uom?: string;
+  decimalPlaces?: number;
+  catalogType?: string;
+  selectedSet?: string;
+  selectedSetPlant?: string;
+  controlIndicators: {
+    quantitative: boolean;
+    lowerSpecLimit: boolean;
+    upperSpecLimit: boolean;
+    samplingProcedure: boolean;
+    requiredChar: boolean;
+    summarizedRecording: boolean;
+    singleResults: boolean;
+    docuRequired: boolean;
+  };
+  createdBy: string;
+  createdOn: string;
+  changedBy: string;
+  changedOn: string;
+}
+
+// 10. Catalogs, Selected Sets & Sampling Procedures (QS41 / QS51 / QDV1)
+export interface CatalogCodeItem {
+  id: string;
+  code: string;
+  shortText: string;
+  valuationCode: 'A' | 'R';
+  valuationText: 'Accepted' | 'Rejected';
+  qualityScore?: number;
+  defectClass?: string;
+  stockPostingProposal?: string;
+}
+
+export interface CatalogSelectedSet {
+  id: string;
+  catalogType: '1' | '3';
+  catalogTitle: string;
+  selectedSet: string;
+  plant: string;
+  description: string;
+  status: 'Released' | 'Created';
+  codes: CatalogCodeItem[];
+}
+
+export interface SamplingProcedure {
+  id: string;
+  code: string;
+  description: string;
+  samplingType: string;
+  valuationMode: string;
+  sampleSize: number;
+  uom: string;
+  acceptanceNumber: number;
+  rejectionNumber: number;
+  inspectionPoints: string;
+  status: 'Released' | 'Created';
+  createdBy: string;
+  createdOn: string;
+}
+

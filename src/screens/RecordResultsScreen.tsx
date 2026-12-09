@@ -16,10 +16,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useQM } from '../context/QMContext';
-import {
-  COLOUR_CATALOG_CODES,
-  MASTER_INSPECTION_CHARS_CATALOG,
-} from '../data/initialData';
+import { COLOUR_CATALOG_CODES } from '../data/initialData';
 import { InspectionLot, RecordedCharacteristic } from '../types/qm';
 
 type ResultsViewTab = 'lots' | 'operations' | 'mics';
@@ -94,6 +91,7 @@ const CharProgressMiniBar: React.FC<{ lot: InspectionLot }> = ({ lot }) => {
 export const RecordResultsScreen: React.FC = () => {
   const {
     lots,
+    masterChars,
     plant: globalPlant,
     role,
     setRole,
@@ -145,10 +143,10 @@ export const RecordResultsScreen: React.FC = () => {
   const [drilldownCharId, setDrilldownCharId] = useState<string | null>(null);
   const [codeModalCharId, setCodeModalCharId] = useState<string | null>(null);
   const [addCharModalOpen, setAddCharModalOpen] = useState(false);
-  const [newMicCode, setNewMicCode] = useState(MASTER_INSPECTION_CHARS_CATALOG[0].micCode);
+  const [newMicCode, setNewMicCode] = useState(masterChars[0]?.micCode ?? 'PH_VALUE');
   const [newCharOp, setNewCharOp] = useState('0010');
   const [newCharPlant, setNewCharPlant] = useState('1100');
-  const [newCharVersion, setNewCharVersion] = useState('000001');
+  const [newCharVersion, setNewCharVersion] = useState('1');
 
   const defectMenuRef = useRef<HTMLDivElement>(null);
 
@@ -408,10 +406,10 @@ export const RecordResultsScreen: React.FC = () => {
   };
 
   const handleConfirmAddCharacteristic = () => {
-    if (!selectedLot) return;
+    if (!selectedLot || masterChars.length === 0) return;
     const template =
-      MASTER_INSPECTION_CHARS_CATALOG.find((m) => m.micCode === newMicCode) ??
-      MASTER_INSPECTION_CHARS_CATALOG[0];
+      masterChars.find((m) => m.micCode === newMicCode) ??
+      masterChars[0];
 
     const newCharPayload: Omit<RecordedCharacteristic, 'id' | 'itemNo'> = {
       operationNo: newCharOp,
@@ -1358,8 +1356,8 @@ export const RecordResultsScreen: React.FC = () => {
                     onChange={(e) => setNewMicCode(e.target.value)}
                     className="w-full h-9 px-3 rounded bg-[#12171C] border border-[#394759] text-sm text-white focus:border-[#4DB1FF] focus:outline-none"
                   >
-                    {MASTER_INSPECTION_CHARS_CATALOG.map((m) => (
-                      <option key={m.micCode} value={m.micCode}>
+                    {masterChars.map((m) => (
+                      <option key={m.id} value={m.micCode}>
                         {m.micCode} — {m.description} ({m.type})
                       </option>
                     ))}
