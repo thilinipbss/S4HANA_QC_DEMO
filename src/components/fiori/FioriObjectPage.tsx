@@ -138,18 +138,22 @@ interface AnchorTabBarProps {
   sections: AnchorSectionDef[];
   activeSectionId: string;
   onSelectSection: (id: string) => void;
+  hideTopBorder?: boolean;
 }
 
 export const FioriAnchorTabBar: React.FC<AnchorTabBarProps> = ({
   sections,
   activeSectionId,
   onSelectSection,
+  hideTopBorder = false,
 }) => {
   return (
     <div
       role="tablist"
       aria-label="Object Page Sections"
-      className="flex items-center gap-5 border-t border-[#2e3742] mt-4 pt-2.5 overflow-x-auto no-scrollbar"
+      className={`flex items-center gap-5 overflow-x-auto no-scrollbar ${
+        hideTopBorder ? 'pt-3' : 'border-t border-[#2e3742] mt-4 pt-2.5'
+      }`}
     >
       {sections.map((sec) => {
         const isActive = activeSectionId === sec.id;

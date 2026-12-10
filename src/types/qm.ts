@@ -92,9 +92,12 @@ export interface InspectionPlan {
   status: string; // '4 (Released (General))'
   validFrom: string;
   lotSizeFrom: number;
+  lotSizeFromUom?: string;
   lotSizeTo: number;
+  lotSizeToUom?: string;
   uom: string;
   inspPoints: string;
+  dynModCriteria?: string;
   dynModLevel: string;
   dynModRule: string;
   materialCode: string;

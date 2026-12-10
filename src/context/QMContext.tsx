@@ -30,7 +30,7 @@ import {
   UserRole,
 } from '../types/qm';
 
-const STORAGE_KEY = 'pbss_qm_wireframe_v7';
+const STORAGE_KEY = 'pbss_qm_wireframe_v8';
 
 interface NavigationTarget {
   route: AppRouteId;
@@ -78,7 +78,9 @@ interface QMContextValue {
   addSamplingProcedure: (proc: SamplingProcedure) => void;
   updateSamplingProcedure: (updated: SamplingProcedure) => void;
   plans: InspectionPlan[];
+  addPlan: (plan: InspectionPlan) => void;
   updatePlan: (updated: InspectionPlan) => void;
+  deletePlan: (planId: string) => void;
   materialQM: MaterialQMData;
   updateMaterialQM: (updated: MaterialQMData) => void;
   lots: InspectionLot[];
@@ -356,6 +358,18 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     });
   };
 
+  const addPlan = useCallback(
+    (plan: InspectionPlan) => {
+      setPlans((prev) => [plan, ...prev]);
+      pushToast({
+        type: 'success',
+        title: `Inspection Plan ${plan.id} created`,
+        detail: `${plan.description} · Plant ${plan.plant} · ${plan.usage}`,
+      });
+    },
+    [pushToast]
+  );
+
   const updatePlan = (updated: InspectionPlan) => {
     setPlans((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
     pushToast({
@@ -364,6 +378,18 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       detail: 'Master plan changes updated across active QM queues.',
     });
   };
+
+  const deletePlan = useCallback(
+    (planId: string) => {
+      setPlans((prev) => prev.filter((p) => p.id !== planId));
+      pushToast({
+        type: 'warning',
+        title: `Inspection Plan ${planId} deleted`,
+        detail: 'Removed from active Manage Inspection Plans list.',
+      });
+    },
+    [pushToast]
+  );
 
   const updateMaterialQM = (updated: MaterialQMData) => {
     setMaterialQM(updated);
@@ -1212,7 +1238,9 @@ export const QMProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         addSamplingProcedure,
         updateSamplingProcedure,
         plans,
+        addPlan,
         updatePlan,
+        deletePlan,
         materialQM,
         updateMaterialQM,
         lots,
